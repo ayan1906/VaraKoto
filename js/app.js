@@ -695,15 +695,8 @@ function initApp() {
   }
 
   function revealResultsAfterSearch() {
-    if (window.innerWidth < DESKTOP_BREAKPOINT_PX) {
-      if (dom.sheetBody) {
-        dom.sheetBody.scrollTop = 0;
-      }
-      return;
-    }
-
-    if (dom.routesSection && typeof dom.routesSection.scrollIntoView === 'function') {
-      dom.routesSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (dom.sheetBody) {
+      dom.sheetBody.scrollTop = 0;
     }
   }
 

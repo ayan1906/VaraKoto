@@ -808,7 +808,10 @@ export function renderRoutesSection(container, {
       moreList.setAttribute('role', 'radiogroup');
       moreList.setAttribute('aria-label', 'Additional route options');
 
-      extraOptions.forEach((opt) => {
+      const MAX_EXTRA_RENDER = 25;
+      const visibleExtras = extraOptions.slice(0, MAX_EXTRA_RENDER);
+
+      visibleExtras.forEach((opt) => {
         const key = getOptionKey(opt);
         moreList.appendChild(
           createRouteCard({
@@ -821,6 +824,13 @@ export function renderRoutesSection(container, {
           })
         );
       });
+
+      if (extraOptions.length > MAX_EXTRA_RENDER) {
+        const moreNote = document.createElement('p');
+        moreNote.className = 'text-body-sm text-ink-muted m-0 text-center py-1 tabular-nums';
+        moreNote.textContent = `Showing top ${MAX_EXTRA_RENDER} of ${extraOptions.length} additional options`;
+        moreList.appendChild(moreNote);
+      }
 
       container.appendChild(moreList);
     }

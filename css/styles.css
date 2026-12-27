@@ -1726,7 +1726,7 @@ body.is-picking-map .map-legend {
     width: var(--sidebar-width);
     height: 100dvh;
     min-height: 0;
-    overflow-y: auto;
+    overflow: hidden;
     overscroll-behavior: contain;
     background: var(--bg-app);
     border-right: 1px solid var(--border-default);
@@ -1777,8 +1777,11 @@ body.is-picking-map .map-legend {
     right: auto;
     bottom: auto;
     height: auto;
-    flex: 0 0 auto;
-    overflow: visible;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
     border-radius: 0;
     border: 0;
     box-shadow: none;
@@ -1795,7 +1798,8 @@ body.is-picking-map .map-legend {
 
   .results-sheet[data-snap='peek']:not(.is-dragging) .sheet-body {
     visibility: visible;
-    overflow-y: visible;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .results-sheet[data-snap='mid']:not(.is-dragging) .sheet-body {
@@ -1803,7 +1807,11 @@ body.is-picking-map .map-legend {
   }
 
   .sheet-body {
-    overflow-y: visible;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
     padding: 16px 16px 32px;
   }
 
