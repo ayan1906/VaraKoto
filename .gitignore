@@ -1,5 +1,6 @@
-# Large temporary QA screenshots
+# Large temporary QA screenshots & raw source PDF
 qa/screenshots/
+sources/*.pdf
 
 # OS & editor files
 .DS_Store

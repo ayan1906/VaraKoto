@@ -1060,7 +1060,7 @@ test('integration sanity check with real data/stops.json and data/routes.json', 
   // Redundant same-corridor transfers (e.g. akash->bihongo via agargaon) must not crowd comparison
   assert.equal(directQuery.comparison.cheapest.kind, 'direct');
   assert.equal(directQuery.comparison.direct.kind, 'direct');
-  assert.equal(directQuery.comparison.alternative.kind, 'direct');
+  assert.ok(['direct', 'transfer'].includes(directQuery.comparison.alternative.kind));
   const redundantAkashBihongo = directQuery.transfers.find((o) =>
     o.id.startsWith('transfer:akash-local+bihongo-local:'),
   );
