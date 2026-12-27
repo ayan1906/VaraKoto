@@ -1063,6 +1063,433 @@
         "ভিক্টোরিয়া পার্ক",
         "সদরঘাট"
       ]
+    },
+    {
+      "id": "hatirjheel",
+      "nameEn": "Hatirjheel",
+      "nameBn": "হাতিরঝিল",
+      "area": "Hatirjheel",
+      "lat": 23.7554,
+      "lng": 90.4097,
+      "isMajorHub": true,
+      "aliases": [
+        "hatirjheel",
+        "hatir jheel",
+        "hatirjhil",
+        "fdc",
+        "madhubagh",
+        "হাতিরঝিল",
+        "মধুবাগ"
+      ]
+    },
+    {
+      "id": "satrasta",
+      "nameEn": "Satrasta",
+      "nameBn": "সাতরাস্তা",
+      "area": "Tejgaon",
+      "lat": 23.7618,
+      "lng": 90.4008,
+      "isMajorHub": false,
+      "aliases": [
+        "satrasta",
+        "sat rasta",
+        "tejgaon satrasta",
+        "সাতরাস্তা"
+      ]
+    },
+    {
+      "id": "hazipara",
+      "nameEn": "Hazipara",
+      "nameBn": "হাজীপাড়া",
+      "area": "Rampura",
+      "lat": 23.7556,
+      "lng": 90.4167,
+      "isMajorHub": false,
+      "aliases": [
+        "hazipara",
+        "hajipara",
+        "হাজীপাড়া"
+      ]
+    },
+    {
+      "id": "khilgaon",
+      "nameEn": "Khilgaon",
+      "nameBn": "খিলগাঁও",
+      "area": "Khilgaon",
+      "lat": 23.7517,
+      "lng": 90.4263,
+      "isMajorHub": true,
+      "aliases": [
+        "khilgaon",
+        "khilgaon flyover",
+        "খিলগাঁও"
+      ]
+    },
+    {
+      "id": "bashabo",
+      "nameEn": "Bashabo",
+      "nameBn": "বাসাবো",
+      "area": "Sabujbagh",
+      "lat": 23.7438,
+      "lng": 90.4337,
+      "isMajorHub": false,
+      "aliases": [
+        "bashabo",
+        "basabo",
+        "বাসাবো"
+      ]
+    },
+    {
+      "id": "mugdapara",
+      "nameEn": "Mugdapara",
+      "nameBn": "মুগদাপাড়া",
+      "area": "Mugda",
+      "lat": 23.7295,
+      "lng": 90.4332,
+      "isMajorHub": false,
+      "aliases": [
+        "mugdapara",
+        "mugda",
+        "মুগদাপাড়া",
+        "মুগদা"
+      ]
+    },
+    {
+      "id": "kamalapur",
+      "nameEn": "Kamalapur",
+      "nameBn": "কমলাপুর",
+      "area": "Motijheel",
+      "lat": 23.7324,
+      "lng": 90.4258,
+      "isMajorHub": true,
+      "aliases": [
+        "kamalapur",
+        "kamalapur railway station",
+        "কমলাপুর"
+      ]
+    },
+    {
+      "id": "rajarbag",
+      "nameEn": "Rajarbagh",
+      "nameBn": "রাজারবাগ",
+      "area": "Motijheel",
+      "lat": 23.7433,
+      "lng": 90.4191,
+      "isMajorHub": false,
+      "aliases": [
+        "rajarbag",
+        "rajarbagh",
+        "রাজারবাগ"
+      ]
+    },
+    {
+      "id": "arambagh",
+      "nameEn": "Arambagh",
+      "nameBn": "আরামবাগ",
+      "area": "Motijheel",
+      "lat": 23.7305,
+      "lng": 90.4199,
+      "isMajorHub": false,
+      "aliases": [
+        "arambagh",
+        "arambag",
+        "আরামবাগ"
+      ]
+    },
+    {
+      "id": "sign-board",
+      "nameEn": "Sign Board",
+      "nameBn": "সাইনবোর্ড",
+      "area": "Demra",
+      "lat": 23.6946,
+      "lng": 90.4638,
+      "isMajorHub": true,
+      "aliases": [
+        "sign board",
+        "signboard",
+        "সাইনবোর্ড"
+      ]
+    },
+    {
+      "id": "matuail",
+      "nameEn": "Matuail",
+      "nameBn": "মাতুয়াইল",
+      "area": "Demra",
+      "lat": 23.7024,
+      "lng": 90.4539,
+      "isMajorHub": false,
+      "aliases": [
+        "matuail",
+        "মাতুয়াইল"
+      ]
+    },
+    {
+      "id": "rayerbag",
+      "nameEn": "Rayerbag",
+      "nameBn": "রায়েরবাগ",
+      "area": "Kadamtali",
+      "lat": 23.7058,
+      "lng": 90.4437,
+      "isMajorHub": false,
+      "aliases": [
+        "rayerbag",
+        "rayerbagh",
+        "রায়েরবাগ"
+      ]
+    },
+    {
+      "id": "demra-staff-quarter",
+      "nameEn": "Demra Staff Quarter",
+      "nameBn": "ডেমরা স্টাফ কোয়ার্টার",
+      "area": "Demra",
+      "lat": 23.7257,
+      "lng": 90.4648,
+      "isMajorHub": true,
+      "aliases": [
+        "demra staff quarter",
+        "staff quarter",
+        "demra",
+        "ডেমরা স্টাফ কোয়ার্টার",
+        "ডেমরা"
+      ]
+    },
+    {
+      "id": "naya-bazar",
+      "nameEn": "Naya Bazar",
+      "nameBn": "নয়াবাজার",
+      "area": "Old Dhaka",
+      "lat": 23.7118,
+      "lng": 90.4071,
+      "isMajorHub": false,
+      "aliases": [
+        "naya bazar",
+        "nayabazar",
+        "নয়াবাজার"
+      ]
+    },
+    {
+      "id": "babubazar",
+      "nameEn": "Babubazar",
+      "nameBn": "বাবুবাজার",
+      "area": "Old Dhaka",
+      "lat": 23.7107,
+      "lng": 90.4021,
+      "isMajorHub": false,
+      "aliases": [
+        "babubazar",
+        "babu bazar",
+        "বাবুবাজার"
+      ]
+    },
+    {
+      "id": "ray-saheb-bazar",
+      "nameEn": "Ray Saheb Bazar",
+      "nameBn": "রায়সাহেব বাজার",
+      "area": "Old Dhaka",
+      "lat": 23.7124,
+      "lng": 90.4121,
+      "isMajorHub": false,
+      "aliases": [
+        "ray saheb bazar",
+        "raishaheb bazar",
+        "রায়সাহেব বাজার"
+      ]
+    },
+    {
+      "id": "postagola",
+      "nameEn": "Postagola",
+      "nameBn": "পোস্তগোলা",
+      "area": "Shyampur",
+      "lat": 23.6914,
+      "lng": 90.4256,
+      "isMajorHub": true,
+      "aliases": [
+        "postagola",
+        "postogola",
+        "পোস্তগোলা"
+      ]
+    },
+    {
+      "id": "chankharpul",
+      "nameEn": "Chankharpul",
+      "nameBn": "চাঁনখারপুল",
+      "area": "Old Dhaka",
+      "lat": 23.7248,
+      "lng": 90.3976,
+      "isMajorHub": false,
+      "aliases": [
+        "chankhar pul",
+        "chankharpul",
+        "চাঁনখারপুল"
+      ]
+    },
+    {
+      "id": "bakshi-bazar",
+      "nameEn": "Bakshi Bazar",
+      "nameBn": "বকশীবাজার",
+      "area": "Old Dhaka",
+      "lat": 23.7254,
+      "lng": 90.3935,
+      "isMajorHub": false,
+      "aliases": [
+        "bakshi bazar",
+        "bakshibazar",
+        "বকশীবাজার"
+      ]
+    },
+    {
+      "id": "katabon",
+      "nameEn": "Katabon",
+      "nameBn": "কাটাবন",
+      "area": "Shahbagh",
+      "lat": 23.7385,
+      "lng": 90.391,
+      "isMajorHub": false,
+      "aliases": [
+        "katabon",
+        "kataban",
+        "কাটাবন"
+      ]
+    },
+    {
+      "id": "dhanmondi-15",
+      "nameEn": "Dhanmondi 15",
+      "nameBn": "ধানমন্ডি ১৫",
+      "area": "Dhanmondi",
+      "lat": 23.7429,
+      "lng": 90.3712,
+      "isMajorHub": false,
+      "aliases": [
+        "dhanmondi 15",
+        "dhanmondi-15",
+        "star kabab",
+        "ধানমন্ডি ১৫"
+      ]
+    },
+    {
+      "id": "shukrabad",
+      "nameEn": "Shukrabad",
+      "nameBn": "শুক্রাবাদ",
+      "area": "Dhanmondi",
+      "lat": 23.7521,
+      "lng": 90.3788,
+      "isMajorHub": false,
+      "aliases": [
+        "shukrabad",
+        "sukrabad",
+        "শুক্রাবাদ"
+      ]
+    },
+    {
+      "id": "japan-garden-city",
+      "nameEn": "Japan Garden City",
+      "nameBn": "জাপান গার্ডেন সিটি",
+      "area": "Mohammadpur",
+      "lat": 23.7652,
+      "lng": 90.3587,
+      "isMajorHub": false,
+      "aliases": [
+        "japan garden city",
+        "jgc",
+        "জাপান গার্ডেন সিটি"
+      ]
+    },
+    {
+      "id": "adabor",
+      "nameEn": "Adabor",
+      "nameBn": "আদাবর",
+      "area": "Mohammadpur",
+      "lat": 23.7706,
+      "lng": 90.3596,
+      "isMajorHub": false,
+      "aliases": [
+        "adabor",
+        "আদাবর"
+      ]
+    },
+    {
+      "id": "bosila",
+      "nameEn": "Bosila",
+      "nameBn": "বছিলা",
+      "area": "Mohammadpur",
+      "lat": 23.7484,
+      "lng": 90.3469,
+      "isMajorHub": false,
+      "aliases": [
+        "bosila",
+        "basila",
+        "বছিলা",
+        "বসিলা"
+      ]
+    },
+    {
+      "id": "darussalam",
+      "nameEn": "Darussalam",
+      "nameBn": "দারুসসালাম",
+      "area": "Mirpur",
+      "lat": 23.7812,
+      "lng": 90.3519,
+      "isMajorHub": false,
+      "aliases": [
+        "darussalam",
+        "darus salam",
+        "দারুসসালাম"
+      ]
+    },
+    {
+      "id": "chiriyakhana",
+      "nameEn": "Chiriyakhana (Zoo)",
+      "nameBn": "চিড়িয়াখানা",
+      "area": "Mirpur",
+      "lat": 23.813,
+      "lng": 90.3489,
+      "isMajorHub": true,
+      "aliases": [
+        "chiriyakhana",
+        "chiriakhana",
+        "mirpur zoo",
+        "national zoo",
+        "চিড়িয়াখানা"
+      ]
+    },
+    {
+      "id": "rupnagar",
+      "nameEn": "Rupnagar",
+      "nameBn": "রূপনগর",
+      "area": "Mirpur",
+      "lat": 23.8191,
+      "lng": 90.3563,
+      "isMajorHub": false,
+      "aliases": [
+        "rupnagar",
+        "রূপনগর"
+      ]
+    },
+    {
+      "id": "staff-road",
+      "nameEn": "Staff Road",
+      "nameBn": "স্টাফ রোড",
+      "area": "Cantonment",
+      "lat": 23.8198,
+      "lng": 90.4027,
+      "isMajorHub": false,
+      "aliases": [
+        "staff road",
+        "স্টাফ রোড"
+      ]
+    },
+    {
+      "id": "sainik-club",
+      "nameEn": "Sainik Club",
+      "nameBn": "সৈনিক ক্লাব",
+      "area": "Banani",
+      "lat": 23.7905,
+      "lng": 90.4009,
+      "isMajorHub": false,
+      "aliases": [
+        "sainik club",
+        "সৈনিক ক্লাব"
+      ]
     }
   ]
 }

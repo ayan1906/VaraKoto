@@ -545,6 +545,13 @@ export function createMapController({
       map.setView([defaultView.lat, defaultView.lng], defaultView.zoom);
     }
 
+    const syncHubLabelVisibility = () => {
+      map.getContainer().classList.toggle('show-hub-labels', map.getZoom() >= 13);
+    };
+    map.off('zoomend', syncHubLabelVisibility);
+    map.on('zoomend', syncHubLabelVisibility);
+    syncHubLabelVisibility();
+
     stopsLayer.clearLayers();
 
     for (const stop of allStops) {
@@ -562,11 +569,21 @@ export function createMapController({
       });
       bindMarkerAriaLabel(marker, accessibleLabel);
 
-      marker.bindTooltip(`${stop.nameEn} · ${stop.nameBn}`, {
-        direction: 'top',
-        offset: [0, -10],
-        className: 'stop-tooltip',
-      });
+      marker.bindTooltip(
+        stop.isMajorHub ? stop.nameEn : `${stop.nameEn} · ${stop.nameBn}`,
+        stop.isMajorHub
+          ? {
+              permanent: true,
+              direction: 'bottom',
+              offset: [0, 8],
+              className: 'hub-map-label',
+            }
+          : {
+              direction: 'top',
+              offset: [0, -10],
+              className: 'stop-tooltip',
+            }
+      );
 
       marker.bindPopup(() => buildStopPopup(stop), {
         maxWidth: 260,

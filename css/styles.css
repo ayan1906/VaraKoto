@@ -1660,6 +1660,30 @@ body.is-picking-map .map-legend {
   border-top-color: var(--tooltip-bg);
 }
 
+/* Permanent subtle hub labels (shown at zoom >= 13 for fast scanning) */
+.leaflet-tooltip.hub-map-label {
+  display: none;
+  background: var(--map-legend-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+}
+
+.leaflet-tooltip.hub-map-label::before {
+  display: none;
+}
+
+#map.show-hub-labels .leaflet-tooltip.hub-map-label {
+  display: block;
+}
+
 [data-theme='dark'] .leaflet-control-attribution {
   background: rgba(21, 30, 50, 0.88);
   color: var(--text-muted);

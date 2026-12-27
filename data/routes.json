@@ -365,7 +365,7 @@
         "farmgate->shahbagh": 10,
         "gulistan->jatrabari": 10
       },
-      "brtaRouteNo": "A-101",
+      "brtaRouteNo": "A-111",
       "fareSource": "brta-chart",
       "fuelType": "diesel-estimated"
     },
@@ -1079,6 +1079,11 @@
           "stopId": "rampura",
           "kmFromStart": 24,
           "fareFromStart": 65
+        },
+        {
+          "stopId": "demra-staff-quarter",
+          "kmFromStart": 31.7,
+          "fareFromStart": 86
         }
       ],
       "fareOverrides": {}
@@ -1175,93 +1180,103 @@
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 0.8,
+          "kmFromStart": 0.7,
           "fareFromStart": 10
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 1.7,
+          "kmFromStart": 1.6,
           "fareFromStart": 10
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 2.4,
+          "kmFromStart": 2.3,
           "fareFromStart": 10
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 3.3,
+          "kmFromStart": 3.2,
           "fareFromStart": 10
         },
         {
           "stopId": "bangla-motor",
-          "kmFromStart": 4.4,
+          "kmFromStart": 4.3,
           "fareFromStart": 12
         },
         {
           "stopId": "karwan-bazar",
-          "kmFromStart": 5.1,
+          "kmFromStart": 5,
           "fareFromStart": 14
         },
         {
           "stopId": "farmgate",
-          "kmFromStart": 6.2,
-          "fareFromStart": 17
+          "kmFromStart": 6.1,
+          "fareFromStart": 16
         },
         {
           "stopId": "bijoy-sarani",
-          "kmFromStart": 7.5,
+          "kmFromStart": 7.4,
           "fareFromStart": 20
         },
         {
           "stopId": "jahangir-gate",
-          "kmFromStart": 9.2,
+          "kmFromStart": 9.1,
           "fareFromStart": 25
         },
         {
           "stopId": "mohakhali",
-          "kmFromStart": 10.4,
+          "kmFromStart": 10.3,
           "fareFromStart": 28
         },
         {
           "stopId": "banani",
-          "kmFromStart": 12.8,
-          "fareFromStart": 35
+          "kmFromStart": 12.7,
+          "fareFromStart": 34
+        },
+        {
+          "stopId": "sainik-club",
+          "kmFromStart": 13.3,
+          "fareFromStart": 36
+        },
+        {
+          "stopId": "staff-road",
+          "kmFromStart": 17.5,
+          "fareFromStart": 47
         },
         {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 17.2,
-          "fareFromStart": 46
+          "kmFromStart": 19.9,
+          "fareFromStart": 54
         },
         {
           "stopId": "khilkhet",
-          "kmFromStart": 18.7,
-          "fareFromStart": 50
+          "kmFromStart": 21.4,
+          "fareFromStart": 58
         },
         {
           "stopId": "airport",
-          "kmFromStart": 21.9,
-          "fareFromStart": 59
+          "kmFromStart": 24.6,
+          "fareFromStart": 66
         },
         {
           "stopId": "jashimuddin",
-          "kmFromStart": 23.4,
-          "fareFromStart": 63
+          "kmFromStart": 26.1,
+          "fareFromStart": 70
         },
         {
           "stopId": "rajlakshmi",
-          "kmFromStart": 23.9,
-          "fareFromStart": 65
+          "kmFromStart": 26.6,
+          "fareFromStart": 72
         },
         {
           "stopId": "azampur",
-          "kmFromStart": 24.7,
-          "fareFromStart": 67
+          "kmFromStart": 27.4,
+          "fareFromStart": 74
         },
         {
           "stopId": "uttara-house-building",
-          "kmFromStart": 25.8,
-          "fareFromStart": 70
+          "kmFromStart": 28.5,
+          "fareFromStart": 77
         }
       ],
       "fareOverrides": {}
@@ -1288,8 +1303,127 @@
           "fareFromStart": 0
         },
         {
+          "stopId": "ray-saheb-bazar",
+          "kmFromStart": 0.8,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "naya-bazar",
+          "kmFromStart": 1.5,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "gulistan",
-          "kmFromStart": 2.6,
+          "kmFromStart": 3.5,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "paltan",
+          "kmFromStart": 4.2,
+          "fareFromStart": 11
+        },
+        {
+          "stopId": "kakrail",
+          "kmFromStart": 5.5,
+          "fareFromStart": 15
+        },
+        {
+          "stopId": "shantinagar",
+          "kmFromStart": 6.2,
+          "fareFromStart": 17
+        },
+        {
+          "stopId": "malibagh",
+          "kmFromStart": 7.8,
+          "fareFromStart": 21
+        },
+        {
+          "stopId": "mohakhali",
+          "kmFromStart": 12.2,
+          "fareFromStart": 33
+        },
+        {
+          "stopId": "sainik-club",
+          "kmFromStart": 14,
+          "fareFromStart": 38
+        },
+        {
+          "stopId": "banani",
+          "kmFromStart": 14.6,
+          "fareFromStart": 39
+        },
+        {
+          "stopId": "staff-road",
+          "kmFromStart": 18.3,
+          "fareFromStart": 49
+        },
+        {
+          "stopId": "kuril-bishwa-road",
+          "kmFromStart": 20.7,
+          "fareFromStart": 56
+        },
+        {
+          "stopId": "khilkhet",
+          "kmFromStart": 22.2,
+          "fareFromStart": 60
+        },
+        {
+          "stopId": "airport",
+          "kmFromStart": 25.4,
+          "fareFromStart": 69
+        },
+        {
+          "stopId": "jashimuddin",
+          "kmFromStart": 26.9,
+          "fareFromStart": 73
+        },
+        {
+          "stopId": "rajlakshmi",
+          "kmFromStart": 27.4,
+          "fareFromStart": 74
+        },
+        {
+          "stopId": "azampur",
+          "kmFromStart": 28.2,
+          "fareFromStart": 76
+        },
+        {
+          "stopId": "uttara-house-building",
+          "kmFromStart": 29.3,
+          "fareFromStart": 79
+        }
+      ],
+      "fareOverrides": {}
+    },
+    {
+      "id": "akash-enterprise",
+      "nameEn": "Akash Enterprise",
+      "nameBn": "আকাশ বাস",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 12,
+      "brtaRouteNo": null,
+      "fareSource": "distance-formula",
+      "fuelType": "diesel-estimated",
+      "notesEn": "Estimated using BRTA diesel rate ৳2.70/km, min ৳10 (not applicable to CNG/gas buses).",
+      "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
+      "stops": [
+        {
+          "stopId": "babubazar",
+          "kmFromStart": 0,
+          "fareFromStart": 0
+        },
+        {
+          "stopId": "naya-bazar",
+          "kmFromStart": 0.7,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "gulistan",
+          "kmFromStart": 2.7,
           "fareFromStart": 10
         },
         {
@@ -1313,148 +1447,64 @@
           "fareFromStart": 19
         },
         {
-          "stopId": "mohakhali",
-          "kmFromStart": 11.4,
-          "fareFromStart": 31
-        },
-        {
-          "stopId": "banani",
-          "kmFromStart": 13.8,
-          "fareFromStart": 37
-        },
-        {
-          "stopId": "kuril-bishwa-road",
-          "kmFromStart": 18.2,
-          "fareFromStart": 49
-        },
-        {
-          "stopId": "khilkhet",
-          "kmFromStart": 19.7,
-          "fareFromStart": 53
-        },
-        {
-          "stopId": "airport",
-          "kmFromStart": 22.9,
-          "fareFromStart": 62
-        },
-        {
-          "stopId": "jashimuddin",
-          "kmFromStart": 24.4,
-          "fareFromStart": 66
-        },
-        {
-          "stopId": "rajlakshmi",
-          "kmFromStart": 24.9,
-          "fareFromStart": 67
-        },
-        {
-          "stopId": "azampur",
-          "kmFromStart": 25.7,
-          "fareFromStart": 69
-        },
-        {
-          "stopId": "uttara-house-building",
-          "kmFromStart": 26.8,
-          "fareFromStart": 72
-        }
-      ],
-      "fareOverrides": {}
-    },
-    {
-      "id": "akash-enterprise",
-      "nameEn": "Akash Enterprise",
-      "nameBn": "আকাশ বাস",
-      "busType": "Local/Sitting",
-      "bidirectional": true,
-      "minRegularFare": 10,
-      "minStudentFare": 10,
-      "studentPassEligible": true,
-      "avgFrequencyMin": 12,
-      "brtaRouteNo": null,
-      "fareSource": "distance-formula",
-      "fuelType": "diesel-estimated",
-      "notesEn": "Estimated using BRTA diesel rate ৳2.70/km, min ৳10 (not applicable to CNG/gas buses).",
-      "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
-      "stops": [
-        {
-          "stopId": "gulistan",
-          "kmFromStart": 0,
-          "fareFromStart": 0
-        },
-        {
-          "stopId": "paltan",
-          "kmFromStart": 0.8,
-          "fareFromStart": 10
-        },
-        {
-          "stopId": "kakrail",
-          "kmFromStart": 2.1,
-          "fareFromStart": 10
-        },
-        {
-          "stopId": "shantinagar",
-          "kmFromStart": 2.8,
-          "fareFromStart": 10
-        },
-        {
-          "stopId": "malibagh",
-          "kmFromStart": 4.4,
-          "fareFromStart": 12
+          "stopId": "hazipara",
+          "kmFromStart": 8.1,
+          "fareFromStart": 22
         },
         {
           "stopId": "rampura",
-          "kmFromStart": 6.5,
-          "fareFromStart": 18
-        },
-        {
-          "stopId": "badda-link-road",
-          "kmFromStart": 9.2,
+          "kmFromStart": 9.1,
           "fareFromStart": 25
         },
         {
-          "stopId": "notun-bazar",
-          "kmFromStart": 11.7,
+          "stopId": "badda-link-road",
+          "kmFromStart": 11.8,
           "fareFromStart": 32
         },
         {
+          "stopId": "notun-bazar",
+          "kmFromStart": 14.3,
+          "fareFromStart": 39
+        },
+        {
           "stopId": "jamuna-future-park",
-          "kmFromStart": 13.9,
-          "fareFromStart": 38
-        },
-        {
-          "stopId": "kuril-bishwa-road",
-          "kmFromStart": 15,
-          "fareFromStart": 41
-        },
-        {
-          "stopId": "khilkhet",
           "kmFromStart": 16.5,
           "fareFromStart": 45
         },
         {
+          "stopId": "kuril-bishwa-road",
+          "kmFromStart": 17.6,
+          "fareFromStart": 48
+        },
+        {
+          "stopId": "khilkhet",
+          "kmFromStart": 19.1,
+          "fareFromStart": 52
+        },
+        {
           "stopId": "airport",
-          "kmFromStart": 19.7,
-          "fareFromStart": 53
+          "kmFromStart": 22.3,
+          "fareFromStart": 60
         },
         {
           "stopId": "jashimuddin",
-          "kmFromStart": 21.2,
-          "fareFromStart": 57
+          "kmFromStart": 23.8,
+          "fareFromStart": 64
         },
         {
           "stopId": "rajlakshmi",
-          "kmFromStart": 21.7,
-          "fareFromStart": 59
+          "kmFromStart": 24.3,
+          "fareFromStart": 66
         },
         {
           "stopId": "azampur",
-          "kmFromStart": 22.5,
-          "fareFromStart": 61
+          "kmFromStart": 25.1,
+          "fareFromStart": 68
         },
         {
           "stopId": "uttara-house-building",
-          "kmFromStart": 23.6,
-          "fareFromStart": 64
+          "kmFromStart": 26.2,
+          "fareFromStart": 71
         }
       ],
       "fareOverrides": {}
@@ -1561,67 +1611,67 @@
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 1.8,
+          "kmFromStart": 1.7,
           "fareFromStart": 10
         },
         {
           "stopId": "kakrail",
-          "kmFromStart": 3.1,
+          "kmFromStart": 3,
           "fareFromStart": 10
         },
         {
           "stopId": "shantinagar",
-          "kmFromStart": 3.8,
+          "kmFromStart": 3.7,
           "fareFromStart": 10
         },
         {
           "stopId": "malibagh",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
         },
         {
           "stopId": "mogbazar",
-          "kmFromStart": 6.6,
-          "fareFromStart": 18
+          "kmFromStart": 6.4,
+          "fareFromStart": 17
         },
         {
           "stopId": "mohakhali",
-          "kmFromStart": 10.7,
-          "fareFromStart": 29
+          "kmFromStart": 10.5,
+          "fareFromStart": 28
         },
         {
           "stopId": "banani",
-          "kmFromStart": 13.1,
+          "kmFromStart": 12.9,
           "fareFromStart": 35
         },
         {
           "stopId": "ecb-square",
-          "kmFromStart": 17.5,
+          "kmFromStart": 17.3,
           "fareFromStart": 47
         },
         {
           "stopId": "kalshi",
-          "kmFromStart": 19.9,
-          "fareFromStart": 54
+          "kmFromStart": 19.7,
+          "fareFromStart": 53
         },
         {
           "stopId": "mirpur-11",
-          "kmFromStart": 21.2,
+          "kmFromStart": 21,
           "fareFromStart": 57
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 22.9,
-          "fareFromStart": 62
+          "kmFromStart": 22.7,
+          "fareFromStart": 61
         },
         {
           "stopId": "mirpur-2",
-          "kmFromStart": 23.9,
-          "fareFromStart": 65
+          "kmFromStart": 23.7,
+          "fareFromStart": 64
         },
         {
           "stopId": "mirpur-1",
-          "kmFromStart": 25.3,
+          "kmFromStart": 25.1,
           "fareFromStart": 68
         }
       ],
@@ -1712,6 +1762,11 @@
           "stopId": "motijheel",
           "kmFromStart": 16.9,
           "fareFromStart": 46
+        },
+        {
+          "stopId": "kamalapur",
+          "kmFromStart": 18,
+          "fareFromStart": 49
         }
       ],
       "fareOverrides": {}
@@ -1781,6 +1836,11 @@
           "stopId": "rampura",
           "kmFromStart": 16.5,
           "fareFromStart": 45
+        },
+        {
+          "stopId": "demra-staff-quarter",
+          "kmFromStart": 24.2,
+          "fareFromStart": 65
         }
       ],
       "fareOverrides": {}
@@ -1847,19 +1907,24 @@
           "fareFromStart": 31
         },
         {
-          "stopId": "dhanmondi-32",
+          "stopId": "shukrabad",
           "kmFromStart": 12.1,
           "fareFromStart": 33
         },
         {
+          "stopId": "dhanmondi-32",
+          "kmFromStart": 12.4,
+          "fareFromStart": 33
+        },
+        {
           "stopId": "science-lab",
-          "kmFromStart": 14,
-          "fareFromStart": 38
+          "kmFromStart": 14.3,
+          "fareFromStart": 39
         },
         {
           "stopId": "new-market",
-          "kmFromStart": 14.9,
-          "fareFromStart": 40
+          "kmFromStart": 15.2,
+          "fareFromStart": 41
         }
       ],
       "fareOverrides": {}
@@ -1924,6 +1989,11 @@
           "stopId": "mohakhali",
           "kmFromStart": 15.4,
           "fareFromStart": 42
+        },
+        {
+          "stopId": "satrasta",
+          "kmFromStart": 17.7,
+          "fareFromStart": 48
         }
       ],
       "fareOverrides": {}
@@ -1998,6 +2068,11 @@
           "stopId": "rampura",
           "kmFromStart": 17.1,
           "fareFromStart": 46
+        },
+        {
+          "stopId": "demra-staff-quarter",
+          "kmFromStart": 24.8,
+          "fareFromStart": 67
         }
       ],
       "fareOverrides": {}
@@ -2029,39 +2104,49 @@
           "fareFromStart": 10
         },
         {
+          "stopId": "shukrabad",
+          "kmFromStart": 3.1,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "science-lab",
           "kmFromStart": 5,
           "fareFromStart": 14
         },
         {
-          "stopId": "bata-signal",
-          "kmFromStart": 5.5,
-          "fareFromStart": 15
+          "stopId": "katabon",
+          "kmFromStart": 6.1,
+          "fareFromStart": 16
         },
         {
-          "stopId": "shahbagh",
-          "kmFromStart": 6.8,
+          "stopId": "bata-signal",
+          "kmFromStart": 6.7,
           "fareFromStart": 18
         },
         {
-          "stopId": "matsya-bhaban",
-          "kmFromStart": 7.7,
+          "stopId": "shahbagh",
+          "kmFromStart": 7.9,
           "fareFromStart": 21
         },
         {
+          "stopId": "matsya-bhaban",
+          "kmFromStart": 8.8,
+          "fareFromStart": 24
+        },
+        {
           "stopId": "high-court",
-          "kmFromStart": 8.4,
-          "fareFromStart": 23
+          "kmFromStart": 9.5,
+          "fareFromStart": 26
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 9.3,
-          "fareFromStart": 25
+          "kmFromStart": 10.4,
+          "fareFromStart": 28
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 10.1,
-          "fareFromStart": 27
+          "kmFromStart": 11.1,
+          "fareFromStart": 30
         }
       ],
       "fareOverrides": {}
@@ -2083,59 +2168,74 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "mirpur-1",
+          "stopId": "chiriyakhana",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
+          "stopId": "mirpur-1",
+          "kmFromStart": 2.2,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "mirpur-2",
-          "kmFromStart": 1.4,
+          "kmFromStart": 3.6,
           "fareFromStart": 10
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 2.4,
-          "fareFromStart": 10
+          "kmFromStart": 4.6,
+          "fareFromStart": 12
         },
         {
           "stopId": "kazipara",
-          "kmFromStart": 3.8,
-          "fareFromStart": 10
+          "kmFromStart": 6,
+          "fareFromStart": 16
         },
         {
           "stopId": "shewrapara",
-          "kmFromStart": 4.8,
-          "fareFromStart": 13
+          "kmFromStart": 7,
+          "fareFromStart": 19
         },
         {
           "stopId": "agargaon",
-          "kmFromStart": 6.8,
-          "fareFromStart": 18
+          "kmFromStart": 9,
+          "fareFromStart": 24
         },
         {
           "stopId": "farmgate",
-          "kmFromStart": 10.1,
-          "fareFromStart": 27
+          "kmFromStart": 12.3,
+          "fareFromStart": 33
         },
         {
           "stopId": "karwan-bazar",
-          "kmFromStart": 11.2,
-          "fareFromStart": 30
-        },
-        {
-          "stopId": "bangla-motor",
-          "kmFromStart": 11.9,
-          "fareFromStart": 32
-        },
-        {
-          "stopId": "mogbazar",
-          "kmFromStart": 13.2,
+          "kmFromStart": 13.4,
           "fareFromStart": 36
         },
         {
+          "stopId": "bangla-motor",
+          "kmFromStart": 14.1,
+          "fareFromStart": 38
+        },
+        {
+          "stopId": "mogbazar",
+          "kmFromStart": 15.4,
+          "fareFromStart": 42
+        },
+        {
           "stopId": "malibagh",
-          "kmFromStart": 14.3,
-          "fareFromStart": 39
+          "kmFromStart": 16.5,
+          "fareFromStart": 45
+        },
+        {
+          "stopId": "rajarbag",
+          "kmFromStart": 17.8,
+          "fareFromStart": 48
+        },
+        {
+          "stopId": "kamalapur",
+          "kmFromStart": 19.6,
+          "fareFromStart": 53
         }
       ],
       "fareOverrides": {}
@@ -2163,68 +2263,98 @@
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 2.8,
+          "kmFromStart": 2.7,
           "fareFromStart": 10
         },
         {
           "stopId": "mirpur-2",
-          "kmFromStart": 3.8,
+          "kmFromStart": 3.7,
           "fareFromStart": 10
         },
         {
           "stopId": "mirpur-1",
-          "kmFromStart": 5.2,
+          "kmFromStart": 5.1,
           "fareFromStart": 14
         },
         {
           "stopId": "ansar-camp",
-          "kmFromStart": 7,
+          "kmFromStart": 6.9,
           "fareFromStart": 19
         },
         {
           "stopId": "technical",
-          "kmFromStart": 7.6,
+          "kmFromStart": 7.5,
+          "fareFromStart": 20
+        },
+        {
+          "stopId": "darussalam",
+          "kmFromStart": 7.7,
           "fareFromStart": 21
         },
         {
           "stopId": "shyamoli",
-          "kmFromStart": 9.6,
+          "kmFromStart": 9.7,
           "fareFromStart": 26
         },
         {
           "stopId": "asad-gate",
-          "kmFromStart": 11.8,
+          "kmFromStart": 11.9,
           "fareFromStart": 32
         },
         {
           "stopId": "dhanmondi-27",
-          "kmFromStart": 12.5,
+          "kmFromStart": 12.6,
           "fareFromStart": 34
         },
         {
           "stopId": "science-lab",
-          "kmFromStart": 15.1,
+          "kmFromStart": 15.2,
           "fareFromStart": 41
         },
         {
+          "stopId": "katabon",
+          "kmFromStart": 16.3,
+          "fareFromStart": 44
+        },
+        {
           "stopId": "shahbagh",
-          "kmFromStart": 16.8,
-          "fareFromStart": 45
+          "kmFromStart": 16.9,
+          "fareFromStart": 46
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 18.2,
+          "kmFromStart": 18.3,
           "fareFromStart": 49
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 19.1,
+          "kmFromStart": 19.2,
           "fareFromStart": 52
         },
         {
           "stopId": "motijheel",
-          "kmFromStart": 20.1,
-          "fareFromStart": 54
+          "kmFromStart": 20.2,
+          "fareFromStart": 55
+        },
+        {
+          "stopId": "arambagh",
+          "kmFromStart": 20.5,
+          "fareFromStart": 55
+        },
+        {
+          "stopId": "mugdapara",
+          "kmFromStart": 22.2,
+          "fareFromStart": 60
+        },
+        {
+          "stopId": "bashabo",
+          "kmFromStart": 24.2,
+          "fareFromStart": 65
+        },
+        {
+          "stopId": "khilgaon",
+          "kmFromStart": 25.7,
+          "fareFromStart": 69
         }
       ],
       "fareOverrides": {}
@@ -2251,59 +2381,74 @@
           "fareFromStart": 0
         },
         {
+          "stopId": "kamalapur",
+          "kmFromStart": 2.4,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "malibagh",
-          "kmFromStart": 5.2,
-          "fareFromStart": 14
+          "kmFromStart": 5.4,
+          "fareFromStart": 15
         },
         {
           "stopId": "mogbazar",
-          "kmFromStart": 6.3,
-          "fareFromStart": 17
+          "kmFromStart": 6.5,
+          "fareFromStart": 18
+        },
+        {
+          "stopId": "satrasta",
+          "kmFromStart": 8.3,
+          "fareFromStart": 22
         },
         {
           "stopId": "mohakhali",
-          "kmFromStart": 10.4,
-          "fareFromStart": 28
+          "kmFromStart": 10.6,
+          "fareFromStart": 29
         },
         {
           "stopId": "banani",
-          "kmFromStart": 12.8,
+          "kmFromStart": 13,
           "fareFromStart": 35
         },
         {
+          "stopId": "staff-road",
+          "kmFromStart": 16.7,
+          "fareFromStart": 45
+        },
+        {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 17.2,
-          "fareFromStart": 46
+          "kmFromStart": 19.1,
+          "fareFromStart": 52
         },
         {
           "stopId": "khilkhet",
-          "kmFromStart": 18.7,
-          "fareFromStart": 50
+          "kmFromStart": 20.6,
+          "fareFromStart": 56
         },
         {
           "stopId": "airport",
-          "kmFromStart": 21.9,
-          "fareFromStart": 59
+          "kmFromStart": 23.8,
+          "fareFromStart": 64
         },
         {
           "stopId": "jashimuddin",
-          "kmFromStart": 23.4,
-          "fareFromStart": 63
+          "kmFromStart": 25.3,
+          "fareFromStart": 68
         },
         {
           "stopId": "rajlakshmi",
-          "kmFromStart": 23.9,
-          "fareFromStart": 65
+          "kmFromStart": 25.8,
+          "fareFromStart": 70
         },
         {
           "stopId": "azampur",
-          "kmFromStart": 24.7,
-          "fareFromStart": 67
+          "kmFromStart": 26.6,
+          "fareFromStart": 72
         },
         {
           "stopId": "uttara-house-building",
-          "kmFromStart": 25.8,
-          "fareFromStart": 70
+          "kmFromStart": 27.7,
+          "fareFromStart": 75
         }
       ],
       "fareOverrides": {}
@@ -2381,8 +2526,18 @@
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 15.8,
-          "fareFromStart": 43
+          "kmFromStart": 15.7,
+          "fareFromStart": 42
+        },
+        {
+          "stopId": "naya-bazar",
+          "kmFromStart": 17.7,
+          "fareFromStart": 48
+        },
+        {
+          "stopId": "babubazar",
+          "kmFromStart": 18.4,
+          "fareFromStart": 50
         }
       ],
       "fareOverrides": {}
@@ -2410,27 +2565,27 @@
         },
         {
           "stopId": "mirpur-1",
-          "kmFromStart": 2.8,
+          "kmFromStart": 2.7,
           "fareFromStart": 10
         },
         {
           "stopId": "mirpur-2",
-          "kmFromStart": 4.2,
+          "kmFromStart": 4.1,
           "fareFromStart": 11
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 5.2,
+          "kmFromStart": 5.1,
           "fareFromStart": 14
         },
         {
           "stopId": "mirpur-11",
-          "kmFromStart": 6.9,
-          "fareFromStart": 19
+          "kmFromStart": 6.8,
+          "fareFromStart": 18
         },
         {
           "stopId": "kalshi",
-          "kmFromStart": 8.2,
+          "kmFromStart": 8.1,
           "fareFromStart": 22
         },
         {
@@ -2533,39 +2688,49 @@
           "fareFromStart": 55
         },
         {
+          "stopId": "sainik-club",
+          "kmFromStart": 12.9,
+          "fareFromStart": 58
+        },
+        {
+          "stopId": "staff-road",
+          "kmFromStart": 17.1,
+          "fareFromStart": 77
+        },
+        {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 16.7,
-          "fareFromStart": 75
+          "kmFromStart": 19.5,
+          "fareFromStart": 88
         },
         {
           "stopId": "khilkhet",
-          "kmFromStart": 18.2,
-          "fareFromStart": 82
+          "kmFromStart": 21,
+          "fareFromStart": 95
         },
         {
           "stopId": "airport",
-          "kmFromStart": 21.4,
-          "fareFromStart": 96
-        },
-        {
-          "stopId": "jashimuddin",
-          "kmFromStart": 22.9,
-          "fareFromStart": 103
-        },
-        {
-          "stopId": "rajlakshmi",
-          "kmFromStart": 23.4,
-          "fareFromStart": 105
-        },
-        {
-          "stopId": "azampur",
           "kmFromStart": 24.2,
           "fareFromStart": 109
         },
         {
+          "stopId": "jashimuddin",
+          "kmFromStart": 25.7,
+          "fareFromStart": 116
+        },
+        {
+          "stopId": "rajlakshmi",
+          "kmFromStart": 26.2,
+          "fareFromStart": 118
+        },
+        {
+          "stopId": "azampur",
+          "kmFromStart": 27,
+          "fareFromStart": 122
+        },
+        {
           "stopId": "uttara-house-building",
-          "kmFromStart": 25.3,
-          "fareFromStart": 114
+          "kmFromStart": 28.1,
+          "fareFromStart": 126
         }
       ],
       "fareOverrides": {}
@@ -2583,8 +2748,8 @@
       "brtaRouteNo": "A-101",
       "fareSource": "brta-chart",
       "fuelType": "diesel-estimated",
-      "notesEn": "Matched to BRTA A-101 (82% overlap). Diesel rate ৳2.70/km, min ৳10.",
-      "notesBn": "BRTA A-101 রুটের সাথে মিল (82%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
+      "notesEn": "Matched to BRTA A-101 (75% overlap). Diesel rate ৳2.70/km, min ৳10.",
+      "notesBn": "BRTA A-101 রুটের সাথে মিল (75%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
       "stops": [
         {
           "stopId": "mirpur-10",
@@ -2681,69 +2846,89 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "shyamoli",
+          "stopId": "japan-garden-city",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "agargaon",
-          "kmFromStart": 1.9,
+          "stopId": "shyamoli",
+          "kmFromStart": 1.6,
           "fareFromStart": 10
         },
         {
+          "stopId": "adabor",
+          "kmFromStart": 2.5,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "agargaon",
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
+        },
+        {
           "stopId": "bijoy-sarani",
-          "kmFromStart": 4.1,
-          "fareFromStart": 11
+          "kmFromStart": 7.5,
+          "fareFromStart": 20
         },
         {
           "stopId": "jahangir-gate",
-          "kmFromStart": 5.8,
-          "fareFromStart": 16
-        },
-        {
-          "stopId": "mohakhali",
-          "kmFromStart": 7,
-          "fareFromStart": 19
-        },
-        {
-          "stopId": "banani",
-          "kmFromStart": 9.4,
+          "kmFromStart": 9.2,
           "fareFromStart": 25
         },
         {
+          "stopId": "mohakhali",
+          "kmFromStart": 10.4,
+          "fareFromStart": 28
+        },
+        {
+          "stopId": "banani",
+          "kmFromStart": 12.8,
+          "fareFromStart": 35
+        },
+        {
+          "stopId": "sainik-club",
+          "kmFromStart": 13.4,
+          "fareFromStart": 36
+        },
+        {
+          "stopId": "staff-road",
+          "kmFromStart": 17.6,
+          "fareFromStart": 48
+        },
+        {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 13.8,
-          "fareFromStart": 37
-        },
-        {
-          "stopId": "khilkhet",
-          "kmFromStart": 15.3,
-          "fareFromStart": 41
-        },
-        {
-          "stopId": "airport",
-          "kmFromStart": 18.5,
-          "fareFromStart": 50
-        },
-        {
-          "stopId": "jashimuddin",
           "kmFromStart": 20,
           "fareFromStart": 54
         },
         {
-          "stopId": "rajlakshmi",
-          "kmFromStart": 20.5,
-          "fareFromStart": 55
-        },
-        {
-          "stopId": "azampur",
-          "kmFromStart": 21.3,
+          "stopId": "khilkhet",
+          "kmFromStart": 21.5,
           "fareFromStart": 58
         },
         {
+          "stopId": "airport",
+          "kmFromStart": 24.7,
+          "fareFromStart": 67
+        },
+        {
+          "stopId": "jashimuddin",
+          "kmFromStart": 26.2,
+          "fareFromStart": 71
+        },
+        {
+          "stopId": "rajlakshmi",
+          "kmFromStart": 26.7,
+          "fareFromStart": 72
+        },
+        {
+          "stopId": "azampur",
+          "kmFromStart": 27.5,
+          "fareFromStart": 74
+        },
+        {
           "stopId": "uttara-house-building",
-          "kmFromStart": 22.4,
-          "fareFromStart": 60
+          "kmFromStart": 28.6,
+          "fareFromStart": 77
         }
       ],
       "fareOverrides": {}
@@ -2761,8 +2946,8 @@
       "brtaRouteNo": "A-102",
       "fareSource": "brta-chart",
       "fuelType": "diesel-estimated",
-      "notesEn": "Matched to BRTA A-102 (100% overlap). Diesel rate ৳2.70/km, min ৳10.",
-      "notesBn": "BRTA A-102 রুটের সাথে মিল (100%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
+      "notesEn": "Matched to BRTA A-102 (88% overlap). Diesel rate ৳2.70/km, min ৳10.",
+      "notesBn": "BRTA A-102 রুটের সাথে মিল (88%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
       "stops": [
         {
           "stopId": "mirpur-12",
@@ -2835,8 +3020,13 @@
           "fareFromStart": 46
         },
         {
+          "stopId": "naya-bazar",
+          "kmFromStart": 18.9,
+          "fareFromStart": 51
+        },
+        {
           "stopId": "sadarghat",
-          "kmFromStart": 19.5,
+          "kmFromStart": 19.7,
           "fareFromStart": 53
         }
       ],
@@ -2954,8 +3144,8 @@
       "brtaRouteNo": "A-105",
       "fareSource": "brta-chart",
       "fuelType": "diesel-estimated",
-      "notesEn": "Matched to BRTA A-105 (100% overlap). Diesel rate ৳2.70/km, min ৳10.",
-      "notesBn": "BRTA A-105 রুটের সাথে মিল (100%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
+      "notesEn": "Matched to BRTA A-105 (88% overlap). Diesel rate ৳2.70/km, min ৳10.",
+      "notesBn": "BRTA A-105 রুটের সাথে মিল (88%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
       "stops": [
         {
           "stopId": "mirpur-12",
@@ -3042,94 +3232,129 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "jatrabari",
+          "stopId": "sign-board",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "sayedabad",
-          "kmFromStart": 1.3,
+          "stopId": "matuail",
+          "kmFromStart": 1.7,
           "fareFromStart": 10
+        },
+        {
+          "stopId": "rayerbag",
+          "kmFromStart": 3.1,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "jatrabari",
+          "kmFromStart": 4.4,
+          "fareFromStart": 12
+        },
+        {
+          "stopId": "sayedabad",
+          "kmFromStart": 5.7,
+          "fareFromStart": 15
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 3.7,
-          "fareFromStart": 10
+          "kmFromStart": 8.1,
+          "fareFromStart": 22
+        },
+        {
+          "stopId": "chankharpul",
+          "kmFromStart": 10,
+          "fareFromStart": 27
+        },
+        {
+          "stopId": "bakshi-bazar",
+          "kmFromStart": 10.5,
+          "fareFromStart": 28
         },
         {
           "stopId": "new-market",
-          "kmFromStart": 7.5,
-          "fareFromStart": 20
+          "kmFromStart": 12.1,
+          "fareFromStart": 33
         },
         {
           "stopId": "science-lab",
-          "kmFromStart": 8.4,
-          "fareFromStart": 23
+          "kmFromStart": 13,
+          "fareFromStart": 35
         },
         {
           "stopId": "dhanmondi-27",
-          "kmFromStart": 11,
-          "fareFromStart": 30
+          "kmFromStart": 15.6,
+          "fareFromStart": 42
         },
         {
           "stopId": "dhanmondi-32",
-          "kmFromStart": 11.7,
-          "fareFromStart": 32
-        },
-        {
-          "stopId": "farmgate",
-          "kmFromStart": 13.2,
-          "fareFromStart": 36
-        },
-        {
-          "stopId": "jahangir-gate",
-          "kmFromStart": 16.2,
+          "kmFromStart": 16.3,
           "fareFromStart": 44
         },
         {
+          "stopId": "farmgate",
+          "kmFromStart": 17.8,
+          "fareFromStart": 48
+        },
+        {
+          "stopId": "jahangir-gate",
+          "kmFromStart": 20.8,
+          "fareFromStart": 56
+        },
+        {
           "stopId": "mohakhali",
-          "kmFromStart": 17.4,
-          "fareFromStart": 47
+          "kmFromStart": 22,
+          "fareFromStart": 59
         },
         {
           "stopId": "banani",
-          "kmFromStart": 19.8,
-          "fareFromStart": 53
+          "kmFromStart": 24.4,
+          "fareFromStart": 66
+        },
+        {
+          "stopId": "sainik-club",
+          "kmFromStart": 25,
+          "fareFromStart": 68
+        },
+        {
+          "stopId": "staff-road",
+          "kmFromStart": 29.2,
+          "fareFromStart": 79
         },
         {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 24.2,
-          "fareFromStart": 65
+          "kmFromStart": 31.6,
+          "fareFromStart": 85
         },
         {
           "stopId": "khilkhet",
-          "kmFromStart": 25.7,
-          "fareFromStart": 69
+          "kmFromStart": 33.1,
+          "fareFromStart": 89
         },
         {
           "stopId": "airport",
-          "kmFromStart": 28.9,
-          "fareFromStart": 78
+          "kmFromStart": 36.3,
+          "fareFromStart": 98
         },
         {
           "stopId": "jashimuddin",
-          "kmFromStart": 30.4,
-          "fareFromStart": 82
+          "kmFromStart": 37.8,
+          "fareFromStart": 102
         },
         {
           "stopId": "rajlakshmi",
-          "kmFromStart": 30.9,
-          "fareFromStart": 83
+          "kmFromStart": 38.3,
+          "fareFromStart": 103
         },
         {
           "stopId": "azampur",
-          "kmFromStart": 31.7,
-          "fareFromStart": 86
+          "kmFromStart": 39.1,
+          "fareFromStart": 106
         },
         {
           "stopId": "uttara-house-building",
-          "kmFromStart": 32.8,
-          "fareFromStart": 89
+          "kmFromStart": 40.2,
+          "fareFromStart": 109
         }
       ],
       "fareOverrides": {}
@@ -3157,38 +3382,43 @@
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 0.8,
+          "kmFromStart": 0.7,
           "fareFromStart": 10
         },
         {
           "stopId": "kakrail",
-          "kmFromStart": 2.1,
+          "kmFromStart": 2,
           "fareFromStart": 10
         },
         {
           "stopId": "shantinagar",
-          "kmFromStart": 2.8,
+          "kmFromStart": 2.7,
           "fareFromStart": 10
         },
         {
           "stopId": "malibagh",
-          "kmFromStart": 4.4,
+          "kmFromStart": 4.3,
           "fareFromStart": 12
         },
         {
+          "stopId": "hazipara",
+          "kmFromStart": 5.4,
+          "fareFromStart": 15
+        },
+        {
           "stopId": "rampura",
-          "kmFromStart": 6.5,
-          "fareFromStart": 18
+          "kmFromStart": 6.4,
+          "fareFromStart": 17
         },
         {
           "stopId": "badda-link-road",
-          "kmFromStart": 9.2,
+          "kmFromStart": 9.1,
           "fareFromStart": 25
         },
         {
           "stopId": "notun-bazar",
-          "kmFromStart": 11.7,
-          "fareFromStart": 32
+          "kmFromStart": 11.6,
+          "fareFromStart": 31
         }
       ],
       "fareOverrides": {}
@@ -3236,8 +3466,8 @@
         },
         {
           "stopId": "gabtoli",
-          "kmFromStart": 17.3,
-          "fareFromStart": 47
+          "kmFromStart": 17.2,
+          "fareFromStart": 46
         }
       ],
       "fareOverrides": {}
@@ -3252,91 +3482,106 @@
       "minStudentFare": 10,
       "studentPassEligible": true,
       "avgFrequencyMin": 12,
-      "brtaRouteNo": "A-114",
-      "fareSource": "brta-chart",
+      "brtaRouteNo": null,
+      "fareSource": "distance-formula",
       "fuelType": "diesel-estimated",
-      "notesEn": "Matched to BRTA A-114 (82% overlap). Diesel rate ৳2.70/km, min ৳10.",
-      "notesBn": "BRTA A-114 রুটের সাথে মিল (82%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
+      "notesEn": "Estimated using BRTA diesel rate ৳2.70/km, min ৳10 (not applicable to CNG/gas buses).",
+      "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "jatrabari",
+          "stopId": "sign-board",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "sayedabad",
-          "kmFromStart": 1.3,
+          "stopId": "matuail",
+          "kmFromStart": 1.7,
           "fareFromStart": 10
         },
         {
-          "stopId": "gulistan",
-          "kmFromStart": 3.7,
+          "stopId": "rayerbag",
+          "kmFromStart": 3.1,
           "fareFromStart": 10
         },
         {
-          "stopId": "paltan",
-          "kmFromStart": 4.5,
+          "stopId": "jatrabari",
+          "kmFromStart": 4.4,
           "fareFromStart": 12
         },
         {
-          "stopId": "high-court",
-          "kmFromStart": 5.4,
+          "stopId": "sayedabad",
+          "kmFromStart": 5.7,
           "fareFromStart": 15
         },
         {
-          "stopId": "matsya-bhaban",
-          "kmFromStart": 6.1,
-          "fareFromStart": 16
-        },
-        {
-          "stopId": "shahbagh",
-          "kmFromStart": 7,
-          "fareFromStart": 19
-        },
-        {
-          "stopId": "bangla-motor",
+          "stopId": "gulistan",
           "kmFromStart": 8.1,
           "fareFromStart": 22
         },
         {
-          "stopId": "karwan-bazar",
+          "stopId": "paltan",
           "kmFromStart": 8.8,
           "fareFromStart": 24
         },
         {
-          "stopId": "farmgate",
-          "kmFromStart": 9.9,
-          "fareFromStart": 27
+          "stopId": "high-court",
+          "kmFromStart": 9.7,
+          "fareFromStart": 26
         },
         {
-          "stopId": "asad-gate",
-          "kmFromStart": 11.9,
-          "fareFromStart": 32
+          "stopId": "matsya-bhaban",
+          "kmFromStart": 10.4,
+          "fareFromStart": 28
         },
         {
-          "stopId": "college-gate",
+          "stopId": "shahbagh",
+          "kmFromStart": 11.3,
+          "fareFromStart": 31
+        },
+        {
+          "stopId": "bangla-motor",
+          "kmFromStart": 12.4,
+          "fareFromStart": 33
+        },
+        {
+          "stopId": "karwan-bazar",
           "kmFromStart": 13.1,
           "fareFromStart": 35
         },
         {
+          "stopId": "farmgate",
+          "kmFromStart": 14.2,
+          "fareFromStart": 38
+        },
+        {
+          "stopId": "asad-gate",
+          "kmFromStart": 16.2,
+          "fareFromStart": 44
+        },
+        {
+          "stopId": "college-gate",
+          "kmFromStart": 17.4,
+          "fareFromStart": 47
+        },
+        {
           "stopId": "agargaon",
-          "kmFromStart": 14.9,
-          "fareFromStart": 40
+          "kmFromStart": 19.2,
+          "fareFromStart": 52
         },
         {
           "stopId": "shyamoli",
-          "kmFromStart": 16.8,
-          "fareFromStart": 45
+          "kmFromStart": 21.1,
+          "fareFromStart": 57
         },
         {
           "stopId": "technical",
-          "kmFromStart": 18.8,
-          "fareFromStart": 51
+          "kmFromStart": 23.1,
+          "fareFromStart": 62
         },
         {
           "stopId": "gabtoli",
-          "kmFromStart": 19.9,
-          "fareFromStart": 54
+          "kmFromStart": 24.2,
+          "fareFromStart": 65
         }
       ],
       "fareOverrides": {}
@@ -3369,88 +3614,93 @@
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 1.8,
+          "kmFromStart": 1.7,
           "fareFromStart": 10
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 2.7,
+          "kmFromStart": 2.6,
           "fareFromStart": 10
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 3.4,
+          "kmFromStart": 3.3,
           "fareFromStart": 10
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 4.3,
-          "fareFromStart": 12
+          "kmFromStart": 4.2,
+          "fareFromStart": 11
         },
         {
           "stopId": "bangla-motor",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
         },
         {
           "stopId": "karwan-bazar",
-          "kmFromStart": 6.1,
+          "kmFromStart": 6,
           "fareFromStart": 16
         },
         {
           "stopId": "farmgate",
-          "kmFromStart": 7.2,
+          "kmFromStart": 7.1,
           "fareFromStart": 19
         },
         {
           "stopId": "jahangir-gate",
-          "kmFromStart": 10.2,
-          "fareFromStart": 28
+          "kmFromStart": 10.1,
+          "fareFromStart": 27
         },
         {
           "stopId": "mohakhali",
-          "kmFromStart": 11.4,
+          "kmFromStart": 11.3,
           "fareFromStart": 31
         },
         {
           "stopId": "banani",
-          "kmFromStart": 13.8,
+          "kmFromStart": 13.7,
           "fareFromStart": 37
         },
         {
-          "stopId": "kuril-bishwa-road",
-          "kmFromStart": 18.2,
-          "fareFromStart": 49
+          "stopId": "staff-road",
+          "kmFromStart": 17.4,
+          "fareFromStart": 47
         },
         {
-          "stopId": "khilkhet",
-          "kmFromStart": 19.7,
+          "stopId": "kuril-bishwa-road",
+          "kmFromStart": 19.8,
           "fareFromStart": 53
         },
         {
-          "stopId": "airport",
-          "kmFromStart": 22.9,
-          "fareFromStart": 62
+          "stopId": "khilkhet",
+          "kmFromStart": 21.3,
+          "fareFromStart": 58
         },
         {
-          "stopId": "jashimuddin",
-          "kmFromStart": 24.4,
+          "stopId": "airport",
+          "kmFromStart": 24.5,
           "fareFromStart": 66
         },
         {
+          "stopId": "jashimuddin",
+          "kmFromStart": 26,
+          "fareFromStart": 70
+        },
+        {
           "stopId": "rajlakshmi",
-          "kmFromStart": 24.9,
-          "fareFromStart": 67
+          "kmFromStart": 26.5,
+          "fareFromStart": 72
         },
         {
           "stopId": "azampur",
-          "kmFromStart": 25.7,
-          "fareFromStart": 69
+          "kmFromStart": 27.3,
+          "fareFromStart": 74
         },
         {
           "stopId": "uttara-house-building",
-          "kmFromStart": 26.8,
-          "fareFromStart": 72
+          "kmFromStart": 28.4,
+          "fareFromStart": 77
         }
       ],
       "fareOverrides": {}
@@ -3483,67 +3733,67 @@
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 1.8,
+          "kmFromStart": 1.7,
           "fareFromStart": 10
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 2.7,
+          "kmFromStart": 2.6,
           "fareFromStart": 10
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 3.4,
+          "kmFromStart": 3.3,
           "fareFromStart": 10
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 4.3,
-          "fareFromStart": 12
+          "kmFromStart": 4.2,
+          "fareFromStart": 11
         },
         {
           "stopId": "bangla-motor",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
         },
         {
           "stopId": "karwan-bazar",
-          "kmFromStart": 6.1,
+          "kmFromStart": 6,
           "fareFromStart": 16
         },
         {
           "stopId": "farmgate",
-          "kmFromStart": 7.2,
+          "kmFromStart": 7.1,
           "fareFromStart": 19
         },
         {
           "stopId": "asad-gate",
-          "kmFromStart": 9.2,
+          "kmFromStart": 9.1,
           "fareFromStart": 25
         },
         {
           "stopId": "college-gate",
-          "kmFromStart": 10.4,
+          "kmFromStart": 10.3,
           "fareFromStart": 28
         },
         {
           "stopId": "agargaon",
-          "kmFromStart": 12.2,
+          "kmFromStart": 12.1,
           "fareFromStart": 33
         },
         {
           "stopId": "shyamoli",
-          "kmFromStart": 14.1,
+          "kmFromStart": 14,
           "fareFromStart": 38
         },
         {
           "stopId": "technical",
-          "kmFromStart": 16.1,
+          "kmFromStart": 16,
           "fareFromStart": 43
         },
         {
           "stopId": "gabtoli",
-          "kmFromStart": 17.2,
+          "kmFromStart": 17.1,
           "fareFromStart": 46
         }
       ],
@@ -3635,84 +3885,89 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "motijheel",
+          "stopId": "kamalapur",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
+          "stopId": "motijheel",
+          "kmFromStart": 1.1,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "gulistan",
-          "kmFromStart": 1,
+          "kmFromStart": 2.1,
           "fareFromStart": 10
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 1.8,
+          "kmFromStart": 2.8,
           "fareFromStart": 10
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 2.7,
+          "kmFromStart": 3.7,
           "fareFromStart": 10
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 3.4,
-          "fareFromStart": 10
-        },
-        {
-          "stopId": "shahbagh",
-          "kmFromStart": 4.3,
+          "kmFromStart": 4.4,
           "fareFromStart": 12
         },
         {
+          "stopId": "shahbagh",
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
+        },
+        {
           "stopId": "bangla-motor",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
+          "kmFromStart": 6.4,
+          "fareFromStart": 17
         },
         {
           "stopId": "karwan-bazar",
-          "kmFromStart": 6.1,
-          "fareFromStart": 16
-        },
-        {
-          "stopId": "farmgate",
-          "kmFromStart": 7.2,
+          "kmFromStart": 7.1,
           "fareFromStart": 19
         },
         {
+          "stopId": "farmgate",
+          "kmFromStart": 8.2,
+          "fareFromStart": 22
+        },
+        {
           "stopId": "jahangir-gate",
-          "kmFromStart": 10.2,
-          "fareFromStart": 28
+          "kmFromStart": 11.2,
+          "fareFromStart": 30
         },
         {
           "stopId": "mohakhali",
-          "kmFromStart": 11.4,
-          "fareFromStart": 31
+          "kmFromStart": 12.4,
+          "fareFromStart": 33
         },
         {
           "stopId": "gulshan-1",
-          "kmFromStart": 13.9,
-          "fareFromStart": 38
+          "kmFromStart": 14.9,
+          "fareFromStart": 40
         },
         {
           "stopId": "badda-link-road",
-          "kmFromStart": 15.1,
-          "fareFromStart": 41
+          "kmFromStart": 16.1,
+          "fareFromStart": 43
         },
         {
           "stopId": "notun-bazar",
-          "kmFromStart": 17.6,
-          "fareFromStart": 48
+          "kmFromStart": 18.6,
+          "fareFromStart": 50
         },
         {
           "stopId": "jamuna-future-park",
-          "kmFromStart": 19.8,
-          "fareFromStart": 53
+          "kmFromStart": 20.8,
+          "fareFromStart": 56
         },
         {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 20.9,
-          "fareFromStart": 56
+          "kmFromStart": 21.9,
+          "fareFromStart": 59
         }
       ],
       "fareOverrides": {}
@@ -3745,77 +4000,82 @@
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 1.8,
+          "kmFromStart": 1.7,
           "fareFromStart": 10
         },
         {
           "stopId": "kakrail",
-          "kmFromStart": 3.1,
+          "kmFromStart": 3,
           "fareFromStart": 10
         },
         {
           "stopId": "shantinagar",
-          "kmFromStart": 3.8,
+          "kmFromStart": 3.7,
           "fareFromStart": 10
         },
         {
           "stopId": "malibagh",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
+        },
+        {
+          "stopId": "hazipara",
+          "kmFromStart": 6.4,
+          "fareFromStart": 17
         },
         {
           "stopId": "rampura",
-          "kmFromStart": 7.5,
+          "kmFromStart": 7.4,
           "fareFromStart": 20
         },
         {
           "stopId": "badda-link-road",
-          "kmFromStart": 10.2,
-          "fareFromStart": 28
+          "kmFromStart": 10.1,
+          "fareFromStart": 27
         },
         {
           "stopId": "notun-bazar",
-          "kmFromStart": 12.7,
+          "kmFromStart": 12.6,
           "fareFromStart": 34
         },
         {
           "stopId": "jamuna-future-park",
-          "kmFromStart": 14.9,
+          "kmFromStart": 14.8,
           "fareFromStart": 40
         },
         {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 16,
+          "kmFromStart": 15.9,
           "fareFromStart": 43
         },
         {
           "stopId": "khilkhet",
-          "kmFromStart": 17.5,
+          "kmFromStart": 17.4,
           "fareFromStart": 47
         },
         {
           "stopId": "airport",
-          "kmFromStart": 20.7,
+          "kmFromStart": 20.6,
           "fareFromStart": 56
         },
         {
           "stopId": "jashimuddin",
-          "kmFromStart": 22.2,
+          "kmFromStart": 22.1,
           "fareFromStart": 60
         },
         {
           "stopId": "rajlakshmi",
-          "kmFromStart": 22.7,
+          "kmFromStart": 22.6,
           "fareFromStart": 61
         },
         {
           "stopId": "azampur",
-          "kmFromStart": 23.5,
+          "kmFromStart": 23.4,
           "fareFromStart": 63
         },
         {
           "stopId": "uttara-house-building",
-          "kmFromStart": 24.6,
+          "kmFromStart": 24.5,
           "fareFromStart": 66
         }
       ],
@@ -3848,48 +4108,53 @@
           "fareFromStart": 10
         },
         {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 2.9,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "jigatola",
-          "kmFromStart": 3.4,
+          "kmFromStart": 3.3,
           "fareFromStart": 10
         },
         {
           "stopId": "science-lab",
-          "kmFromStart": 4.9,
+          "kmFromStart": 4.8,
           "fareFromStart": 13
         },
         {
           "stopId": "bata-signal",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 6.7,
+          "kmFromStart": 6.5,
           "fareFromStart": 18
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 7.6,
-          "fareFromStart": 21
+          "kmFromStart": 7.4,
+          "fareFromStart": 20
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 8.3,
+          "kmFromStart": 8.1,
           "fareFromStart": 22
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 9.2,
-          "fareFromStart": 25
+          "kmFromStart": 9,
+          "fareFromStart": 24
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 9.9,
-          "fareFromStart": 27
+          "kmFromStart": 9.7,
+          "fareFromStart": 26
         },
         {
           "stopId": "motijheel",
-          "kmFromStart": 10.9,
+          "kmFromStart": 10.7,
           "fareFromStart": 29
         }
       ],
@@ -3972,32 +4237,32 @@
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 2.8,
+          "kmFromStart": 2.7,
           "fareFromStart": 10
         },
         {
           "stopId": "mirpur-2",
-          "kmFromStart": 3.8,
+          "kmFromStart": 3.7,
           "fareFromStart": 10
         },
         {
           "stopId": "mirpur-1",
-          "kmFromStart": 5.2,
+          "kmFromStart": 5.1,
           "fareFromStart": 14
         },
         {
           "stopId": "ansar-camp",
-          "kmFromStart": 7,
+          "kmFromStart": 6.9,
           "fareFromStart": 19
         },
         {
           "stopId": "technical",
-          "kmFromStart": 7.6,
-          "fareFromStart": 21
+          "kmFromStart": 7.5,
+          "fareFromStart": 20
         },
         {
           "stopId": "gabtoli",
-          "kmFromStart": 8.7,
+          "kmFromStart": 8.6,
           "fareFromStart": 23
         }
       ],
@@ -4025,14 +4290,19 @@
           "fareFromStart": 0
         },
         {
+          "stopId": "sainik-club",
+          "kmFromStart": 2.1,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "banani",
-          "kmFromStart": 2.3,
+          "kmFromStart": 2.7,
           "fareFromStart": 10
         },
         {
           "stopId": "mohakhali",
-          "kmFromStart": 4.7,
-          "fareFromStart": 13
+          "kmFromStart": 5.1,
+          "fareFromStart": 14
         }
       ],
       "fareOverrides": {}
@@ -4054,64 +4324,89 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "jatrabari",
+          "stopId": "sign-board",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "sayedabad",
-          "kmFromStart": 1.3,
+          "stopId": "matuail",
+          "kmFromStart": 1.7,
           "fareFromStart": 10
         },
         {
-          "stopId": "gulistan",
-          "kmFromStart": 3.7,
+          "stopId": "rayerbag",
+          "kmFromStart": 3.1,
           "fareFromStart": 10
         },
         {
-          "stopId": "paltan",
-          "kmFromStart": 4.5,
+          "stopId": "jatrabari",
+          "kmFromStart": 4.4,
           "fareFromStart": 12
         },
         {
-          "stopId": "high-court",
-          "kmFromStart": 5.4,
+          "stopId": "sayedabad",
+          "kmFromStart": 5.7,
           "fareFromStart": 15
         },
         {
-          "stopId": "matsya-bhaban",
-          "kmFromStart": 6.1,
-          "fareFromStart": 16
-        },
-        {
-          "stopId": "shahbagh",
-          "kmFromStart": 7,
-          "fareFromStart": 19
-        },
-        {
-          "stopId": "bata-signal",
-          "kmFromStart": 8.3,
+          "stopId": "gulistan",
+          "kmFromStart": 8.1,
           "fareFromStart": 22
         },
         {
-          "stopId": "science-lab",
+          "stopId": "paltan",
           "kmFromStart": 8.8,
           "fareFromStart": 24
         },
         {
-          "stopId": "jigatola",
-          "kmFromStart": 10.3,
+          "stopId": "high-court",
+          "kmFromStart": 9.7,
+          "fareFromStart": 26
+        },
+        {
+          "stopId": "matsya-bhaban",
+          "kmFromStart": 10.4,
           "fareFromStart": 28
         },
         {
+          "stopId": "shahbagh",
+          "kmFromStart": 11.3,
+          "fareFromStart": 31
+        },
+        {
+          "stopId": "bata-signal",
+          "kmFromStart": 12.5,
+          "fareFromStart": 34
+        },
+        {
+          "stopId": "science-lab",
+          "kmFromStart": 13,
+          "fareFromStart": 35
+        },
+        {
+          "stopId": "jigatola",
+          "kmFromStart": 14.5,
+          "fareFromStart": 39
+        },
+        {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 14.9,
+          "fareFromStart": 40
+        },
+        {
           "stopId": "shankar",
-          "kmFromStart": 11.7,
-          "fareFromStart": 32
+          "kmFromStart": 15.8,
+          "fareFromStart": 43
         },
         {
           "stopId": "mohammadpur",
-          "kmFromStart": 13.7,
-          "fareFromStart": 37
+          "kmFromStart": 17.8,
+          "fareFromStart": 48
+        },
+        {
+          "stopId": "bosila",
+          "kmFromStart": 20.2,
+          "fareFromStart": 55
         }
       ],
       "fareOverrides": {}
@@ -4138,54 +4433,69 @@
           "fareFromStart": 0
         },
         {
-          "stopId": "new-market",
-          "kmFromStart": 3.8,
+          "stopId": "chankharpul",
+          "kmFromStart": 1.9,
           "fareFromStart": 10
         },
         {
+          "stopId": "bakshi-bazar",
+          "kmFromStart": 2.4,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "new-market",
+          "kmFromStart": 4,
+          "fareFromStart": 11
+        },
+        {
           "stopId": "science-lab",
-          "kmFromStart": 4.7,
+          "kmFromStart": 4.9,
           "fareFromStart": 13
         },
         {
           "stopId": "dhanmondi-27",
-          "kmFromStart": 7.3,
+          "kmFromStart": 7.5,
           "fareFromStart": 20
         },
         {
           "stopId": "dhanmondi-32",
-          "kmFromStart": 8,
+          "kmFromStart": 8.2,
           "fareFromStart": 22
         },
         {
           "stopId": "asad-gate",
-          "kmFromStart": 9.4,
-          "fareFromStart": 25
+          "kmFromStart": 9.6,
+          "fareFromStart": 26
         },
         {
           "stopId": "college-gate",
-          "kmFromStart": 10.6,
+          "kmFromStart": 10.8,
           "fareFromStart": 29
         },
         {
           "stopId": "agargaon",
-          "kmFromStart": 12.4,
-          "fareFromStart": 33
+          "kmFromStart": 12.6,
+          "fareFromStart": 34
         },
         {
           "stopId": "shyamoli",
-          "kmFromStart": 14.3,
+          "kmFromStart": 14.5,
           "fareFromStart": 39
         },
         {
           "stopId": "technical",
-          "kmFromStart": 16.3,
-          "fareFromStart": 44
+          "kmFromStart": 16.5,
+          "fareFromStart": 45
+        },
+        {
+          "stopId": "darussalam",
+          "kmFromStart": 16.7,
+          "fareFromStart": 45
         },
         {
           "stopId": "gabtoli",
-          "kmFromStart": 17.4,
-          "fareFromStart": 47
+          "kmFromStart": 17.7,
+          "fareFromStart": 48
         }
       ],
       "fareOverrides": {}
@@ -4301,39 +4611,49 @@
           "fareFromStart": 0
         },
         {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 0.9,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "jigatola",
-          "kmFromStart": 1.4,
+          "kmFromStart": 1.3,
           "fareFromStart": 10
         },
         {
           "stopId": "science-lab",
-          "kmFromStart": 2.9,
+          "kmFromStart": 2.8,
           "fareFromStart": 10
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 4.6,
+          "kmFromStart": 4.5,
           "fareFromStart": 12
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 5.5,
+          "kmFromStart": 5.4,
           "fareFromStart": 15
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 6.9,
-          "fareFromStart": 19
+          "kmFromStart": 6.8,
+          "fareFromStart": 18
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 7.7,
-          "fareFromStart": 21
+          "kmFromStart": 7.5,
+          "fareFromStart": 20
         },
         {
           "stopId": "motijheel",
-          "kmFromStart": 8.7,
+          "kmFromStart": 8.5,
           "fareFromStart": 23
+        },
+        {
+          "stopId": "arambagh",
+          "kmFromStart": 8.8,
+          "fareFromStart": 24
         }
       ],
       "fareOverrides": {}
@@ -4355,74 +4675,94 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "jatrabari",
+          "stopId": "postagola",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "sayedabad",
-          "kmFromStart": 1.3,
+          "stopId": "jatrabari",
+          "kmFromStart": 3,
           "fareFromStart": 10
         },
         {
-          "stopId": "malibagh",
-          "kmFromStart": 6.5,
-          "fareFromStart": 18
+          "stopId": "sayedabad",
+          "kmFromStart": 4.3,
+          "fareFromStart": 12
         },
         {
-          "stopId": "rampura",
-          "kmFromStart": 8.6,
+          "stopId": "mugdapara",
+          "kmFromStart": 6.4,
+          "fareFromStart": 17
+        },
+        {
+          "stopId": "bashabo",
+          "kmFromStart": 8.4,
           "fareFromStart": 23
         },
         {
+          "stopId": "khilgaon",
+          "kmFromStart": 9.9,
+          "fareFromStart": 27
+        },
+        {
+          "stopId": "malibagh",
+          "kmFromStart": 11.8,
+          "fareFromStart": 32
+        },
+        {
+          "stopId": "rampura",
+          "kmFromStart": 13.9,
+          "fareFromStart": 38
+        },
+        {
           "stopId": "badda-link-road",
-          "kmFromStart": 11.3,
-          "fareFromStart": 31
+          "kmFromStart": 16.6,
+          "fareFromStart": 45
         },
         {
           "stopId": "notun-bazar",
-          "kmFromStart": 13.8,
-          "fareFromStart": 37
+          "kmFromStart": 19.1,
+          "fareFromStart": 52
         },
         {
           "stopId": "jamuna-future-park",
-          "kmFromStart": 16,
-          "fareFromStart": 43
+          "kmFromStart": 21.3,
+          "fareFromStart": 58
         },
         {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 17.1,
-          "fareFromStart": 46
+          "kmFromStart": 22.4,
+          "fareFromStart": 60
         },
         {
           "stopId": "khilkhet",
-          "kmFromStart": 18.6,
-          "fareFromStart": 50
+          "kmFromStart": 23.9,
+          "fareFromStart": 65
         },
         {
           "stopId": "airport",
-          "kmFromStart": 21.8,
-          "fareFromStart": 59
+          "kmFromStart": 27.1,
+          "fareFromStart": 73
         },
         {
           "stopId": "jashimuddin",
-          "kmFromStart": 23.3,
-          "fareFromStart": 63
+          "kmFromStart": 28.6,
+          "fareFromStart": 77
         },
         {
           "stopId": "rajlakshmi",
-          "kmFromStart": 23.8,
-          "fareFromStart": 64
+          "kmFromStart": 29.1,
+          "fareFromStart": 79
         },
         {
           "stopId": "azampur",
-          "kmFromStart": 24.6,
-          "fareFromStart": 66
+          "kmFromStart": 29.9,
+          "fareFromStart": 81
         },
         {
           "stopId": "uttara-house-building",
-          "kmFromStart": 25.7,
-          "fareFromStart": 69
+          "kmFromStart": 31,
+          "fareFromStart": 84
         }
       ],
       "fareOverrides": {}
@@ -4451,6 +4791,11 @@
         {
           "stopId": "science-lab",
           "kmFromStart": 0.9,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "katabon",
+          "kmFromStart": 2,
           "fareFromStart": 10
         },
         {
@@ -4567,47 +4912,57 @@
           "fareFromStart": 0
         },
         {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 0.9,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "jigatola",
-          "kmFromStart": 1.4,
+          "kmFromStart": 1.3,
           "fareFromStart": 10
         },
         {
           "stopId": "science-lab",
-          "kmFromStart": 2.9,
+          "kmFromStart": 2.8,
           "fareFromStart": 10
         },
         {
           "stopId": "bata-signal",
-          "kmFromStart": 3.4,
+          "kmFromStart": 3.3,
           "fareFromStart": 10
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 4.7,
-          "fareFromStart": 13
+          "kmFromStart": 4.5,
+          "fareFromStart": 12
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 5.6,
+          "kmFromStart": 5.4,
           "fareFromStart": 15
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 6.3,
-          "fareFromStart": 17
+          "kmFromStart": 6.1,
+          "fareFromStart": 16
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 7.2,
+          "kmFromStart": 7,
           "fareFromStart": 19
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 8,
-          "fareFromStart": 22
+          "kmFromStart": 7.7,
+          "fareFromStart": 21
         },
         {
           "stopId": "motijheel",
+          "kmFromStart": 8.7,
+          "fareFromStart": 23
+        },
+        {
+          "stopId": "arambagh",
           "kmFromStart": 9,
           "fareFromStart": 24
         }
@@ -4671,83 +5026,98 @@
       "brtaRouteNo": "A-114",
       "fareSource": "brta-chart",
       "fuelType": "diesel-estimated",
-      "notesEn": "Matched to BRTA A-114 (91% overlap). Diesel rate ৳2.70/km, min ৳10.",
-      "notesBn": "BRTA A-114 রুটের সাথে মিল (91%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
+      "notesEn": "Matched to BRTA A-114 (85% overlap). Diesel rate ৳2.70/km, min ৳10.",
+      "notesBn": "BRTA A-114 রুটের সাথে মিল (85%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
       "stops": [
         {
-          "stopId": "mirpur-1",
+          "stopId": "chiriyakhana",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "ansar-camp",
-          "kmFromStart": 1.8,
+          "stopId": "mirpur-1",
+          "kmFromStart": 2.2,
           "fareFromStart": 10
+        },
+        {
+          "stopId": "ansar-camp",
+          "kmFromStart": 4,
+          "fareFromStart": 11
         },
         {
           "stopId": "technical",
-          "kmFromStart": 2.4,
-          "fareFromStart": 10
-        },
-        {
-          "stopId": "shyamoli",
-          "kmFromStart": 4.4,
+          "kmFromStart": 4.6,
           "fareFromStart": 12
         },
         {
+          "stopId": "shyamoli",
+          "kmFromStart": 6.6,
+          "fareFromStart": 18
+        },
+        {
           "stopId": "agargaon",
-          "kmFromStart": 6.3,
-          "fareFromStart": 17
+          "kmFromStart": 8.5,
+          "fareFromStart": 23
         },
         {
           "stopId": "college-gate",
-          "kmFromStart": 8.1,
-          "fareFromStart": 22
+          "kmFromStart": 10.3,
+          "fareFromStart": 28
         },
         {
           "stopId": "asad-gate",
-          "kmFromStart": 9.3,
-          "fareFromStart": 25
-        },
-        {
-          "stopId": "farmgate",
-          "kmFromStart": 11.3,
+          "kmFromStart": 11.5,
           "fareFromStart": 31
         },
         {
+          "stopId": "farmgate",
+          "kmFromStart": 13.5,
+          "fareFromStart": 36
+        },
+        {
           "stopId": "karwan-bazar",
-          "kmFromStart": 12.4,
-          "fareFromStart": 33
+          "kmFromStart": 14.6,
+          "fareFromStart": 39
         },
         {
           "stopId": "bangla-motor",
-          "kmFromStart": 13.1,
-          "fareFromStart": 35
-        },
-        {
-          "stopId": "shahbagh",
-          "kmFromStart": 14.2,
-          "fareFromStart": 38
-        },
-        {
-          "stopId": "matsya-bhaban",
-          "kmFromStart": 15.1,
+          "kmFromStart": 15.3,
           "fareFromStart": 41
         },
         {
+          "stopId": "shahbagh",
+          "kmFromStart": 16.4,
+          "fareFromStart": 44
+        },
+        {
+          "stopId": "matsya-bhaban",
+          "kmFromStart": 17.3,
+          "fareFromStart": 47
+        },
+        {
           "stopId": "high-court",
-          "kmFromStart": 15.8,
-          "fareFromStart": 43
+          "kmFromStart": 18,
+          "fareFromStart": 49
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 16.7,
-          "fareFromStart": 45
+          "kmFromStart": 18.9,
+          "fareFromStart": 51
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 17.4,
-          "fareFromStart": 47
+          "kmFromStart": 19.6,
+          "fareFromStart": 53
+        },
+        {
+          "stopId": "naya-bazar",
+          "kmFromStart": 21.6,
+          "fareFromStart": 58
+        },
+        {
+          "stopId": "babubazar",
+          "kmFromStart": 22.3,
+          "fareFromStart": 60
         }
       ],
       "fareOverrides": {}
@@ -4839,67 +5209,67 @@
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 0.8,
+          "kmFromStart": 0.7,
           "fareFromStart": 10
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 1.7,
+          "kmFromStart": 1.6,
           "fareFromStart": 10
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 2.4,
+          "kmFromStart": 2.3,
           "fareFromStart": 10
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 3.3,
+          "kmFromStart": 3.2,
           "fareFromStart": 10
         },
         {
           "stopId": "bangla-motor",
-          "kmFromStart": 4.4,
+          "kmFromStart": 4.3,
           "fareFromStart": 12
         },
         {
           "stopId": "karwan-bazar",
-          "kmFromStart": 5.1,
+          "kmFromStart": 5,
           "fareFromStart": 14
         },
         {
           "stopId": "farmgate",
-          "kmFromStart": 6.2,
-          "fareFromStart": 17
+          "kmFromStart": 6.1,
+          "fareFromStart": 16
         },
         {
           "stopId": "agargaon",
-          "kmFromStart": 9.5,
-          "fareFromStart": 26
+          "kmFromStart": 9.4,
+          "fareFromStart": 25
         },
         {
           "stopId": "shewrapara",
-          "kmFromStart": 11.5,
+          "kmFromStart": 11.4,
           "fareFromStart": 31
         },
         {
           "stopId": "kazipara",
-          "kmFromStart": 12.5,
-          "fareFromStart": 34
+          "kmFromStart": 12.4,
+          "fareFromStart": 33
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 13.9,
-          "fareFromStart": 38
+          "kmFromStart": 13.8,
+          "fareFromStart": 37
         },
         {
           "stopId": "mirpur-11",
-          "kmFromStart": 15.6,
+          "kmFromStart": 15.5,
           "fareFromStart": 42
         },
         {
           "stopId": "mirpur-12",
-          "kmFromStart": 17,
+          "kmFromStart": 16.9,
           "fareFromStart": 46
         }
       ],
@@ -4966,54 +5336,74 @@
           "fareFromStart": 10
         },
         {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 2.9,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "jigatola",
-          "kmFromStart": 3.4,
+          "kmFromStart": 3.3,
           "fareFromStart": 10
         },
         {
           "stopId": "science-lab",
-          "kmFromStart": 4.9,
+          "kmFromStart": 4.8,
           "fareFromStart": 13
         },
         {
           "stopId": "bata-signal",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 6.7,
+          "kmFromStart": 6.5,
           "fareFromStart": 18
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 7.6,
-          "fareFromStart": 21
+          "kmFromStart": 7.4,
+          "fareFromStart": 20
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 8.3,
+          "kmFromStart": 8.1,
           "fareFromStart": 22
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 9.2,
-          "fareFromStart": 25
+          "kmFromStart": 9,
+          "fareFromStart": 24
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 9.9,
-          "fareFromStart": 27
+          "kmFromStart": 9.7,
+          "fareFromStart": 26
         },
         {
           "stopId": "sayedabad",
-          "kmFromStart": 12.3,
+          "kmFromStart": 12.1,
           "fareFromStart": 33
         },
         {
           "stopId": "jatrabari",
-          "kmFromStart": 13.6,
-          "fareFromStart": 37
+          "kmFromStart": 13.4,
+          "fareFromStart": 36
+        },
+        {
+          "stopId": "rayerbag",
+          "kmFromStart": 14.7,
+          "fareFromStart": 40
+        },
+        {
+          "stopId": "matuail",
+          "kmFromStart": 16.1,
+          "fareFromStart": 43
+        },
+        {
+          "stopId": "sign-board",
+          "kmFromStart": 17.8,
+          "fareFromStart": 48
         }
       ],
       "fareOverrides": {}
@@ -5045,38 +5435,48 @@
           "fareFromStart": 10
         },
         {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 2.9,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "jigatola",
-          "kmFromStart": 3.4,
+          "kmFromStart": 3.3,
           "fareFromStart": 10
         },
         {
           "stopId": "science-lab",
-          "kmFromStart": 4.9,
+          "kmFromStart": 4.8,
           "fareFromStart": 13
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 6.6,
+          "kmFromStart": 6.5,
           "fareFromStart": 18
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 7.5,
+          "kmFromStart": 7.4,
           "fareFromStart": 20
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 8.9,
+          "kmFromStart": 8.8,
           "fareFromStart": 24
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 9.7,
+          "kmFromStart": 9.5,
           "fareFromStart": 26
         },
         {
           "stopId": "motijheel",
-          "kmFromStart": 10.7,
+          "kmFromStart": 10.5,
+          "fareFromStart": 28
+        },
+        {
+          "stopId": "arambagh",
+          "kmFromStart": 10.8,
           "fareFromStart": 29
         }
       ],
@@ -5125,53 +5525,187 @@
         },
         {
           "stopId": "mogbazar",
-          "kmFromStart": 5.8,
-          "fareFromStart": 16
+          "kmFromStart": 5.7,
+          "fareFromStart": 15
         },
         {
           "stopId": "mohakhali",
-          "kmFromStart": 9.9,
-          "fareFromStart": 27
+          "kmFromStart": 9.8,
+          "fareFromStart": 26
         },
         {
           "stopId": "banani",
-          "kmFromStart": 12.3,
+          "kmFromStart": 12.2,
           "fareFromStart": 33
         },
         {
+          "stopId": "sainik-club",
+          "kmFromStart": 12.8,
+          "fareFromStart": 35
+        },
+        {
+          "stopId": "staff-road",
+          "kmFromStart": 17,
+          "fareFromStart": 46
+        },
+        {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 16.7,
-          "fareFromStart": 45
+          "kmFromStart": 19.4,
+          "fareFromStart": 52
         },
         {
           "stopId": "khilkhet",
-          "kmFromStart": 18.2,
-          "fareFromStart": 49
+          "kmFromStart": 20.9,
+          "fareFromStart": 56
         },
         {
           "stopId": "airport",
-          "kmFromStart": 21.4,
-          "fareFromStart": 58
-        },
-        {
-          "stopId": "jashimuddin",
-          "kmFromStart": 22.9,
-          "fareFromStart": 62
-        },
-        {
-          "stopId": "rajlakshmi",
-          "kmFromStart": 23.4,
-          "fareFromStart": 63
-        },
-        {
-          "stopId": "azampur",
-          "kmFromStart": 24.2,
+          "kmFromStart": 24.1,
           "fareFromStart": 65
         },
         {
+          "stopId": "jashimuddin",
+          "kmFromStart": 25.6,
+          "fareFromStart": 69
+        },
+        {
+          "stopId": "rajlakshmi",
+          "kmFromStart": 26.1,
+          "fareFromStart": 70
+        },
+        {
+          "stopId": "azampur",
+          "kmFromStart": 26.9,
+          "fareFromStart": 73
+        },
+        {
           "stopId": "uttara-house-building",
+          "kmFromStart": 28,
+          "fareFromStart": 76
+        }
+      ],
+      "fareOverrides": {}
+    },
+    {
+      "id": "green-anabil",
+      "nameEn": "Green Anabil",
+      "nameBn": "গ্রীন অনাবিল বাস",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 12,
+      "brtaRouteNo": null,
+      "fareSource": "distance-formula",
+      "fuelType": "diesel-estimated",
+      "notesEn": "Estimated using BRTA diesel rate ৳2.70/km, min ৳10 (not applicable to CNG/gas buses).",
+      "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
+      "stops": [
+        {
+          "stopId": "sign-board",
+          "kmFromStart": 0,
+          "fareFromStart": 0
+        },
+        {
+          "stopId": "matuail",
+          "kmFromStart": 1.7,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "rayerbag",
+          "kmFromStart": 3.1,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "jatrabari",
+          "kmFromStart": 4.4,
+          "fareFromStart": 12
+        },
+        {
+          "stopId": "sayedabad",
+          "kmFromStart": 5.7,
+          "fareFromStart": 15
+        },
+        {
+          "stopId": "mugdapara",
+          "kmFromStart": 7.8,
+          "fareFromStart": 21
+        },
+        {
+          "stopId": "bashabo",
+          "kmFromStart": 9.8,
+          "fareFromStart": 26
+        },
+        {
+          "stopId": "khilgaon",
+          "kmFromStart": 11.3,
+          "fareFromStart": 31
+        },
+        {
+          "stopId": "malibagh",
+          "kmFromStart": 13.2,
+          "fareFromStart": 36
+        },
+        {
+          "stopId": "hazipara",
+          "kmFromStart": 14.3,
+          "fareFromStart": 39
+        },
+        {
+          "stopId": "rampura",
+          "kmFromStart": 15.3,
+          "fareFromStart": 41
+        },
+        {
+          "stopId": "badda-link-road",
+          "kmFromStart": 18,
+          "fareFromStart": 49
+        },
+        {
+          "stopId": "notun-bazar",
+          "kmFromStart": 20.5,
+          "fareFromStart": 55
+        },
+        {
+          "stopId": "jamuna-future-park",
+          "kmFromStart": 22.7,
+          "fareFromStart": 61
+        },
+        {
+          "stopId": "kuril-bishwa-road",
+          "kmFromStart": 23.8,
+          "fareFromStart": 64
+        },
+        {
+          "stopId": "khilkhet",
           "kmFromStart": 25.3,
           "fareFromStart": 68
+        },
+        {
+          "stopId": "airport",
+          "kmFromStart": 28.5,
+          "fareFromStart": 77
+        },
+        {
+          "stopId": "jashimuddin",
+          "kmFromStart": 30,
+          "fareFromStart": 81
+        },
+        {
+          "stopId": "rajlakshmi",
+          "kmFromStart": 30.5,
+          "fareFromStart": 82
+        },
+        {
+          "stopId": "azampur",
+          "kmFromStart": 31.3,
+          "fareFromStart": 85
+        },
+        {
+          "stopId": "uttara-house-building",
+          "kmFromStart": 32.4,
+          "fareFromStart": 87
         }
       ],
       "fareOverrides": {}
@@ -5339,81 +5873,96 @@
       "minStudentFare": 10,
       "studentPassEligible": true,
       "avgFrequencyMin": 12,
-      "brtaRouteNo": "A-105",
+      "brtaRouteNo": "A-101",
       "fareSource": "brta-chart",
       "fuelType": "diesel-estimated",
-      "notesEn": "Matched to BRTA A-105 (75% overlap). Diesel rate ৳2.70/km, min ৳10.",
-      "notesBn": "BRTA A-105 রুটের সাথে মিল (75%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
+      "notesEn": "Matched to BRTA A-101 (75% overlap). Diesel rate ৳2.70/km, min ৳10.",
+      "notesBn": "BRTA A-101 রুটের সাথে মিল (75%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
       "stops": [
         {
-          "stopId": "jatrabari",
+          "stopId": "sign-board",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "gulistan",
-          "kmFromStart": 3.7,
+          "stopId": "matuail",
+          "kmFromStart": 1.7,
           "fareFromStart": 10
         },
         {
-          "stopId": "paltan",
-          "kmFromStart": 4.5,
+          "stopId": "rayerbag",
+          "kmFromStart": 3.1,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "jatrabari",
+          "kmFromStart": 4.4,
           "fareFromStart": 12
         },
         {
-          "stopId": "high-court",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
-        },
-        {
-          "stopId": "matsya-bhaban",
-          "kmFromStart": 6.1,
-          "fareFromStart": 16
-        },
-        {
-          "stopId": "shahbagh",
-          "kmFromStart": 7,
-          "fareFromStart": 19
-        },
-        {
-          "stopId": "bangla-motor",
+          "stopId": "gulistan",
           "kmFromStart": 8.1,
           "fareFromStart": 22
         },
         {
-          "stopId": "karwan-bazar",
+          "stopId": "paltan",
           "kmFromStart": 8.8,
           "fareFromStart": 24
         },
         {
+          "stopId": "high-court",
+          "kmFromStart": 9.7,
+          "fareFromStart": 26
+        },
+        {
+          "stopId": "matsya-bhaban",
+          "kmFromStart": 10.4,
+          "fareFromStart": 28
+        },
+        {
+          "stopId": "shahbagh",
+          "kmFromStart": 11.3,
+          "fareFromStart": 31
+        },
+        {
+          "stopId": "bangla-motor",
+          "kmFromStart": 12.4,
+          "fareFromStart": 33
+        },
+        {
+          "stopId": "karwan-bazar",
+          "kmFromStart": 13.1,
+          "fareFromStart": 35
+        },
+        {
           "stopId": "agargaon",
-          "kmFromStart": 13.2,
-          "fareFromStart": 36
+          "kmFromStart": 17.4,
+          "fareFromStart": 47
         },
         {
           "stopId": "shewrapara",
-          "kmFromStart": 15.2,
-          "fareFromStart": 41
-        },
-        {
-          "stopId": "kazipara",
-          "kmFromStart": 16.2,
-          "fareFromStart": 44
-        },
-        {
-          "stopId": "mirpur-10",
-          "kmFromStart": 17.6,
-          "fareFromStart": 48
-        },
-        {
-          "stopId": "mirpur-11",
-          "kmFromStart": 19.3,
+          "kmFromStart": 19.4,
           "fareFromStart": 52
         },
         {
+          "stopId": "kazipara",
+          "kmFromStart": 20.4,
+          "fareFromStart": 55
+        },
+        {
+          "stopId": "mirpur-10",
+          "kmFromStart": 21.8,
+          "fareFromStart": 59
+        },
+        {
+          "stopId": "mirpur-11",
+          "kmFromStart": 23.5,
+          "fareFromStart": 63
+        },
+        {
           "stopId": "mirpur-12",
-          "kmFromStart": 20.7,
-          "fareFromStart": 56
+          "kmFromStart": 24.9,
+          "fareFromStart": 67
         }
       ],
       "fareOverrides": {}
@@ -5441,27 +5990,27 @@
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 2.8,
+          "kmFromStart": 2.7,
           "fareFromStart": 10
         },
         {
           "stopId": "mirpur-2",
-          "kmFromStart": 3.8,
+          "kmFromStart": 3.7,
           "fareFromStart": 10
         },
         {
           "stopId": "ansar-camp",
-          "kmFromStart": 6.8,
+          "kmFromStart": 6.7,
           "fareFromStart": 18
         },
         {
           "stopId": "technical",
-          "kmFromStart": 7.4,
+          "kmFromStart": 7.3,
           "fareFromStart": 20
         },
         {
           "stopId": "gabtoli",
-          "kmFromStart": 8.5,
+          "kmFromStart": 8.4,
           "fareFromStart": 23
         }
       ],
@@ -5564,28 +6113,28 @@
         },
         {
           "stopId": "mirpur-1",
-          "kmFromStart": 2.8,
+          "kmFromStart": 2.7,
           "fareFromStart": 10
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 5.1,
+          "kmFromStart": 5,
           "fareFromStart": 14
         },
         {
           "stopId": "kalshi",
-          "kmFromStart": 7.8,
+          "kmFromStart": 7.7,
           "fareFromStart": 21
         },
         {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 14.3,
-          "fareFromStart": 39
+          "kmFromStart": 14.2,
+          "fareFromStart": 38
         },
         {
           "stopId": "notun-bazar",
-          "kmFromStart": 17.6,
-          "fareFromStart": 48
+          "kmFromStart": 17.5,
+          "fareFromStart": 47
         }
       ],
       "fareOverrides": {}
@@ -5607,44 +6156,74 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "jatrabari",
+          "stopId": "sign-board",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "sayedabad",
-          "kmFromStart": 1.3,
+          "stopId": "matuail",
+          "kmFromStart": 1.7,
           "fareFromStart": 10
+        },
+        {
+          "stopId": "rayerbag",
+          "kmFromStart": 3.1,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "jatrabari",
+          "kmFromStart": 4.4,
+          "fareFromStart": 12
+        },
+        {
+          "stopId": "sayedabad",
+          "kmFromStart": 5.7,
+          "fareFromStart": 15
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 3.7,
-          "fareFromStart": 10
+          "kmFromStart": 8.1,
+          "fareFromStart": 22
         },
         {
-          "stopId": "new-market",
-          "kmFromStart": 7.5,
-          "fareFromStart": 20
-        },
-        {
-          "stopId": "science-lab",
-          "kmFromStart": 8.4,
-          "fareFromStart": 23
-        },
-        {
-          "stopId": "jigatola",
-          "kmFromStart": 9.9,
+          "stopId": "chankharpul",
+          "kmFromStart": 10,
           "fareFromStart": 27
         },
         {
+          "stopId": "bakshi-bazar",
+          "kmFromStart": 10.5,
+          "fareFromStart": 28
+        },
+        {
+          "stopId": "new-market",
+          "kmFromStart": 12.1,
+          "fareFromStart": 33
+        },
+        {
+          "stopId": "science-lab",
+          "kmFromStart": 13,
+          "fareFromStart": 35
+        },
+        {
+          "stopId": "jigatola",
+          "kmFromStart": 14.5,
+          "fareFromStart": 39
+        },
+        {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 14.9,
+          "fareFromStart": 40
+        },
+        {
           "stopId": "shankar",
-          "kmFromStart": 11.3,
-          "fareFromStart": 31
+          "kmFromStart": 15.8,
+          "fareFromStart": 43
         },
         {
           "stopId": "mohammadpur",
-          "kmFromStart": 13.3,
-          "fareFromStart": 36
+          "kmFromStart": 17.8,
+          "fareFromStart": 48
         }
       ],
       "fareOverrides": {}
@@ -5733,11 +6312,11 @@
       "minStudentFare": 10,
       "studentPassEligible": true,
       "avgFrequencyMin": 12,
-      "brtaRouteNo": "A-101",
+      "brtaRouteNo": "A-111",
       "fareSource": "brta-chart",
       "fuelType": "diesel-estimated",
-      "notesEn": "Matched to BRTA A-101 (91% overlap). Diesel rate ৳2.70/km, min ৳10.",
-      "notesBn": "BRTA A-101 রুটের সাথে মিল (91%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
+      "notesEn": "Matched to BRTA A-111 (88% overlap). Diesel rate ৳2.70/km, min ৳10.",
+      "notesBn": "BRTA A-111 রুটের সাথে মিল (88%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
       "stops": [
         {
           "stopId": "jatrabari",
@@ -5756,68 +6335,102 @@
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 4.5,
+          "kmFromStart": 4.4,
           "fareFromStart": 12
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 6.1,
+          "kmFromStart": 6,
           "fareFromStart": 16
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 7,
+          "kmFromStart": 6.9,
           "fareFromStart": 19
         },
         {
           "stopId": "bangla-motor",
-          "kmFromStart": 8.1,
+          "kmFromStart": 8,
           "fareFromStart": 22
         },
         {
           "stopId": "karwan-bazar",
-          "kmFromStart": 8.8,
-          "fareFromStart": 24
+          "kmFromStart": 8.7,
+          "fareFromStart": 23
         },
         {
           "stopId": "farmgate",
-          "kmFromStart": 9.9,
-          "fareFromStart": 27
+          "kmFromStart": 9.8,
+          "fareFromStart": 26
         },
         {
           "stopId": "agargaon",
-          "kmFromStart": 13.2,
-          "fareFromStart": 36
+          "kmFromStart": 13.1,
+          "fareFromStart": 35
         },
         {
           "stopId": "shewrapara",
-          "kmFromStart": 15.2,
+          "kmFromStart": 15.1,
           "fareFromStart": 41
         },
         {
           "stopId": "kazipara",
-          "kmFromStart": 16.2,
-          "fareFromStart": 44
+          "kmFromStart": 16.1,
+          "fareFromStart": 43
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 17.6,
-          "fareFromStart": 48
+          "kmFromStart": 17.5,
+          "fareFromStart": 47
         },
         {
           "stopId": "mirpur-11",
-          "kmFromStart": 19.3,
+          "kmFromStart": 19.2,
           "fareFromStart": 52
         },
         {
           "stopId": "mirpur-12",
-          "kmFromStart": 20.7,
+          "kmFromStart": 20.6,
           "fareFromStart": 56
+        }
+      ],
+      "fareOverrides": {}
+    },
+    {
+      "id": "kironmala-paribahan",
+      "nameEn": "Kironmala Paribahan",
+      "nameBn": "কিরণমালা বাস",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 12,
+      "brtaRouteNo": null,
+      "fareSource": "distance-formula",
+      "fuelType": "diesel-estimated",
+      "notesEn": "Estimated using BRTA diesel rate ৳2.70/km, min ৳10 (not applicable to CNG/gas buses).",
+      "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
+      "stops": [
+        {
+          "stopId": "chiriyakhana",
+          "kmFromStart": 0,
+          "fareFromStart": 0
+        },
+        {
+          "stopId": "mirpur-1",
+          "kmFromStart": 2.2,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "rupnagar",
+          "kmFromStart": 5.2,
+          "fareFromStart": 14
         }
       ],
       "fareOverrides": {}
@@ -5890,18 +6503,142 @@
         },
         {
           "stopId": "malibagh",
+          "kmFromStart": 14.2,
+          "fareFromStart": 38
+        },
+        {
+          "stopId": "rajarbag",
+          "kmFromStart": 15.5,
+          "fareFromStart": 42
+        },
+        {
+          "stopId": "khilgaon",
+          "kmFromStart": 17,
+          "fareFromStart": 46
+        },
+        {
+          "stopId": "bashabo",
+          "kmFromStart": 18.5,
+          "fareFromStart": 50
+        },
+        {
+          "stopId": "mugdapara",
+          "kmFromStart": 20.5,
+          "fareFromStart": 55
+        },
+        {
+          "stopId": "sayedabad",
+          "kmFromStart": 22.6,
+          "fareFromStart": 61
+        },
+        {
+          "stopId": "jatrabari",
+          "kmFromStart": 23.9,
+          "fareFromStart": 65
+        },
+        {
+          "stopId": "rayerbag",
+          "kmFromStart": 25.2,
+          "fareFromStart": 68
+        },
+        {
+          "stopId": "matuail",
+          "kmFromStart": 26.6,
+          "fareFromStart": 72
+        },
+        {
+          "stopId": "sign-board",
+          "kmFromStart": 28.3,
+          "fareFromStart": 76
+        }
+      ],
+      "fareOverrides": {}
+    },
+    {
+      "id": "lal-sabuj",
+      "nameEn": "Lal Sabuj",
+      "nameBn": "AC Bus Route",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 12,
+      "brtaRouteNo": null,
+      "fareSource": "distance-formula",
+      "fuelType": "diesel-estimated",
+      "notesEn": "Estimated using BRTA diesel rate ৳2.70/km, min ৳10 (not applicable to CNG/gas buses).",
+      "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
+      "stops": [
+        {
+          "stopId": "gabtoli",
+          "kmFromStart": 0,
+          "fareFromStart": 0
+        },
+        {
+          "stopId": "technical",
+          "kmFromStart": 1.1,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "shyamoli",
+          "kmFromStart": 3.1,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "agargaon",
+          "kmFromStart": 5,
+          "fareFromStart": 14
+        },
+        {
+          "stopId": "college-gate",
+          "kmFromStart": 6.8,
+          "fareFromStart": 18
+        },
+        {
+          "stopId": "asad-gate",
+          "kmFromStart": 8,
+          "fareFromStart": 22
+        },
+        {
+          "stopId": "farmgate",
+          "kmFromStart": 10,
+          "fareFromStart": 27
+        },
+        {
+          "stopId": "karwan-bazar",
+          "kmFromStart": 11.1,
+          "fareFromStart": 30
+        },
+        {
+          "stopId": "bangla-motor",
+          "kmFromStart": 11.8,
+          "fareFromStart": 32
+        },
+        {
+          "stopId": "shahbagh",
+          "kmFromStart": 12.9,
+          "fareFromStart": 35
+        },
+        {
+          "stopId": "high-court",
           "kmFromStart": 14.3,
           "fareFromStart": 39
         },
         {
-          "stopId": "sayedabad",
-          "kmFromStart": 19.5,
-          "fareFromStart": 53
+          "stopId": "paltan",
+          "kmFromStart": 15.2,
+          "fareFromStart": 41
         },
         {
-          "stopId": "jatrabari",
-          "kmFromStart": 20.8,
-          "fareFromStart": 56
+          "stopId": "gulistan",
+          "kmFromStart": 15.9,
+          "fareFromStart": 43
+        },
+        {
+          "stopId": "motijheel",
+          "kmFromStart": 16.9,
+          "fareFromStart": 46
         }
       ],
       "fareOverrides": {}
@@ -6027,44 +6764,49 @@
           "fareFromStart": 10
         },
         {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 2.9,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "jigatola",
-          "kmFromStart": 3.4,
+          "kmFromStart": 3.3,
           "fareFromStart": 10
         },
         {
           "stopId": "science-lab",
-          "kmFromStart": 4.9,
+          "kmFromStart": 4.8,
           "fareFromStart": 13
         },
         {
           "stopId": "bata-signal",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 6.7,
+          "kmFromStart": 6.5,
           "fareFromStart": 18
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 7.6,
-          "fareFromStart": 21
+          "kmFromStart": 7.4,
+          "fareFromStart": 20
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 8.3,
+          "kmFromStart": 8.1,
           "fareFromStart": 22
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 9.2,
-          "fareFromStart": 25
+          "kmFromStart": 9,
+          "fareFromStart": 24
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 9.9,
-          "fareFromStart": 27
+          "kmFromStart": 9.7,
+          "fareFromStart": 26
         }
       ],
       "fareOverrides": {}
@@ -6086,84 +6828,109 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "jatrabari",
+          "stopId": "sign-board",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "sayedabad",
-          "kmFromStart": 1.3,
+          "stopId": "matuail",
+          "kmFromStart": 1.7,
           "fareFromStart": 10
         },
         {
-          "stopId": "gulistan",
-          "kmFromStart": 3.7,
+          "stopId": "rayerbag",
+          "kmFromStart": 3.1,
           "fareFromStart": 10
         },
         {
-          "stopId": "paltan",
-          "kmFromStart": 4.5,
+          "stopId": "jatrabari",
+          "kmFromStart": 4.4,
           "fareFromStart": 12
         },
         {
+          "stopId": "sayedabad",
+          "kmFromStart": 5.7,
+          "fareFromStart": 15
+        },
+        {
+          "stopId": "gulistan",
+          "kmFromStart": 8.1,
+          "fareFromStart": 22
+        },
+        {
+          "stopId": "paltan",
+          "kmFromStart": 8.8,
+          "fareFromStart": 24
+        },
+        {
           "stopId": "kakrail",
-          "kmFromStart": 5.8,
-          "fareFromStart": 16
+          "kmFromStart": 10.1,
+          "fareFromStart": 27
         },
         {
           "stopId": "malibagh",
-          "kmFromStart": 7.4,
-          "fareFromStart": 20
+          "kmFromStart": 11.7,
+          "fareFromStart": 32
         },
         {
           "stopId": "mogbazar",
-          "kmFromStart": 8.6,
-          "fareFromStart": 23
+          "kmFromStart": 12.8,
+          "fareFromStart": 35
+        },
+        {
+          "stopId": "satrasta",
+          "kmFromStart": 14.6,
+          "fareFromStart": 39
         },
         {
           "stopId": "mohakhali",
-          "kmFromStart": 12.7,
-          "fareFromStart": 34
+          "kmFromStart": 16.9,
+          "fareFromStart": 46
         },
         {
           "stopId": "banani",
-          "kmFromStart": 15.1,
-          "fareFromStart": 41
+          "kmFromStart": 19.3,
+          "fareFromStart": 52
+        },
+        {
+          "stopId": "staff-road",
+          "kmFromStart": 23,
+          "fareFromStart": 62
         },
         {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 19.5,
-          "fareFromStart": 53
-        },
-        {
-          "stopId": "khilkhet",
-          "kmFromStart": 21,
-          "fareFromStart": 57
-        },
-        {
-          "stopId": "airport",
-          "kmFromStart": 24.2,
-          "fareFromStart": 65
-        },
-        {
-          "stopId": "jashimuddin",
-          "kmFromStart": 25.7,
+          "kmFromStart": 25.4,
           "fareFromStart": 69
         },
         {
-          "stopId": "rajlakshmi",
-          "kmFromStart": 26.2,
-          "fareFromStart": 71
-        },
-        {
-          "stopId": "azampur",
-          "kmFromStart": 27,
+          "stopId": "khilkhet",
+          "kmFromStart": 26.9,
           "fareFromStart": 73
         },
         {
+          "stopId": "airport",
+          "kmFromStart": 30.1,
+          "fareFromStart": 81
+        },
+        {
+          "stopId": "jashimuddin",
+          "kmFromStart": 31.6,
+          "fareFromStart": 85
+        },
+        {
+          "stopId": "rajlakshmi",
+          "kmFromStart": 32.1,
+          "fareFromStart": 87
+        },
+        {
+          "stopId": "azampur",
+          "kmFromStart": 32.9,
+          "fareFromStart": 89
+        },
+        {
           "stopId": "uttara-house-building",
-          "kmFromStart": 28.1,
-          "fareFromStart": 76
+          "kmFromStart": 34,
+          "fareFromStart": 92
         }
       ],
       "fareOverrides": {}
@@ -6195,44 +6962,54 @@
           "fareFromStart": 10
         },
         {
-          "stopId": "bata-signal",
-          "kmFromStart": 3.1,
+          "stopId": "katabon",
+          "kmFromStart": 3.7,
           "fareFromStart": 10
         },
         {
-          "stopId": "shahbagh",
+          "stopId": "bata-signal",
           "kmFromStart": 4.3,
           "fareFromStart": 12
         },
         {
+          "stopId": "shahbagh",
+          "kmFromStart": 5.5,
+          "fareFromStart": 15
+        },
+        {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 5.2,
-          "fareFromStart": 14
+          "kmFromStart": 6.4,
+          "fareFromStart": 17
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 5.9,
-          "fareFromStart": 16
+          "kmFromStart": 7.1,
+          "fareFromStart": 19
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 6.8,
-          "fareFromStart": 18
+          "kmFromStart": 8,
+          "fareFromStart": 22
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 7.5,
-          "fareFromStart": 20
+          "kmFromStart": 8.7,
+          "fareFromStart": 23
         },
         {
           "stopId": "sayedabad",
-          "kmFromStart": 9.9,
-          "fareFromStart": 27
+          "kmFromStart": 11.1,
+          "fareFromStart": 30
         },
         {
           "stopId": "jatrabari",
-          "kmFromStart": 11.2,
-          "fareFromStart": 30
+          "kmFromStart": 12.4,
+          "fareFromStart": 33
+        },
+        {
+          "stopId": "sign-board",
+          "kmFromStart": 16.8,
+          "fareFromStart": 45
         }
       ],
       "fareOverrides": {}
@@ -6297,6 +7074,120 @@
           "stopId": "jatrabari",
           "kmFromStart": 13.2,
           "fareFromStart": 36
+        },
+        {
+          "stopId": "rayerbag",
+          "kmFromStart": 14.5,
+          "fareFromStart": 39
+        },
+        {
+          "stopId": "matuail",
+          "kmFromStart": 15.9,
+          "fareFromStart": 43
+        },
+        {
+          "stopId": "sign-board",
+          "kmFromStart": 17.6,
+          "fareFromStart": 48
+        }
+      ],
+      "fareOverrides": {}
+    },
+    {
+      "id": "midline",
+      "nameEn": "Midline",
+      "nameBn": "মিডলাইন বাস",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 12,
+      "brtaRouteNo": null,
+      "fareSource": "distance-formula",
+      "fuelType": "diesel-estimated",
+      "notesEn": "Estimated using BRTA diesel rate ৳2.70/km, min ৳10 (not applicable to CNG/gas buses).",
+      "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
+      "stops": [
+        {
+          "stopId": "mohammadpur",
+          "kmFromStart": 0,
+          "fareFromStart": 0
+        },
+        {
+          "stopId": "shankar",
+          "kmFromStart": 2,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 2.9,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "jigatola",
+          "kmFromStart": 3.3,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "science-lab",
+          "kmFromStart": 4.8,
+          "fareFromStart": 13
+        },
+        {
+          "stopId": "bata-signal",
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
+        },
+        {
+          "stopId": "shahbagh",
+          "kmFromStart": 6.5,
+          "fareFromStart": 18
+        },
+        {
+          "stopId": "matsya-bhaban",
+          "kmFromStart": 7.4,
+          "fareFromStart": 20
+        },
+        {
+          "stopId": "high-court",
+          "kmFromStart": 8.1,
+          "fareFromStart": 22
+        },
+        {
+          "stopId": "paltan",
+          "kmFromStart": 9,
+          "fareFromStart": 24
+        },
+        {
+          "stopId": "gulistan",
+          "kmFromStart": 9.7,
+          "fareFromStart": 26
+        },
+        {
+          "stopId": "motijheel",
+          "kmFromStart": 10.7,
+          "fareFromStart": 29
+        },
+        {
+          "stopId": "arambagh",
+          "kmFromStart": 11,
+          "fareFromStart": 30
+        },
+        {
+          "stopId": "kamalapur",
+          "kmFromStart": 11.8,
+          "fareFromStart": 32
+        },
+        {
+          "stopId": "bashabo",
+          "kmFromStart": 13.7,
+          "fareFromStart": 37
+        },
+        {
+          "stopId": "khilgaon",
+          "kmFromStart": 15.2,
+          "fareFromStart": 41
         }
       ],
       "fareOverrides": {}
@@ -6363,14 +7254,19 @@
           "fareFromStart": 34
         },
         {
+          "stopId": "darussalam",
+          "kmFromStart": 12.7,
+          "fareFromStart": 34
+        },
+        {
           "stopId": "ansar-camp",
-          "kmFromStart": 13.1,
-          "fareFromStart": 35
+          "kmFromStart": 13.4,
+          "fareFromStart": 36
         },
         {
           "stopId": "mirpur-1",
-          "kmFromStart": 14.9,
-          "fareFromStart": 40
+          "kmFromStart": 15.2,
+          "fareFromStart": 41
         }
       ],
       "fareOverrides": {}
@@ -6449,31 +7345,36 @@
       "minStudentFare": 10,
       "studentPassEligible": true,
       "avgFrequencyMin": 12,
-      "brtaRouteNo": "A-111",
+      "brtaRouteNo": "A-114",
       "fareSource": "brta-chart",
       "fuelType": "diesel-estimated",
-      "notesEn": "Matched to BRTA A-111 (75% overlap). Diesel rate ৳2.70/km, min ৳10.",
-      "notesBn": "BRTA A-111 রুটের সাথে মিল (75%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
+      "notesEn": "Matched to BRTA A-114 (80% overlap). Diesel rate ৳2.70/km, min ৳10.",
+      "notesBn": "BRTA A-114 রুটের সাথে মিল (80%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
       "stops": [
         {
-          "stopId": "mirpur-1",
+          "stopId": "chiriyakhana",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
+          "stopId": "mirpur-1",
+          "kmFromStart": 2.2,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "farmgate",
-          "kmFromStart": 7.4,
-          "fareFromStart": 20
+          "kmFromStart": 9.6,
+          "fareFromStart": 26
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 12.2,
-          "fareFromStart": 33
+          "kmFromStart": 14.4,
+          "fareFromStart": 39
         },
         {
           "stopId": "motijheel",
-          "kmFromStart": 13.2,
-          "fareFromStart": 36
+          "kmFromStart": 15.4,
+          "fareFromStart": 42
         }
       ],
       "fareOverrides": {}
@@ -6500,74 +7401,84 @@
           "fareFromStart": 0
         },
         {
+          "stopId": "ray-saheb-bazar",
+          "kmFromStart": 0.8,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "naya-bazar",
+          "kmFromStart": 1.5,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "gulistan",
-          "kmFromStart": 2.6,
+          "kmFromStart": 3.5,
           "fareFromStart": 10
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 3.4,
-          "fareFromStart": 10
+          "kmFromStart": 4.2,
+          "fareFromStart": 11
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 4.3,
-          "fareFromStart": 12
-        },
-        {
-          "stopId": "matsya-bhaban",
-          "kmFromStart": 5,
+          "kmFromStart": 5.1,
           "fareFromStart": 14
         },
         {
-          "stopId": "shahbagh",
-          "kmFromStart": 5.9,
+          "stopId": "matsya-bhaban",
+          "kmFromStart": 5.8,
           "fareFromStart": 16
         },
         {
-          "stopId": "bangla-motor",
-          "kmFromStart": 7,
-          "fareFromStart": 19
+          "stopId": "shahbagh",
+          "kmFromStart": 6.7,
+          "fareFromStart": 18
         },
         {
-          "stopId": "karwan-bazar",
-          "kmFromStart": 7.7,
+          "stopId": "bangla-motor",
+          "kmFromStart": 7.8,
           "fareFromStart": 21
         },
         {
+          "stopId": "karwan-bazar",
+          "kmFromStart": 8.5,
+          "fareFromStart": 23
+        },
+        {
           "stopId": "farmgate",
-          "kmFromStart": 8.8,
-          "fareFromStart": 24
+          "kmFromStart": 9.6,
+          "fareFromStart": 26
         },
         {
           "stopId": "agargaon",
-          "kmFromStart": 12.1,
-          "fareFromStart": 33
+          "kmFromStart": 12.9,
+          "fareFromStart": 35
         },
         {
           "stopId": "shewrapara",
-          "kmFromStart": 14.1,
-          "fareFromStart": 38
+          "kmFromStart": 14.9,
+          "fareFromStart": 40
         },
         {
           "stopId": "kazipara",
-          "kmFromStart": 15.1,
-          "fareFromStart": 41
+          "kmFromStart": 15.9,
+          "fareFromStart": 43
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 16.5,
-          "fareFromStart": 45
+          "kmFromStart": 17.3,
+          "fareFromStart": 47
         },
         {
           "stopId": "mirpur-11",
-          "kmFromStart": 18.2,
-          "fareFromStart": 49
+          "kmFromStart": 19,
+          "fareFromStart": 51
         },
         {
           "stopId": "mirpur-12",
-          "kmFromStart": 19.6,
-          "fareFromStart": 53
+          "kmFromStart": 20.4,
+          "fareFromStart": 55
         }
       ],
       "fareOverrides": {}
@@ -6589,64 +7500,74 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "mirpur-1",
+          "stopId": "chiriyakhana",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
+          "stopId": "mirpur-1",
+          "kmFromStart": 2.2,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "mirpur-2",
-          "kmFromStart": 1.4,
+          "kmFromStart": 3.6,
           "fareFromStart": 10
         },
         {
           "stopId": "ansar-camp",
-          "kmFromStart": 4.4,
-          "fareFromStart": 12
+          "kmFromStart": 6.6,
+          "fareFromStart": 18
         },
         {
           "stopId": "technical",
-          "kmFromStart": 5,
-          "fareFromStart": 14
-        },
-        {
-          "stopId": "shyamoli",
-          "kmFromStart": 7,
+          "kmFromStart": 7.2,
           "fareFromStart": 19
         },
         {
-          "stopId": "agargaon",
-          "kmFromStart": 8.9,
-          "fareFromStart": 24
+          "stopId": "shyamoli",
+          "kmFromStart": 9.2,
+          "fareFromStart": 25
         },
         {
-          "stopId": "bijoy-sarani",
+          "stopId": "agargaon",
           "kmFromStart": 11.1,
           "fareFromStart": 30
         },
         {
+          "stopId": "bijoy-sarani",
+          "kmFromStart": 13.3,
+          "fareFromStart": 36
+        },
+        {
           "stopId": "jahangir-gate",
-          "kmFromStart": 12.8,
-          "fareFromStart": 35
+          "kmFromStart": 15,
+          "fareFromStart": 41
         },
         {
           "stopId": "mohakhali",
-          "kmFromStart": 14,
-          "fareFromStart": 38
+          "kmFromStart": 16.2,
+          "fareFromStart": 44
         },
         {
           "stopId": "gulshan-1",
-          "kmFromStart": 16.5,
-          "fareFromStart": 45
+          "kmFromStart": 18.7,
+          "fareFromStart": 50
         },
         {
           "stopId": "badda-link-road",
-          "kmFromStart": 17.7,
-          "fareFromStart": 48
+          "kmFromStart": 19.9,
+          "fareFromStart": 54
         },
         {
           "stopId": "rampura",
-          "kmFromStart": 20.4,
-          "fareFromStart": 55
+          "kmFromStart": 22.6,
+          "fareFromStart": 61
+        },
+        {
+          "stopId": "demra-staff-quarter",
+          "kmFromStart": 30.3,
+          "fareFromStart": 82
         }
       ],
       "fareOverrides": {}
@@ -6674,18 +7595,107 @@
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 2.8,
+          "kmFromStart": 2.7,
           "fareFromStart": 10
         },
         {
           "stopId": "mirpur-2",
-          "kmFromStart": 3.8,
+          "kmFromStart": 3.7,
           "fareFromStart": 10
         },
         {
           "stopId": "mirpur-1",
-          "kmFromStart": 5.2,
+          "kmFromStart": 5.1,
           "fareFromStart": 14
+        },
+        {
+          "stopId": "rupnagar",
+          "kmFromStart": 8.1,
+          "fareFromStart": 22
+        }
+      ],
+      "fareOverrides": {}
+    },
+    {
+      "id": "moitri",
+      "nameEn": "Moitri",
+      "nameBn": "মৈত্রী বাস",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 12,
+      "brtaRouteNo": null,
+      "fareSource": "distance-formula",
+      "fuelType": "diesel-estimated",
+      "notesEn": "Estimated using BRTA diesel rate ৳2.70/km, min ৳10 (not applicable to CNG/gas buses).",
+      "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
+      "stops": [
+        {
+          "stopId": "mohammadpur",
+          "kmFromStart": 0,
+          "fareFromStart": 0
+        },
+        {
+          "stopId": "shankar",
+          "kmFromStart": 2,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 2.9,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "jigatola",
+          "kmFromStart": 3.3,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "science-lab",
+          "kmFromStart": 4.8,
+          "fareFromStart": 13
+        },
+        {
+          "stopId": "bata-signal",
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
+        },
+        {
+          "stopId": "shahbagh",
+          "kmFromStart": 6.5,
+          "fareFromStart": 18
+        },
+        {
+          "stopId": "matsya-bhaban",
+          "kmFromStart": 7.4,
+          "fareFromStart": 20
+        },
+        {
+          "stopId": "high-court",
+          "kmFromStart": 8.1,
+          "fareFromStart": 22
+        },
+        {
+          "stopId": "paltan",
+          "kmFromStart": 9,
+          "fareFromStart": 24
+        },
+        {
+          "stopId": "gulistan",
+          "kmFromStart": 9.7,
+          "fareFromStart": 26
+        },
+        {
+          "stopId": "motijheel",
+          "kmFromStart": 10.7,
+          "fareFromStart": 29
+        },
+        {
+          "stopId": "arambagh",
+          "kmFromStart": 11,
+          "fareFromStart": 30
         }
       ],
       "fareOverrides": {}
@@ -6707,69 +7717,99 @@
       "notesBn": "BRTA A-127 রুটের সাথে মিল (83%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
       "stops": [
         {
-          "stopId": "jatrabari",
+          "stopId": "sign-board",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "sayedabad",
-          "kmFromStart": 1.3,
+          "stopId": "matuail",
+          "kmFromStart": 1.7,
           "fareFromStart": 10
+        },
+        {
+          "stopId": "rayerbag",
+          "kmFromStart": 3.1,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "jatrabari",
+          "kmFromStart": 4.4,
+          "fareFromStart": 12
+        },
+        {
+          "stopId": "sayedabad",
+          "kmFromStart": 5.7,
+          "fareFromStart": 15
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 3.7,
-          "fareFromStart": 10
+          "kmFromStart": 8.1,
+          "fareFromStart": 22
+        },
+        {
+          "stopId": "chankharpul",
+          "kmFromStart": 10,
+          "fareFromStart": 27
+        },
+        {
+          "stopId": "bakshi-bazar",
+          "kmFromStart": 10.5,
+          "fareFromStart": 28
         },
         {
           "stopId": "new-market",
-          "kmFromStart": 7.5,
-          "fareFromStart": 20
+          "kmFromStart": 12.1,
+          "fareFromStart": 33
         },
         {
           "stopId": "science-lab",
-          "kmFromStart": 8.4,
-          "fareFromStart": 23
-        },
-        {
-          "stopId": "dhanmondi-27",
-          "kmFromStart": 11,
-          "fareFromStart": 30
-        },
-        {
-          "stopId": "dhanmondi-32",
-          "kmFromStart": 11.7,
-          "fareFromStart": 32
-        },
-        {
-          "stopId": "asad-gate",
-          "kmFromStart": 13.1,
+          "kmFromStart": 13,
           "fareFromStart": 35
         },
         {
+          "stopId": "dhanmondi-27",
+          "kmFromStart": 15.6,
+          "fareFromStart": 42
+        },
+        {
+          "stopId": "dhanmondi-32",
+          "kmFromStart": 16.3,
+          "fareFromStart": 44
+        },
+        {
+          "stopId": "asad-gate",
+          "kmFromStart": 17.7,
+          "fareFromStart": 48
+        },
+        {
           "stopId": "college-gate",
-          "kmFromStart": 14.3,
-          "fareFromStart": 39
+          "kmFromStart": 18.9,
+          "fareFromStart": 51
         },
         {
           "stopId": "agargaon",
-          "kmFromStart": 16.1,
-          "fareFromStart": 43
+          "kmFromStart": 20.7,
+          "fareFromStart": 56
         },
         {
           "stopId": "shyamoli",
-          "kmFromStart": 18,
-          "fareFromStart": 49
+          "kmFromStart": 22.6,
+          "fareFromStart": 61
         },
         {
           "stopId": "technical",
-          "kmFromStart": 20,
-          "fareFromStart": 54
+          "kmFromStart": 24.6,
+          "fareFromStart": 66
+        },
+        {
+          "stopId": "darussalam",
+          "kmFromStart": 24.8,
+          "fareFromStart": 67
         },
         {
           "stopId": "gabtoli",
-          "kmFromStart": 21.1,
-          "fareFromStart": 57
+          "kmFromStart": 25.8,
+          "fareFromStart": 70
         }
       ],
       "fareOverrides": {}
@@ -6811,43 +7851,48 @@
           "fareFromStart": 10
         },
         {
+          "stopId": "shukrabad",
+          "kmFromStart": 3.4,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "science-lab",
-          "kmFromStart": 5,
+          "kmFromStart": 5.3,
           "fareFromStart": 14
         },
         {
           "stopId": "bata-signal",
-          "kmFromStart": 5.5,
-          "fareFromStart": 15
+          "kmFromStart": 5.8,
+          "fareFromStart": 16
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 6.8,
-          "fareFromStart": 18
+          "kmFromStart": 7,
+          "fareFromStart": 19
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 7.7,
+          "kmFromStart": 7.9,
           "fareFromStart": 21
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 8.4,
+          "kmFromStart": 8.6,
           "fareFromStart": 23
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 9.3,
-          "fareFromStart": 25
+          "kmFromStart": 9.5,
+          "fareFromStart": 26
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 10.1,
-          "fareFromStart": 27
+          "kmFromStart": 10.2,
+          "fareFromStart": 28
         },
         {
           "stopId": "motijheel",
-          "kmFromStart": 11.1,
+          "kmFromStart": 11.2,
           "fareFromStart": 30
         }
       ],
@@ -6870,64 +7915,74 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "mirpur-1",
+          "stopId": "chiriyakhana",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
+          "stopId": "mirpur-1",
+          "kmFromStart": 2.2,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "mirpur-2",
-          "kmFromStart": 1.4,
+          "kmFromStart": 3.6,
           "fareFromStart": 10
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 2.4,
-          "fareFromStart": 10
+          "kmFromStart": 4.6,
+          "fareFromStart": 12
         },
         {
           "stopId": "mirpur-11",
-          "kmFromStart": 4.1,
-          "fareFromStart": 11
+          "kmFromStart": 6.3,
+          "fareFromStart": 17
         },
         {
           "stopId": "kalshi",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
-        },
-        {
-          "stopId": "ecb-square",
-          "kmFromStart": 7.8,
+          "kmFromStart": 7.6,
           "fareFromStart": 21
         },
         {
+          "stopId": "ecb-square",
+          "kmFromStart": 10,
+          "fareFromStart": 27
+        },
+        {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 12,
-          "fareFromStart": 32
+          "kmFromStart": 14.2,
+          "fareFromStart": 38
         },
         {
           "stopId": "jamuna-future-park",
-          "kmFromStart": 13.1,
-          "fareFromStart": 35
-        },
-        {
-          "stopId": "notun-bazar",
           "kmFromStart": 15.3,
           "fareFromStart": 41
         },
         {
+          "stopId": "notun-bazar",
+          "kmFromStart": 17.5,
+          "fareFromStart": 47
+        },
+        {
           "stopId": "badda-link-road",
-          "kmFromStart": 17.8,
-          "fareFromStart": 48
+          "kmFromStart": 20,
+          "fareFromStart": 54
         },
         {
           "stopId": "rampura",
-          "kmFromStart": 20.5,
-          "fareFromStart": 55
+          "kmFromStart": 22.7,
+          "fareFromStart": 61
+        },
+        {
+          "stopId": "hazipara",
+          "kmFromStart": 23.7,
+          "fareFromStart": 64
         },
         {
           "stopId": "malibagh",
-          "kmFromStart": 22.6,
-          "fareFromStart": 61
+          "kmFromStart": 24.8,
+          "fareFromStart": 67
         }
       ],
       "fareOverrides": {}
@@ -6945,78 +8000,83 @@
       "brtaRouteNo": "A-114",
       "fareSource": "brta-chart",
       "fuelType": "diesel-estimated",
-      "notesEn": "Matched to BRTA A-114 (82% overlap). Diesel rate ৳2.70/km, min ৳10.",
-      "notesBn": "BRTA A-114 রুটের সাথে মিল (82%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
+      "notesEn": "Matched to BRTA A-114 (77% overlap). Diesel rate ৳2.70/km, min ৳10.",
+      "notesBn": "BRTA A-114 রুটের সাথে মিল (77%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
       "stops": [
         {
-          "stopId": "mirpur-1",
+          "stopId": "chiriyakhana",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "ansar-camp",
-          "kmFromStart": 1.8,
+          "stopId": "mirpur-1",
+          "kmFromStart": 2.2,
           "fareFromStart": 10
+        },
+        {
+          "stopId": "ansar-camp",
+          "kmFromStart": 4,
+          "fareFromStart": 11
         },
         {
           "stopId": "technical",
-          "kmFromStart": 2.4,
-          "fareFromStart": 10
-        },
-        {
-          "stopId": "shyamoli",
-          "kmFromStart": 4.4,
+          "kmFromStart": 4.6,
           "fareFromStart": 12
         },
         {
+          "stopId": "shyamoli",
+          "kmFromStart": 6.6,
+          "fareFromStart": 18
+        },
+        {
           "stopId": "agargaon",
-          "kmFromStart": 6.3,
-          "fareFromStart": 17
+          "kmFromStart": 8.5,
+          "fareFromStart": 23
         },
         {
           "stopId": "college-gate",
-          "kmFromStart": 8.1,
-          "fareFromStart": 22
+          "kmFromStart": 10.3,
+          "fareFromStart": 28
         },
         {
           "stopId": "asad-gate",
-          "kmFromStart": 9.3,
-          "fareFromStart": 25
-        },
-        {
-          "stopId": "farmgate",
-          "kmFromStart": 11.3,
+          "kmFromStart": 11.5,
           "fareFromStart": 31
         },
         {
+          "stopId": "farmgate",
+          "kmFromStart": 13.5,
+          "fareFromStart": 36
+        },
+        {
           "stopId": "karwan-bazar",
-          "kmFromStart": 12.4,
-          "fareFromStart": 33
+          "kmFromStart": 14.6,
+          "fareFromStart": 39
         },
         {
           "stopId": "bangla-motor",
-          "kmFromStart": 13.1,
-          "fareFromStart": 35
+          "kmFromStart": 15.3,
+          "fareFromStart": 41
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 14.2,
-          "fareFromStart": 38
+          "kmFromStart": 16.4,
+          "fareFromStart": 44
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 15.6,
-          "fareFromStart": 42
+          "kmFromStart": 17.8,
+          "fareFromStart": 48
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 16.5,
-          "fareFromStart": 45
+          "kmFromStart": 18.7,
+          "fareFromStart": 50
         },
         {
           "stopId": "motijheel",
-          "kmFromStart": 17.5,
-          "fareFromStart": 47
+          "kmFromStart": 19.7,
+          "fareFromStart": 53
         }
       ],
       "fareOverrides": {}
@@ -7093,19 +8153,29 @@
           "fareFromStart": 38
         },
         {
+          "stopId": "sainik-club",
+          "kmFromStart": 14.6,
+          "fareFromStart": 39
+        },
+        {
+          "stopId": "staff-road",
+          "kmFromStart": 18.8,
+          "fareFromStart": 51
+        },
+        {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 18.4,
-          "fareFromStart": 50
+          "kmFromStart": 21.2,
+          "fareFromStart": 57
         },
         {
           "stopId": "khilkhet",
-          "kmFromStart": 19.9,
-          "fareFromStart": 54
+          "kmFromStart": 22.7,
+          "fareFromStart": 61
         },
         {
           "stopId": "airport",
-          "kmFromStart": 23.1,
-          "fareFromStart": 62
+          "kmFromStart": 25.9,
+          "fareFromStart": 70
         }
       ],
       "fareOverrides": {}
@@ -7226,94 +8296,104 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "mohammadpur",
+          "stopId": "bosila",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
+          "stopId": "mohammadpur",
+          "kmFromStart": 2.4,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "asad-gate",
-          "kmFromStart": 1.7,
-          "fareFromStart": 10
-        },
-        {
-          "stopId": "college-gate",
-          "kmFromStart": 2.9,
-          "fareFromStart": 10
-        },
-        {
-          "stopId": "shyamoli",
-          "kmFromStart": 3.9,
+          "kmFromStart": 4.1,
           "fareFromStart": 11
         },
         {
+          "stopId": "college-gate",
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
+        },
+        {
+          "stopId": "shyamoli",
+          "kmFromStart": 6.3,
+          "fareFromStart": 17
+        },
+        {
           "stopId": "technical",
-          "kmFromStart": 5.9,
-          "fareFromStart": 16
-        },
-        {
-          "stopId": "ansar-camp",
-          "kmFromStart": 6.5,
-          "fareFromStart": 18
-        },
-        {
-          "stopId": "mirpur-1",
           "kmFromStart": 8.3,
           "fareFromStart": 22
         },
         {
+          "stopId": "darussalam",
+          "kmFromStart": 8.5,
+          "fareFromStart": 23
+        },
+        {
+          "stopId": "ansar-camp",
+          "kmFromStart": 9.2,
+          "fareFromStart": 25
+        },
+        {
+          "stopId": "mirpur-1",
+          "kmFromStart": 11,
+          "fareFromStart": 30
+        },
+        {
           "stopId": "mirpur-2",
-          "kmFromStart": 9.7,
-          "fareFromStart": 26
-        },
-        {
-          "stopId": "mirpur-10",
-          "kmFromStart": 10.7,
-          "fareFromStart": 29
-        },
-        {
-          "stopId": "mirpur-11",
           "kmFromStart": 12.4,
           "fareFromStart": 33
         },
         {
+          "stopId": "mirpur-10",
+          "kmFromStart": 13.4,
+          "fareFromStart": 36
+        },
+        {
+          "stopId": "mirpur-11",
+          "kmFromStart": 15.1,
+          "fareFromStart": 41
+        },
+        {
           "stopId": "kalshi",
-          "kmFromStart": 13.7,
-          "fareFromStart": 37
+          "kmFromStart": 16.4,
+          "fareFromStart": 44
         },
         {
           "stopId": "ecb-square",
-          "kmFromStart": 16.1,
-          "fareFromStart": 43
+          "kmFromStart": 18.8,
+          "fareFromStart": 51
         },
         {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 20.3,
-          "fareFromStart": 55
+          "kmFromStart": 23,
+          "fareFromStart": 62
         },
         {
           "stopId": "khilkhet",
-          "kmFromStart": 21.8,
-          "fareFromStart": 59
+          "kmFromStart": 24.5,
+          "fareFromStart": 66
         },
         {
           "stopId": "airport",
-          "kmFromStart": 25,
-          "fareFromStart": 68
+          "kmFromStart": 27.7,
+          "fareFromStart": 75
         },
         {
           "stopId": "jashimuddin",
-          "kmFromStart": 26.5,
-          "fareFromStart": 72
+          "kmFromStart": 29.2,
+          "fareFromStart": 79
         },
         {
           "stopId": "rajlakshmi",
-          "kmFromStart": 27,
-          "fareFromStart": 73
+          "kmFromStart": 29.7,
+          "fareFromStart": 80
         },
         {
           "stopId": "uttara-house-building",
-          "kmFromStart": 29,
-          "fareFromStart": 78
+          "kmFromStart": 31.7,
+          "fareFromStart": 86
         }
       ],
       "fareOverrides": {}
@@ -7335,84 +8415,94 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "mohammadpur",
+          "stopId": "bosila",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
+          "stopId": "mohammadpur",
+          "kmFromStart": 2.4,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "asad-gate",
-          "kmFromStart": 1.7,
-          "fareFromStart": 10
-        },
-        {
-          "stopId": "college-gate",
-          "kmFromStart": 2.9,
-          "fareFromStart": 10
-        },
-        {
-          "stopId": "shyamoli",
-          "kmFromStart": 3.9,
+          "kmFromStart": 4.1,
           "fareFromStart": 11
         },
         {
+          "stopId": "college-gate",
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
+        },
+        {
+          "stopId": "shyamoli",
+          "kmFromStart": 6.3,
+          "fareFromStart": 17
+        },
+        {
           "stopId": "technical",
-          "kmFromStart": 5.9,
-          "fareFromStart": 16
-        },
-        {
-          "stopId": "ansar-camp",
-          "kmFromStart": 6.5,
-          "fareFromStart": 18
-        },
-        {
-          "stopId": "mirpur-1",
           "kmFromStart": 8.3,
           "fareFromStart": 22
         },
         {
+          "stopId": "darussalam",
+          "kmFromStart": 8.5,
+          "fareFromStart": 23
+        },
+        {
+          "stopId": "ansar-camp",
+          "kmFromStart": 9.2,
+          "fareFromStart": 25
+        },
+        {
+          "stopId": "mirpur-1",
+          "kmFromStart": 11,
+          "fareFromStart": 30
+        },
+        {
           "stopId": "mirpur-11",
-          "kmFromStart": 11.6,
-          "fareFromStart": 31
+          "kmFromStart": 14.3,
+          "fareFromStart": 39
         },
         {
           "stopId": "kalshi",
-          "kmFromStart": 12.9,
-          "fareFromStart": 35
+          "kmFromStart": 15.6,
+          "fareFromStart": 42
         },
         {
           "stopId": "ecb-square",
-          "kmFromStart": 15.3,
-          "fareFromStart": 41
+          "kmFromStart": 18,
+          "fareFromStart": 49
         },
         {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 19.5,
-          "fareFromStart": 53
+          "kmFromStart": 22.2,
+          "fareFromStart": 60
         },
         {
           "stopId": "khilkhet",
-          "kmFromStart": 21,
-          "fareFromStart": 57
+          "kmFromStart": 23.7,
+          "fareFromStart": 64
         },
         {
           "stopId": "airport",
-          "kmFromStart": 24.2,
-          "fareFromStart": 65
+          "kmFromStart": 26.9,
+          "fareFromStart": 73
         },
         {
           "stopId": "jashimuddin",
-          "kmFromStart": 25.7,
-          "fareFromStart": 69
+          "kmFromStart": 28.4,
+          "fareFromStart": 77
         },
         {
           "stopId": "rajlakshmi",
-          "kmFromStart": 26.2,
-          "fareFromStart": 71
+          "kmFromStart": 28.9,
+          "fareFromStart": 78
         },
         {
           "stopId": "uttara-house-building",
-          "kmFromStart": 28.2,
-          "fareFromStart": 76
+          "kmFromStart": 30.9,
+          "fareFromStart": 83
         }
       ],
       "fareOverrides": {}
@@ -7440,73 +8530,83 @@
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 0.8,
+          "kmFromStart": 0.7,
           "fareFromStart": 10
         },
         {
           "stopId": "kakrail",
-          "kmFromStart": 2.1,
+          "kmFromStart": 2,
           "fareFromStart": 10
         },
         {
           "stopId": "shantinagar",
-          "kmFromStart": 2.8,
+          "kmFromStart": 2.7,
           "fareFromStart": 10
         },
         {
           "stopId": "malibagh",
-          "kmFromStart": 4.4,
+          "kmFromStart": 4.3,
           "fareFromStart": 12
         },
         {
           "stopId": "mogbazar",
-          "kmFromStart": 5.6,
+          "kmFromStart": 5.4,
           "fareFromStart": 15
         },
         {
+          "stopId": "satrasta",
+          "kmFromStart": 7.2,
+          "fareFromStart": 19
+        },
+        {
           "stopId": "mohakhali",
-          "kmFromStart": 9.7,
+          "kmFromStart": 9.5,
           "fareFromStart": 26
         },
         {
           "stopId": "banani",
-          "kmFromStart": 12.1,
-          "fareFromStart": 33
+          "kmFromStart": 11.9,
+          "fareFromStart": 32
+        },
+        {
+          "stopId": "staff-road",
+          "kmFromStart": 15.6,
+          "fareFromStart": 42
         },
         {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 16.5,
-          "fareFromStart": 45
-        },
-        {
-          "stopId": "khilkhet",
           "kmFromStart": 18,
           "fareFromStart": 49
         },
         {
-          "stopId": "airport",
-          "kmFromStart": 21.2,
-          "fareFromStart": 57
+          "stopId": "khilkhet",
+          "kmFromStart": 19.5,
+          "fareFromStart": 53
         },
         {
-          "stopId": "jashimuddin",
+          "stopId": "airport",
           "kmFromStart": 22.7,
           "fareFromStart": 61
         },
         {
-          "stopId": "rajlakshmi",
-          "kmFromStart": 23.2,
-          "fareFromStart": 63
-        },
-        {
-          "stopId": "azampur",
-          "kmFromStart": 24,
+          "stopId": "jashimuddin",
+          "kmFromStart": 24.2,
           "fareFromStart": 65
         },
         {
+          "stopId": "rajlakshmi",
+          "kmFromStart": 24.7,
+          "fareFromStart": 67
+        },
+        {
+          "stopId": "azampur",
+          "kmFromStart": 25.5,
+          "fareFromStart": 69
+        },
+        {
           "stopId": "uttara-house-building",
-          "kmFromStart": 25.1,
-          "fareFromStart": 68
+          "kmFromStart": 26.6,
+          "fareFromStart": 72
         }
       ],
       "fareOverrides": {}
@@ -7528,49 +8628,64 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "gulistan",
+          "stopId": "postagola",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
+          "stopId": "gulistan",
+          "kmFromStart": 5.1,
+          "fareFromStart": 14
+        },
+        {
           "stopId": "paltan",
-          "kmFromStart": 0.8,
-          "fareFromStart": 10
+          "kmFromStart": 5.8,
+          "fareFromStart": 16
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 1.7,
-          "fareFromStart": 10
+          "kmFromStart": 6.7,
+          "fareFromStart": 18
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 3.1,
-          "fareFromStart": 10
+          "kmFromStart": 8.1,
+          "fareFromStart": 22
         },
         {
           "stopId": "bata-signal",
-          "kmFromStart": 4.3,
-          "fareFromStart": 12
+          "kmFromStart": 9.3,
+          "fareFromStart": 25
         },
         {
           "stopId": "science-lab",
-          "kmFromStart": 4.8,
-          "fareFromStart": 13
+          "kmFromStart": 9.8,
+          "fareFromStart": 26
         },
         {
           "stopId": "jigatola",
-          "kmFromStart": 6.3,
-          "fareFromStart": 17
+          "kmFromStart": 11.3,
+          "fareFromStart": 31
+        },
+        {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 11.7,
+          "fareFromStart": 32
         },
         {
           "stopId": "shankar",
-          "kmFromStart": 7.7,
-          "fareFromStart": 21
+          "kmFromStart": 12.6,
+          "fareFromStart": 34
         },
         {
           "stopId": "mohammadpur",
-          "kmFromStart": 9.7,
-          "fareFromStart": 26
+          "kmFromStart": 14.6,
+          "fareFromStart": 39
+        },
+        {
+          "stopId": "bosila",
+          "kmFromStart": 17,
+          "fareFromStart": 46
         }
       ],
       "fareOverrides": {}
@@ -7592,59 +8707,79 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "jatrabari",
+          "stopId": "sign-board",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "sayedabad",
-          "kmFromStart": 1.3,
+          "stopId": "matuail",
+          "kmFromStart": 1.7,
           "fareFromStart": 10
         },
         {
-          "stopId": "gulistan",
-          "kmFromStart": 3.7,
+          "stopId": "rayerbag",
+          "kmFromStart": 3.1,
           "fareFromStart": 10
         },
         {
-          "stopId": "paltan",
-          "kmFromStart": 4.5,
+          "stopId": "jatrabari",
+          "kmFromStart": 4.4,
           "fareFromStart": 12
         },
         {
-          "stopId": "high-court",
-          "kmFromStart": 5.4,
+          "stopId": "sayedabad",
+          "kmFromStart": 5.7,
           "fareFromStart": 15
         },
         {
-          "stopId": "shahbagh",
-          "kmFromStart": 6.8,
-          "fareFromStart": 18
-        },
-        {
-          "stopId": "bata-signal",
+          "stopId": "gulistan",
           "kmFromStart": 8.1,
           "fareFromStart": 22
         },
         {
+          "stopId": "paltan",
+          "kmFromStart": 8.8,
+          "fareFromStart": 24
+        },
+        {
+          "stopId": "high-court",
+          "kmFromStart": 9.7,
+          "fareFromStart": 26
+        },
+        {
+          "stopId": "shahbagh",
+          "kmFromStart": 11.1,
+          "fareFromStart": 30
+        },
+        {
+          "stopId": "bata-signal",
+          "kmFromStart": 12.3,
+          "fareFromStart": 33
+        },
+        {
           "stopId": "science-lab",
-          "kmFromStart": 8.6,
-          "fareFromStart": 23
+          "kmFromStart": 12.8,
+          "fareFromStart": 35
         },
         {
           "stopId": "jigatola",
-          "kmFromStart": 10.1,
-          "fareFromStart": 27
+          "kmFromStart": 14.3,
+          "fareFromStart": 39
+        },
+        {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 14.7,
+          "fareFromStart": 40
         },
         {
           "stopId": "shankar",
-          "kmFromStart": 11.4,
-          "fareFromStart": 31
+          "kmFromStart": 15.6,
+          "fareFromStart": 42
         },
         {
           "stopId": "mohammadpur",
-          "kmFromStart": 13.4,
-          "fareFromStart": 36
+          "kmFromStart": 17.6,
+          "fareFromStart": 48
         }
       ],
       "fareOverrides": {}
@@ -7706,6 +8841,11 @@
           "fareFromStart": 32
         },
         {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 12.6,
+          "fareFromStart": 34
+        },
+        {
           "stopId": "jigatola",
           "kmFromStart": 13,
           "fareFromStart": 35
@@ -7722,33 +8862,43 @@
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 16.3,
+          "kmFromStart": 16.2,
           "fareFromStart": 44
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 17.2,
+          "kmFromStart": 17.1,
           "fareFromStart": 46
         },
         {
           "stopId": "kakrail",
-          "kmFromStart": 18,
-          "fareFromStart": 49
+          "kmFromStart": 17.9,
+          "fareFromStart": 48
         },
         {
           "stopId": "shantinagar",
-          "kmFromStart": 18.7,
+          "kmFromStart": 18.6,
           "fareFromStart": 50
         },
         {
           "stopId": "malibagh",
-          "kmFromStart": 20.3,
+          "kmFromStart": 20.2,
           "fareFromStart": 55
         },
         {
+          "stopId": "hazipara",
+          "kmFromStart": 21.3,
+          "fareFromStart": 58
+        },
+        {
           "stopId": "rampura",
-          "kmFromStart": 22.4,
+          "kmFromStart": 22.3,
           "fareFromStart": 60
+        },
+        {
+          "stopId": "demra-staff-quarter",
+          "kmFromStart": 30,
+          "fareFromStart": 81
         }
       ],
       "fareOverrides": {}
@@ -7831,17 +8981,17 @@
         },
         {
           "stopId": "gulshan-1",
-          "kmFromStart": 23.3,
+          "kmFromStart": 23.2,
           "fareFromStart": 63
         },
         {
           "stopId": "badda-link-road",
-          "kmFromStart": 24.5,
+          "kmFromStart": 24.4,
           "fareFromStart": 66
         },
         {
           "stopId": "rampura",
-          "kmFromStart": 27.2,
+          "kmFromStart": 27.1,
           "fareFromStart": 73
         }
       ],
@@ -7895,7 +9045,7 @@
         },
         {
           "stopId": "mirpur-14",
-          "kmFromStart": 8.7,
+          "kmFromStart": 8.6,
           "fareFromStart": 23
         }
       ],
@@ -7914,8 +9064,8 @@
       "brtaRouteNo": "A-105",
       "fareSource": "brta-chart",
       "fuelType": "diesel-estimated",
-      "notesEn": "Matched to BRTA A-105 (100% overlap). Diesel rate ৳2.70/km, min ৳10.",
-      "notesBn": "BRTA A-105 রুটের সাথে মিল (100%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
+      "notesEn": "Matched to BRTA A-105 (88% overlap). Diesel rate ৳2.70/km, min ৳10.",
+      "notesBn": "BRTA A-105 রুটের সাথে মিল (88%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
       "stops": [
         {
           "stopId": "mirpur-12",
@@ -7992,59 +9142,69 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "mirpur-1",
+          "stopId": "chiriyakhana",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
+          "stopId": "mirpur-1",
+          "kmFromStart": 2.2,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "mirpur-2",
-          "kmFromStart": 1.4,
+          "kmFromStart": 3.6,
           "fareFromStart": 10
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 2.4,
-          "fareFromStart": 10
+          "kmFromStart": 4.6,
+          "fareFromStart": 12
         },
         {
           "stopId": "kazipara",
-          "kmFromStart": 3.8,
-          "fareFromStart": 10
+          "kmFromStart": 6,
+          "fareFromStart": 16
         },
         {
           "stopId": "shewrapara",
-          "kmFromStart": 4.8,
-          "fareFromStart": 13
+          "kmFromStart": 7,
+          "fareFromStart": 19
         },
         {
           "stopId": "agargaon",
-          "kmFromStart": 6.8,
-          "fareFromStart": 18
-        },
-        {
-          "stopId": "bijoy-sarani",
           "kmFromStart": 9,
           "fareFromStart": 24
         },
         {
+          "stopId": "bijoy-sarani",
+          "kmFromStart": 11.2,
+          "fareFromStart": 30
+        },
+        {
           "stopId": "farmgate",
-          "kmFromStart": 10.3,
-          "fareFromStart": 28
+          "kmFromStart": 12.5,
+          "fareFromStart": 34
         },
         {
           "stopId": "bangla-motor",
-          "kmFromStart": 12,
-          "fareFromStart": 32
+          "kmFromStart": 14.2,
+          "fareFromStart": 38
         },
         {
           "stopId": "mogbazar",
-          "kmFromStart": 13.3,
-          "fareFromStart": 36
+          "kmFromStart": 15.5,
+          "fareFromStart": 42
         },
         {
           "stopId": "malibagh",
-          "kmFromStart": 14.5,
-          "fareFromStart": 39
+          "kmFromStart": 16.6,
+          "fareFromStart": 45
+        },
+        {
+          "stopId": "kamalapur",
+          "kmFromStart": 19.6,
+          "fareFromStart": 53
         }
       ],
       "fareOverrides": {}
@@ -8077,62 +9237,67 @@
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 3.4,
+          "kmFromStart": 3.3,
           "fareFromStart": 10
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 4.3,
-          "fareFromStart": 12
+          "kmFromStart": 4.2,
+          "fareFromStart": 11
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 5,
-          "fareFromStart": 14
+          "kmFromStart": 4.9,
+          "fareFromStart": 13
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 5.9,
+          "kmFromStart": 5.8,
           "fareFromStart": 16
         },
         {
           "stopId": "science-lab",
-          "kmFromStart": 7.6,
-          "fareFromStart": 21
+          "kmFromStart": 7.5,
+          "fareFromStart": 20
         },
         {
           "stopId": "dhanmondi-27",
-          "kmFromStart": 10.2,
-          "fareFromStart": 28
+          "kmFromStart": 10.1,
+          "fareFromStart": 27
         },
         {
           "stopId": "dhanmondi-32",
-          "kmFromStart": 10.9,
+          "kmFromStart": 10.8,
           "fareFromStart": 29
         },
         {
           "stopId": "asad-gate",
-          "kmFromStart": 12.3,
+          "kmFromStart": 12.2,
           "fareFromStart": 33
         },
         {
           "stopId": "college-gate",
-          "kmFromStart": 13.5,
+          "kmFromStart": 13.4,
           "fareFromStart": 36
         },
         {
           "stopId": "agargaon",
-          "kmFromStart": 15.3,
+          "kmFromStart": 15.2,
           "fareFromStart": 41
         },
         {
           "stopId": "shyamoli",
-          "kmFromStart": 17.2,
+          "kmFromStart": 17.1,
           "fareFromStart": 46
         },
         {
           "stopId": "technical",
-          "kmFromStart": 19.2,
+          "kmFromStart": 19.1,
+          "fareFromStart": 52
+        },
+        {
+          "stopId": "darussalam",
+          "kmFromStart": 19.3,
           "fareFromStart": 52
         },
         {
@@ -8160,44 +9325,59 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "mohammadpur",
+          "stopId": "bosila",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "asad-gate",
-          "kmFromStart": 1.7,
+          "stopId": "mohammadpur",
+          "kmFromStart": 2.4,
           "fareFromStart": 10
+        },
+        {
+          "stopId": "asad-gate",
+          "kmFromStart": 4.1,
+          "fareFromStart": 11
         },
         {
           "stopId": "farmgate",
-          "kmFromStart": 3.7,
-          "fareFromStart": 10
+          "kmFromStart": 6.1,
+          "fareFromStart": 16
         },
         {
           "stopId": "karwan-bazar",
-          "kmFromStart": 4.8,
-          "fareFromStart": 13
+          "kmFromStart": 7.2,
+          "fareFromStart": 19
         },
         {
           "stopId": "bangla-motor",
-          "kmFromStart": 5.5,
-          "fareFromStart": 15
-        },
-        {
-          "stopId": "mogbazar",
-          "kmFromStart": 6.8,
-          "fareFromStart": 18
-        },
-        {
-          "stopId": "malibagh",
           "kmFromStart": 7.9,
           "fareFromStart": 21
         },
         {
+          "stopId": "mogbazar",
+          "kmFromStart": 9.2,
+          "fareFromStart": 25
+        },
+        {
+          "stopId": "malibagh",
+          "kmFromStart": 10.3,
+          "fareFromStart": 28
+        },
+        {
+          "stopId": "hazipara",
+          "kmFromStart": 11.4,
+          "fareFromStart": 31
+        },
+        {
           "stopId": "rampura",
-          "kmFromStart": 10,
-          "fareFromStart": 27
+          "kmFromStart": 12.4,
+          "fareFromStart": 33
+        },
+        {
+          "stopId": "demra-staff-quarter",
+          "kmFromStart": 20.1,
+          "fareFromStart": 54
         }
       ],
       "fareOverrides": {}
@@ -8280,8 +9460,18 @@
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 16.8,
+          "kmFromStart": 16.7,
           "fareFromStart": 45
+        },
+        {
+          "stopId": "naya-bazar",
+          "kmFromStart": 18.7,
+          "fareFromStart": 50
+        },
+        {
+          "stopId": "babubazar",
+          "kmFromStart": 19.4,
+          "fareFromStart": 52
         }
       ],
       "fareOverrides": {}
@@ -8343,29 +9533,49 @@
           "fareFromStart": 25
         },
         {
+          "stopId": "shukrabad",
+          "kmFromStart": 9.7,
+          "fareFromStart": 26
+        },
+        {
           "stopId": "science-lab",
-          "kmFromStart": 11.3,
+          "kmFromStart": 11.6,
           "fareFromStart": 31
         },
         {
+          "stopId": "katabon",
+          "kmFromStart": 12.7,
+          "fareFromStart": 34
+        },
+        {
           "stopId": "shahbagh",
-          "kmFromStart": 13,
-          "fareFromStart": 35
+          "kmFromStart": 13.3,
+          "fareFromStart": 36
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 13.9,
+          "kmFromStart": 14.2,
           "fareFromStart": 38
         },
         {
           "stopId": "kakrail",
-          "kmFromStart": 14.7,
-          "fareFromStart": 40
+          "kmFromStart": 15,
+          "fareFromStart": 41
+        },
+        {
+          "stopId": "arambagh",
+          "kmFromStart": 16.9,
+          "fareFromStart": 46
         },
         {
           "stopId": "motijheel",
-          "kmFromStart": 16.6,
-          "fareFromStart": 45
+          "kmFromStart": 17.2,
+          "fareFromStart": 46
+        },
+        {
+          "stopId": "postagola",
+          "kmFromStart": 22.6,
+          "fareFromStart": 61
         }
       ],
       "fareOverrides": {}
@@ -8410,6 +9620,11 @@
           "stopId": "mogbazar",
           "kmFromStart": 5,
           "fareFromStart": 14
+        },
+        {
+          "stopId": "satrasta",
+          "kmFromStart": 6.8,
+          "fareFromStart": 18
         },
         {
           "stopId": "mohakhali",
@@ -8568,11 +9783,11 @@
       "minStudentFare": 10,
       "studentPassEligible": true,
       "avgFrequencyMin": 12,
-      "brtaRouteNo": "A-101",
+      "brtaRouteNo": "A-111",
       "fareSource": "brta-chart",
       "fuelType": "diesel-estimated",
-      "notesEn": "Matched to BRTA A-101 (91% overlap). Diesel rate ৳2.70/km, min ৳10.",
-      "notesBn": "BRTA A-101 রুটের সাথে মিল (91%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
+      "notesEn": "Matched to BRTA A-111 (88% overlap). Diesel rate ৳2.70/km, min ৳10.",
+      "notesBn": "BRTA A-111 রুটের সাথে মিল (88%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
       "stops": [
         {
           "stopId": "jatrabari",
@@ -8591,72 +9806,72 @@
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 4.5,
+          "kmFromStart": 4.4,
           "fareFromStart": 12
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 6.1,
+          "kmFromStart": 6,
           "fareFromStart": 16
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 7,
+          "kmFromStart": 6.9,
           "fareFromStart": 19
         },
         {
           "stopId": "bangla-motor",
-          "kmFromStart": 8.1,
+          "kmFromStart": 8,
           "fareFromStart": 22
         },
         {
           "stopId": "karwan-bazar",
-          "kmFromStart": 8.8,
-          "fareFromStart": 24
+          "kmFromStart": 8.7,
+          "fareFromStart": 23
         },
         {
           "stopId": "farmgate",
-          "kmFromStart": 9.9,
-          "fareFromStart": 27
+          "kmFromStart": 9.8,
+          "fareFromStart": 26
         },
         {
           "stopId": "bijoy-sarani",
-          "kmFromStart": 11.2,
+          "kmFromStart": 11.1,
           "fareFromStart": 30
         },
         {
           "stopId": "agargaon",
-          "kmFromStart": 13.4,
+          "kmFromStart": 13.3,
           "fareFromStart": 36
         },
         {
           "stopId": "shewrapara",
-          "kmFromStart": 15.4,
-          "fareFromStart": 42
+          "kmFromStart": 15.3,
+          "fareFromStart": 41
         },
         {
           "stopId": "kazipara",
-          "kmFromStart": 16.4,
+          "kmFromStart": 16.3,
           "fareFromStart": 44
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 17.8,
+          "kmFromStart": 17.7,
           "fareFromStart": 48
         },
         {
           "stopId": "mirpur-11",
-          "kmFromStart": 19.5,
-          "fareFromStart": 53
+          "kmFromStart": 19.4,
+          "fareFromStart": 52
         },
         {
           "stopId": "mirpur-12",
-          "kmFromStart": 20.9,
+          "kmFromStart": 20.8,
           "fareFromStart": 56
         }
       ],
@@ -8685,67 +9900,72 @@
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 0.8,
+          "kmFromStart": 0.7,
           "fareFromStart": 10
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 1.7,
+          "kmFromStart": 1.6,
           "fareFromStart": 10
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 2.4,
+          "kmFromStart": 2.3,
           "fareFromStart": 10
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 3.3,
+          "kmFromStart": 3.2,
           "fareFromStart": 10
         },
         {
           "stopId": "bata-signal",
-          "kmFromStart": 4.5,
+          "kmFromStart": 4.4,
           "fareFromStart": 12
         },
         {
           "stopId": "science-lab",
-          "kmFromStart": 5,
-          "fareFromStart": 14
+          "kmFromStart": 4.9,
+          "fareFromStart": 13
         },
         {
           "stopId": "dhanmondi-27",
-          "kmFromStart": 7.6,
-          "fareFromStart": 21
+          "kmFromStart": 7.5,
+          "fareFromStart": 20
         },
         {
           "stopId": "dhanmondi-32",
-          "kmFromStart": 8.3,
+          "kmFromStart": 8.2,
           "fareFromStart": 22
         },
         {
           "stopId": "asad-gate",
-          "kmFromStart": 9.7,
+          "kmFromStart": 9.6,
           "fareFromStart": 26
         },
         {
           "stopId": "college-gate",
-          "kmFromStart": 10.9,
+          "kmFromStart": 10.8,
           "fareFromStart": 29
         },
         {
           "stopId": "agargaon",
-          "kmFromStart": 12.7,
+          "kmFromStart": 12.6,
           "fareFromStart": 34
         },
         {
           "stopId": "shyamoli",
-          "kmFromStart": 14.6,
+          "kmFromStart": 14.5,
           "fareFromStart": 39
         },
         {
           "stopId": "technical",
-          "kmFromStart": 16.6,
+          "kmFromStart": 16.5,
+          "fareFromStart": 45
+        },
+        {
+          "stopId": "darussalam",
+          "kmFromStart": 16.7,
           "fareFromStart": 45
         },
         {
@@ -8831,6 +10051,120 @@
       "fareOverrides": {}
     },
     {
+      "id": "skyline",
+      "nameEn": "Skyline",
+      "nameBn": "স্কাই লাইন বাস",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 12,
+      "brtaRouteNo": null,
+      "fareSource": "distance-formula",
+      "fuelType": "diesel-estimated",
+      "notesEn": "Estimated using BRTA diesel rate ৳2.70/km, min ৳10 (not applicable to CNG/gas buses).",
+      "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
+      "stops": [
+        {
+          "stopId": "sadarghat",
+          "kmFromStart": 0,
+          "fareFromStart": 0
+        },
+        {
+          "stopId": "ray-saheb-bazar",
+          "kmFromStart": 0.8,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "naya-bazar",
+          "kmFromStart": 1.5,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "gulistan",
+          "kmFromStart": 3.5,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "paltan",
+          "kmFromStart": 4.2,
+          "fareFromStart": 11
+        },
+        {
+          "stopId": "kakrail",
+          "kmFromStart": 5.5,
+          "fareFromStart": 15
+        },
+        {
+          "stopId": "shantinagar",
+          "kmFromStart": 6.2,
+          "fareFromStart": 17
+        },
+        {
+          "stopId": "malibagh",
+          "kmFromStart": 7.8,
+          "fareFromStart": 21
+        },
+        {
+          "stopId": "mohakhali",
+          "kmFromStart": 12.2,
+          "fareFromStart": 33
+        },
+        {
+          "stopId": "banani",
+          "kmFromStart": 14.6,
+          "fareFromStart": 39
+        },
+        {
+          "stopId": "sainik-club",
+          "kmFromStart": 15.2,
+          "fareFromStart": 41
+        },
+        {
+          "stopId": "staff-road",
+          "kmFromStart": 19.4,
+          "fareFromStart": 52
+        },
+        {
+          "stopId": "kuril-bishwa-road",
+          "kmFromStart": 21.8,
+          "fareFromStart": 59
+        },
+        {
+          "stopId": "khilkhet",
+          "kmFromStart": 23.3,
+          "fareFromStart": 63
+        },
+        {
+          "stopId": "airport",
+          "kmFromStart": 26.5,
+          "fareFromStart": 72
+        },
+        {
+          "stopId": "jashimuddin",
+          "kmFromStart": 28,
+          "fareFromStart": 76
+        },
+        {
+          "stopId": "rajlakshmi",
+          "kmFromStart": 28.5,
+          "fareFromStart": 77
+        },
+        {
+          "stopId": "azampur",
+          "kmFromStart": 29.3,
+          "fareFromStart": 79
+        },
+        {
+          "stopId": "uttara-house-building",
+          "kmFromStart": 30.4,
+          "fareFromStart": 82
+        }
+      ],
+      "fareOverrides": {}
+    },
+    {
       "id": "super",
       "nameEn": "Super",
       "nameBn": "সুপার বাস",
@@ -8896,84 +10230,94 @@
           "fareFromStart": 0
         },
         {
+          "stopId": "ray-saheb-bazar",
+          "kmFromStart": 0.8,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "gulistan",
           "kmFromStart": 2.6,
           "fareFromStart": 10
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 3.4,
+          "kmFromStart": 3.3,
           "fareFromStart": 10
         },
         {
           "stopId": "kakrail",
-          "kmFromStart": 4.7,
-          "fareFromStart": 13
+          "kmFromStart": 4.6,
+          "fareFromStart": 12
         },
         {
           "stopId": "shantinagar",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
         },
         {
           "stopId": "malibagh",
-          "kmFromStart": 7,
+          "kmFromStart": 6.9,
           "fareFromStart": 19
         },
         {
+          "stopId": "hazipara",
+          "kmFromStart": 8,
+          "fareFromStart": 22
+        },
+        {
           "stopId": "rampura",
-          "kmFromStart": 9.1,
-          "fareFromStart": 25
+          "kmFromStart": 9,
+          "fareFromStart": 24
         },
         {
           "stopId": "badda-link-road",
-          "kmFromStart": 11.8,
+          "kmFromStart": 11.7,
           "fareFromStart": 32
         },
         {
           "stopId": "notun-bazar",
-          "kmFromStart": 14.3,
-          "fareFromStart": 39
+          "kmFromStart": 14.2,
+          "fareFromStart": 38
         },
         {
           "stopId": "jamuna-future-park",
-          "kmFromStart": 16.5,
-          "fareFromStart": 45
+          "kmFromStart": 16.4,
+          "fareFromStart": 44
         },
         {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 17.6,
-          "fareFromStart": 48
+          "kmFromStart": 17.5,
+          "fareFromStart": 47
         },
         {
           "stopId": "khilkhet",
-          "kmFromStart": 19.1,
-          "fareFromStart": 52
+          "kmFromStart": 19,
+          "fareFromStart": 51
         },
         {
           "stopId": "airport",
-          "kmFromStart": 22.3,
+          "kmFromStart": 22.2,
           "fareFromStart": 60
         },
         {
           "stopId": "jashimuddin",
-          "kmFromStart": 23.8,
+          "kmFromStart": 23.7,
           "fareFromStart": 64
         },
         {
           "stopId": "rajlakshmi",
-          "kmFromStart": 24.3,
-          "fareFromStart": 66
+          "kmFromStart": 24.2,
+          "fareFromStart": 65
         },
         {
           "stopId": "azampur",
-          "kmFromStart": 25.1,
+          "kmFromStart": 25,
           "fareFromStart": 68
         },
         {
           "stopId": "uttara-house-building",
-          "kmFromStart": 26.2,
-          "fareFromStart": 71
+          "kmFromStart": 26.1,
+          "fareFromStart": 70
         }
       ],
       "fareOverrides": {}
@@ -9060,9 +10404,19 @@
           "fareFromStart": 43
         },
         {
-          "stopId": "sadarghat",
-          "kmFromStart": 18.5,
+          "stopId": "naya-bazar",
+          "kmFromStart": 17.9,
+          "fareFromStart": 48
+        },
+        {
+          "stopId": "ray-saheb-bazar",
+          "kmFromStart": 18.6,
           "fareFromStart": 50
+        },
+        {
+          "stopId": "sadarghat",
+          "kmFromStart": 19.4,
+          "fareFromStart": 52
         }
       ],
       "fareOverrides": {}
@@ -9084,74 +10438,114 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "mirpur-1",
+          "stopId": "chiriyakhana",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "ansar-camp",
-          "kmFromStart": 1.8,
+          "stopId": "mirpur-1",
+          "kmFromStart": 2.2,
           "fareFromStart": 10
+        },
+        {
+          "stopId": "ansar-camp",
+          "kmFromStart": 4,
+          "fareFromStart": 11
         },
         {
           "stopId": "technical",
-          "kmFromStart": 2.4,
-          "fareFromStart": 10
-        },
-        {
-          "stopId": "shyamoli",
-          "kmFromStart": 4.4,
+          "kmFromStart": 4.6,
           "fareFromStart": 12
         },
         {
+          "stopId": "shyamoli",
+          "kmFromStart": 6.6,
+          "fareFromStart": 18
+        },
+        {
           "stopId": "agargaon",
-          "kmFromStart": 6.3,
-          "fareFromStart": 17
+          "kmFromStart": 8.5,
+          "fareFromStart": 23
         },
         {
           "stopId": "college-gate",
-          "kmFromStart": 8.1,
-          "fareFromStart": 22
+          "kmFromStart": 10.3,
+          "fareFromStart": 28
         },
         {
           "stopId": "asad-gate",
-          "kmFromStart": 9.3,
-          "fareFromStart": 25
-        },
-        {
-          "stopId": "farmgate",
-          "kmFromStart": 11.3,
+          "kmFromStart": 11.5,
           "fareFromStart": 31
         },
         {
+          "stopId": "farmgate",
+          "kmFromStart": 13.5,
+          "fareFromStart": 36
+        },
+        {
           "stopId": "karwan-bazar",
-          "kmFromStart": 12.4,
-          "fareFromStart": 33
-        },
-        {
-          "stopId": "bangla-motor",
-          "kmFromStart": 13.1,
-          "fareFromStart": 35
-        },
-        {
-          "stopId": "mogbazar",
-          "kmFromStart": 14.4,
+          "kmFromStart": 14.6,
           "fareFromStart": 39
         },
         {
+          "stopId": "bangla-motor",
+          "kmFromStart": 15.3,
+          "fareFromStart": 41
+        },
+        {
+          "stopId": "mogbazar",
+          "kmFromStart": 16.6,
+          "fareFromStart": 45
+        },
+        {
           "stopId": "malibagh",
-          "kmFromStart": 15.6,
-          "fareFromStart": 42
+          "kmFromStart": 17.7,
+          "fareFromStart": 48
+        },
+        {
+          "stopId": "rajarbag",
+          "kmFromStart": 19,
+          "fareFromStart": 51
+        },
+        {
+          "stopId": "khilgaon",
+          "kmFromStart": 20.5,
+          "fareFromStart": 55
+        },
+        {
+          "stopId": "bashabo",
+          "kmFromStart": 22,
+          "fareFromStart": 59
+        },
+        {
+          "stopId": "mugdapara",
+          "kmFromStart": 24,
+          "fareFromStart": 65
         },
         {
           "stopId": "sayedabad",
-          "kmFromStart": 20.8,
-          "fareFromStart": 56
+          "kmFromStart": 26.1,
+          "fareFromStart": 70
         },
         {
           "stopId": "jatrabari",
-          "kmFromStart": 22.1,
-          "fareFromStart": 60
+          "kmFromStart": 27.4,
+          "fareFromStart": 74
+        },
+        {
+          "stopId": "rayerbag",
+          "kmFromStart": 28.7,
+          "fareFromStart": 77
+        },
+        {
+          "stopId": "matuail",
+          "kmFromStart": 30.1,
+          "fareFromStart": 81
+        },
+        {
+          "stopId": "sign-board",
+          "kmFromStart": 31.8,
+          "fareFromStart": 86
         }
       ],
       "fareOverrides": {}
@@ -9169,83 +10563,98 @@
       "brtaRouteNo": "A-114",
       "fareSource": "brta-chart",
       "fuelType": "diesel-estimated",
-      "notesEn": "Matched to BRTA A-114 (91% overlap). Diesel rate ৳2.70/km, min ৳10.",
-      "notesBn": "BRTA A-114 রুটের সাথে মিল (91%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
+      "notesEn": "Matched to BRTA A-114 (85% overlap). Diesel rate ৳2.70/km, min ৳10.",
+      "notesBn": "BRTA A-114 রুটের সাথে মিল (85%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
       "stops": [
         {
-          "stopId": "mirpur-1",
+          "stopId": "chiriyakhana",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
-          "stopId": "ansar-camp",
-          "kmFromStart": 1.8,
+          "stopId": "mirpur-1",
+          "kmFromStart": 2.2,
           "fareFromStart": 10
+        },
+        {
+          "stopId": "ansar-camp",
+          "kmFromStart": 4,
+          "fareFromStart": 11
         },
         {
           "stopId": "technical",
-          "kmFromStart": 2.4,
-          "fareFromStart": 10
-        },
-        {
-          "stopId": "shyamoli",
-          "kmFromStart": 4.4,
+          "kmFromStart": 4.6,
           "fareFromStart": 12
         },
         {
+          "stopId": "shyamoli",
+          "kmFromStart": 6.6,
+          "fareFromStart": 18
+        },
+        {
           "stopId": "agargaon",
-          "kmFromStart": 6.3,
-          "fareFromStart": 17
+          "kmFromStart": 8.5,
+          "fareFromStart": 23
         },
         {
           "stopId": "college-gate",
-          "kmFromStart": 8.1,
-          "fareFromStart": 22
+          "kmFromStart": 10.3,
+          "fareFromStart": 28
         },
         {
           "stopId": "asad-gate",
-          "kmFromStart": 9.3,
-          "fareFromStart": 25
-        },
-        {
-          "stopId": "farmgate",
-          "kmFromStart": 11.3,
+          "kmFromStart": 11.5,
           "fareFromStart": 31
         },
         {
+          "stopId": "farmgate",
+          "kmFromStart": 13.5,
+          "fareFromStart": 36
+        },
+        {
           "stopId": "karwan-bazar",
-          "kmFromStart": 12.4,
-          "fareFromStart": 33
+          "kmFromStart": 14.6,
+          "fareFromStart": 39
         },
         {
           "stopId": "bangla-motor",
-          "kmFromStart": 13.1,
-          "fareFromStart": 35
+          "kmFromStart": 15.3,
+          "fareFromStart": 41
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 14.2,
-          "fareFromStart": 38
+          "kmFromStart": 16.4,
+          "fareFromStart": 44
         },
         {
           "stopId": "high-court",
-          "kmFromStart": 15.6,
-          "fareFromStart": 42
+          "kmFromStart": 17.8,
+          "fareFromStart": 48
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 16.5,
-          "fareFromStart": 45
+          "kmFromStart": 18.7,
+          "fareFromStart": 50
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 17.3,
-          "fareFromStart": 47
+          "kmFromStart": 19.4,
+          "fareFromStart": 52
+        },
+        {
+          "stopId": "naya-bazar",
+          "kmFromStart": 21.4,
+          "fareFromStart": 58
+        },
+        {
+          "stopId": "ray-saheb-bazar",
+          "kmFromStart": 22.1,
+          "fareFromStart": 60
         },
         {
           "stopId": "sadarghat",
-          "kmFromStart": 19.9,
-          "fareFromStart": 54
+          "kmFromStart": 22.9,
+          "fareFromStart": 62
         }
       ],
       "fareOverrides": {}
@@ -9277,49 +10686,59 @@
           "fareFromStart": 10
         },
         {
+          "stopId": "dhanmondi-15",
+          "kmFromStart": 2.9,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "jigatola",
-          "kmFromStart": 3.4,
+          "kmFromStart": 3.3,
           "fareFromStart": 10
         },
         {
           "stopId": "science-lab",
-          "kmFromStart": 4.9,
+          "kmFromStart": 4.8,
           "fareFromStart": 13
         },
         {
           "stopId": "bata-signal",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
+          "kmFromStart": 5.3,
+          "fareFromStart": 14
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 6.7,
+          "kmFromStart": 6.5,
           "fareFromStart": 18
         },
         {
           "stopId": "matsya-bhaban",
-          "kmFromStart": 7.6,
-          "fareFromStart": 21
+          "kmFromStart": 7.4,
+          "fareFromStart": 20
         },
         {
           "stopId": "kakrail",
-          "kmFromStart": 8.4,
-          "fareFromStart": 23
+          "kmFromStart": 8.2,
+          "fareFromStart": 22
         },
         {
           "stopId": "shantinagar",
-          "kmFromStart": 9.1,
-          "fareFromStart": 25
+          "kmFromStart": 8.9,
+          "fareFromStart": 24
         },
         {
           "stopId": "malibagh",
-          "kmFromStart": 10.7,
-          "fareFromStart": 29
+          "kmFromStart": 10.5,
+          "fareFromStart": 28
+        },
+        {
+          "stopId": "hazipara",
+          "kmFromStart": 11.6,
+          "fareFromStart": 31
         },
         {
           "stopId": "rampura",
-          "kmFromStart": 12.8,
-          "fareFromStart": 35
+          "kmFromStart": 12.6,
+          "fareFromStart": 34
         }
       ],
       "fareOverrides": {}
@@ -9341,74 +10760,217 @@
       "notesBn": "BRTA A-105 রুটের সাথে মিল (75%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
       "stops": [
         {
-          "stopId": "shyamoli",
+          "stopId": "japan-garden-city",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
+          "stopId": "shyamoli",
+          "kmFromStart": 1.6,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "agargaon",
-          "kmFromStart": 1.9,
+          "kmFromStart": 3.5,
           "fareFromStart": 10
         },
         {
           "stopId": "shewrapara",
-          "kmFromStart": 3.9,
-          "fareFromStart": 11
+          "kmFromStart": 5.5,
+          "fareFromStart": 15
         },
         {
           "stopId": "kazipara",
-          "kmFromStart": 4.9,
-          "fareFromStart": 13
+          "kmFromStart": 6.5,
+          "fareFromStart": 18
         },
         {
           "stopId": "mirpur-10",
-          "kmFromStart": 6.3,
-          "fareFromStart": 17
+          "kmFromStart": 7.9,
+          "fareFromStart": 21
         },
         {
           "stopId": "mirpur-11",
-          "kmFromStart": 8,
-          "fareFromStart": 22
+          "kmFromStart": 9.6,
+          "fareFromStart": 26
         },
         {
           "stopId": "mirpur-12",
-          "kmFromStart": 9.4,
-          "fareFromStart": 25
+          "kmFromStart": 11,
+          "fareFromStart": 30
         },
         {
           "stopId": "kalshi",
-          "kmFromStart": 10.4,
-          "fareFromStart": 28
+          "kmFromStart": 12,
+          "fareFromStart": 32
         },
         {
           "stopId": "ecb-square",
-          "kmFromStart": 12.8,
-          "fareFromStart": 35
+          "kmFromStart": 14.4,
+          "fareFromStart": 39
         },
         {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 17,
-          "fareFromStart": 46
+          "kmFromStart": 18.6,
+          "fareFromStart": 50
         },
         {
           "stopId": "airport",
-          "kmFromStart": 21.6,
-          "fareFromStart": 58
+          "kmFromStart": 23.2,
+          "fareFromStart": 63
         },
         {
           "stopId": "jashimuddin",
-          "kmFromStart": 23.1,
-          "fareFromStart": 62
+          "kmFromStart": 24.7,
+          "fareFromStart": 67
         },
         {
           "stopId": "rajlakshmi",
-          "kmFromStart": 23.6,
-          "fareFromStart": 64
+          "kmFromStart": 25.2,
+          "fareFromStart": 68
         },
         {
           "stopId": "uttara-house-building",
-          "kmFromStart": 25.6,
-          "fareFromStart": 69
+          "kmFromStart": 27.2,
+          "fareFromStart": 73
+        }
+      ],
+      "fareOverrides": {}
+    },
+    {
+      "id": "thikana-express",
+      "nameEn": "Thikana Express",
+      "nameBn": "ঠিকানা এক্সপ্রেস বাস",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 12,
+      "brtaRouteNo": "A-127",
+      "fareSource": "brta-chart",
+      "fuelType": "diesel-estimated",
+      "notesEn": "Matched to BRTA A-127 (83% overlap). Diesel rate ৳2.70/km, min ৳10.",
+      "notesBn": "BRTA A-127 রুটের সাথে মিল (83%)। ডিজেল ভাড়া ৳2.70/কিমি, সর্বনিম্ন ৳10।",
+      "stops": [
+        {
+          "stopId": "postagola",
+          "kmFromStart": 0,
+          "fareFromStart": 0
+        },
+        {
+          "stopId": "jatrabari",
+          "kmFromStart": 3,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "sayedabad",
+          "kmFromStart": 4.3,
+          "fareFromStart": 12
+        },
+        {
+          "stopId": "gulistan",
+          "kmFromStart": 6.7,
+          "fareFromStart": 18
+        },
+        {
+          "stopId": "chankharpul",
+          "kmFromStart": 8.6,
+          "fareFromStart": 23
+        },
+        {
+          "stopId": "bakshi-bazar",
+          "kmFromStart": 9.1,
+          "fareFromStart": 25
+        },
+        {
+          "stopId": "new-market",
+          "kmFromStart": 10.7,
+          "fareFromStart": 29
+        },
+        {
+          "stopId": "science-lab",
+          "kmFromStart": 11.6,
+          "fareFromStart": 31
+        },
+        {
+          "stopId": "dhanmondi-27",
+          "kmFromStart": 14.2,
+          "fareFromStart": 38
+        },
+        {
+          "stopId": "dhanmondi-32",
+          "kmFromStart": 14.9,
+          "fareFromStart": 40
+        },
+        {
+          "stopId": "asad-gate",
+          "kmFromStart": 16.3,
+          "fareFromStart": 44
+        },
+        {
+          "stopId": "college-gate",
+          "kmFromStart": 17.5,
+          "fareFromStart": 47
+        },
+        {
+          "stopId": "agargaon",
+          "kmFromStart": 19.3,
+          "fareFromStart": 52
+        },
+        {
+          "stopId": "shyamoli",
+          "kmFromStart": 21.2,
+          "fareFromStart": 57
+        },
+        {
+          "stopId": "technical",
+          "kmFromStart": 23.2,
+          "fareFromStart": 63
+        },
+        {
+          "stopId": "darussalam",
+          "kmFromStart": 23.4,
+          "fareFromStart": 63
+        },
+        {
+          "stopId": "gabtoli",
+          "kmFromStart": 24.4,
+          "fareFromStart": 66
+        }
+      ],
+      "fareOverrides": {}
+    },
+    {
+      "id": "titas",
+      "nameEn": "Titas",
+      "nameBn": "তিতাস বাস",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 12,
+      "brtaRouteNo": null,
+      "fareSource": "distance-formula",
+      "fuelType": "diesel-estimated",
+      "notesEn": "Estimated using BRTA diesel rate ৳2.70/km, min ৳10 (not applicable to CNG/gas buses).",
+      "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
+      "stops": [
+        {
+          "stopId": "chiriyakhana",
+          "kmFromStart": 0,
+          "fareFromStart": 0
+        },
+        {
+          "stopId": "mirpur-1",
+          "kmFromStart": 2.2,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "gabtoli",
+          "kmFromStart": 4.9,
+          "fareFromStart": 13
         }
       ],
       "fareOverrides": {}
@@ -9545,13 +11107,18 @@
         },
         {
           "stopId": "mirpur-14",
-          "kmFromStart": 2.8,
+          "kmFromStart": 2.7,
           "fareFromStart": 10
         },
         {
+          "stopId": "sainik-club",
+          "kmFromStart": 4.8,
+          "fareFromStart": 13
+        },
+        {
           "stopId": "banani",
-          "kmFromStart": 5.1,
-          "fareFromStart": 14
+          "kmFromStart": 5.4,
+          "fareFromStart": 15
         }
       ],
       "fareOverrides": {}
@@ -9579,32 +11146,32 @@
         },
         {
           "stopId": "mirpur-14",
-          "kmFromStart": 2.8,
+          "kmFromStart": 2.7,
           "fareFromStart": 10
         },
         {
           "stopId": "jahangir-gate",
-          "kmFromStart": 5.9,
+          "kmFromStart": 5.8,
           "fareFromStart": 16
         },
         {
           "stopId": "farmgate",
-          "kmFromStart": 8.9,
+          "kmFromStart": 8.8,
           "fareFromStart": 24
         },
         {
           "stopId": "karwan-bazar",
-          "kmFromStart": 10,
+          "kmFromStart": 9.9,
           "fareFromStart": 27
         },
         {
           "stopId": "bangla-motor",
-          "kmFromStart": 10.7,
+          "kmFromStart": 10.6,
           "fareFromStart": 29
         },
         {
           "stopId": "shahbagh",
-          "kmFromStart": 11.8,
+          "kmFromStart": 11.7,
           "fareFromStart": 32
         }
       ],
@@ -9745,54 +11312,69 @@
           "fareFromStart": 0
         },
         {
+          "stopId": "ray-saheb-bazar",
+          "kmFromStart": 0.8,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "naya-bazar",
+          "kmFromStart": 1.5,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "gulistan",
-          "kmFromStart": 2.6,
+          "kmFromStart": 3.5,
           "fareFromStart": 10
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 3.4,
-          "fareFromStart": 10
+          "kmFromStart": 4.2,
+          "fareFromStart": 11
         },
         {
           "stopId": "kakrail",
-          "kmFromStart": 4.7,
-          "fareFromStart": 13
-        },
-        {
-          "stopId": "shantinagar",
-          "kmFromStart": 5.4,
+          "kmFromStart": 5.5,
           "fareFromStart": 15
         },
         {
+          "stopId": "shantinagar",
+          "kmFromStart": 6.2,
+          "fareFromStart": 17
+        },
+        {
           "stopId": "malibagh",
-          "kmFromStart": 7,
-          "fareFromStart": 19
+          "kmFromStart": 7.8,
+          "fareFromStart": 21
+        },
+        {
+          "stopId": "hazipara",
+          "kmFromStart": 8.9,
+          "fareFromStart": 24
         },
         {
           "stopId": "rampura",
-          "kmFromStart": 9.1,
-          "fareFromStart": 25
+          "kmFromStart": 9.9,
+          "fareFromStart": 27
         },
         {
           "stopId": "badda-link-road",
-          "kmFromStart": 11.8,
-          "fareFromStart": 32
+          "kmFromStart": 12.6,
+          "fareFromStart": 34
         },
         {
           "stopId": "notun-bazar",
-          "kmFromStart": 14.3,
-          "fareFromStart": 39
+          "kmFromStart": 15.1,
+          "fareFromStart": 41
         },
         {
           "stopId": "jamuna-future-park",
-          "kmFromStart": 16.5,
-          "fareFromStart": 45
+          "kmFromStart": 17.3,
+          "fareFromStart": 47
         },
         {
           "stopId": "kuril-bishwa-road",
-          "kmFromStart": 17.6,
-          "fareFromStart": 48
+          "kmFromStart": 18.4,
+          "fareFromStart": 50
         }
       ],
       "fareOverrides": {}
@@ -9983,17 +11565,17 @@
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 8.1,
+          "kmFromStart": 8,
           "fareFromStart": 22
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 8.8,
-          "fareFromStart": 24
+          "kmFromStart": 8.7,
+          "fareFromStart": 23
         },
         {
           "stopId": "motijheel",
-          "kmFromStart": 9.8,
+          "kmFromStart": 9.7,
           "fareFromStart": 26
         }
       ],
@@ -10016,79 +11598,84 @@
       "notesBn": "BRTA ডিজেল হার ৳2.70/কিমি ও সর্বনিম্ন ৳10 হিসাবে আনুমানিক ভাড়া।",
       "stops": [
         {
-          "stopId": "motijheel",
+          "stopId": "kamalapur",
           "kmFromStart": 0,
           "fareFromStart": 0
         },
         {
+          "stopId": "motijheel",
+          "kmFromStart": 1.1,
+          "fareFromStart": 10
+        },
+        {
           "stopId": "gulistan",
-          "kmFromStart": 1,
+          "kmFromStart": 2.1,
           "fareFromStart": 10
         },
         {
           "stopId": "paltan",
-          "kmFromStart": 1.8,
+          "kmFromStart": 2.8,
           "fareFromStart": 10
         },
         {
           "stopId": "kakrail",
-          "kmFromStart": 3.1,
-          "fareFromStart": 10
+          "kmFromStart": 4.1,
+          "fareFromStart": 11
         },
         {
           "stopId": "shantinagar",
-          "kmFromStart": 3.8,
-          "fareFromStart": 10
+          "kmFromStart": 4.8,
+          "fareFromStart": 13
         },
         {
           "stopId": "malibagh",
-          "kmFromStart": 5.4,
-          "fareFromStart": 15
+          "kmFromStart": 6.4,
+          "fareFromStart": 17
         },
         {
           "stopId": "mogbazar",
-          "kmFromStart": 6.6,
-          "fareFromStart": 18
+          "kmFromStart": 7.5,
+          "fareFromStart": 20
         },
         {
           "stopId": "karwan-bazar",
-          "kmFromStart": 7.9,
-          "fareFromStart": 21
-        },
-        {
-          "stopId": "farmgate",
-          "kmFromStart": 9,
+          "kmFromStart": 8.8,
           "fareFromStart": 24
         },
         {
+          "stopId": "farmgate",
+          "kmFromStart": 9.9,
+          "fareFromStart": 27
+        },
+        {
           "stopId": "jahangir-gate",
-          "kmFromStart": 12,
-          "fareFromStart": 32
+          "kmFromStart": 12.9,
+          "fareFromStart": 35
         },
         {
           "stopId": "bijoy-sarani",
-          "kmFromStart": 13.7,
-          "fareFromStart": 37
+          "kmFromStart": 14.6,
+          "fareFromStart": 39
         },
         {
           "stopId": "mohakhali",
-          "kmFromStart": 15.9,
-          "fareFromStart": 43
+          "kmFromStart": 16.8,
+          "fareFromStart": 45
         },
         {
           "stopId": "gulshan-1",
-          "kmFromStart": 18.4,
-          "fareFromStart": 50
+          "kmFromStart": 19.3,
+          "fareFromStart": 52
         },
         {
           "stopId": "gulshan-2",
-          "kmFromStart": 20.4,
-          "fareFromStart": 55
+          "kmFromStart": 21.3,
+          "fareFromStart": 58
         },
         {
           "stopId": "notun-bazar",
-          "kmFromStart": 21.9,
-          "fareFromStart": 59
+          "kmFromStart": 22.8,
+          "fareFromStart": 62
         }
       ],
       "fareOverrides": {}
@@ -10155,6 +11742,11 @@
           "fareFromStart": 31
         },
         {
+          "stopId": "katabon",
+          "kmFromStart": 12.4,
+          "fareFromStart": 33
+        },
+        {
           "stopId": "shahbagh",
           "kmFromStart": 13,
           "fareFromStart": 35
@@ -10171,13 +11763,23 @@
         },
         {
           "stopId": "gulistan",
-          "kmFromStart": 16.1,
+          "kmFromStart": 16,
           "fareFromStart": 43
         },
         {
-          "stopId": "sadarghat",
+          "stopId": "naya-bazar",
+          "kmFromStart": 18,
+          "fareFromStart": 49
+        },
+        {
+          "stopId": "ray-saheb-bazar",
           "kmFromStart": 18.7,
           "fareFromStart": 50
+        },
+        {
+          "stopId": "sadarghat",
+          "kmFromStart": 19.5,
+          "fareFromStart": 53
         }
       ],
       "fareOverrides": {}
@@ -10277,6 +11879,60 @@
           "stopId": "gabtoli",
           "kmFromStart": 20.9,
           "fareFromStart": 56
+        }
+      ],
+      "fareOverrides": {}
+    },
+    {
+      "id": "hatirjheel-circular",
+      "nameEn": "Hatirjheel Circular",
+      "nameBn": "হাতিরঝিল চক্রাকার বাস",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 6,
+      "brtaRouteNo": null,
+      "fareSource": "distance-formula",
+      "fuelType": "diesel-estimated",
+      "notesEn": "Popular Hatirjheel loop connecting Rampura, Badda, Gulshan 1, Banani, Mohakhali, and FDC/Satrasta.",
+      "notesBn": "রামপুরা, বাড্ডা, গুলশান ১, বনানী, মহাখালী ও সাতরাস্তা হয়ে হাতিরঝিল চক্রাকার বাস।",
+      "stops": [
+        {
+          "stopId": "rampura",
+          "kmFromStart": 0,
+          "fareFromStart": 0
+        },
+        {
+          "stopId": "badda-link-road",
+          "kmFromStart": 2.7,
+          "fareFromStart": 10
+        },
+        {
+          "stopId": "gulshan-1",
+          "kmFromStart": 3.9,
+          "fareFromStart": 11
+        },
+        {
+          "stopId": "banani",
+          "kmFromStart": 6.4,
+          "fareFromStart": 17
+        },
+        {
+          "stopId": "mohakhali",
+          "kmFromStart": 8.8,
+          "fareFromStart": 24
+        },
+        {
+          "stopId": "satrasta",
+          "kmFromStart": 11.1,
+          "fareFromStart": 30
+        },
+        {
+          "stopId": "hatirjheel",
+          "kmFromStart": 12.6,
+          "fareFromStart": 34
         }
       ],
       "fareOverrides": {}
