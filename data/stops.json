@@ -1,0 +1,342 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-27",
+  "city": "Dhaka",
+  "defaultCenter": {
+    "lat": 23.7778,
+    "lng": 90.3981,
+    "zoom": 12
+  },
+  "stops": [
+    {
+      "id": "uttara-house-building",
+      "nameEn": "Uttara House Building",
+      "nameBn": "উত্তরা হাউজ বিল্ডিং",
+      "area": "Uttara",
+      "lat": 23.8759,
+      "lng": 90.3982,
+      "isMajorHub": true,
+      "aliases": ["uttara", "utra", "uttora", "house building", "housebuilding", "hb", "uttara hb", "sector 7", "sector 11", "abdullahpur", "উত্তরা", "হাউজ বিল্ডিং", "হাউস বিল্ডিং"]
+    },
+    {
+      "id": "airport",
+      "nameEn": "Airport",
+      "nameBn": "বিমানবন্দর",
+      "area": "Airport",
+      "lat": 23.8511,
+      "lng": 90.4084,
+      "isMajorHub": true,
+      "aliases": ["hazrat shahjalal", "hsia", "airprt", "bimanbondor", "biman bandar", "airport rail station", "এয়ারপোর্ট", "বিমান বন্দর", "হযরত শাহজালাল"]
+    },
+    {
+      "id": "khilkhet",
+      "nameEn": "Khilkhet",
+      "nameBn": "খিলক্ষেত",
+      "area": "Khilkhet",
+      "lat": 23.8312,
+      "lng": 90.4193,
+      "isMajorHub": false,
+      "aliases": ["khilkhet bazar", "khilket", "le meridien", "nikunja", "nikunja 2", "খিলক্ষেত বাজার", "নিকুঞ্জ", "খিলখেত"]
+    },
+    {
+      "id": "kuril-bishwa-road",
+      "nameEn": "Kuril Bishwa Road",
+      "nameBn": "কুড়িল বিশ্বরোড",
+      "area": "Kuril",
+      "lat": 23.8206,
+      "lng": 90.4209,
+      "isMajorHub": true,
+      "aliases": ["kuril", "kuril flyover", "kuril bisworoad", "bishwa road", "bishworoad", "bisworoad", "300 feet", "কুড়িল", "কুরিল", "কুরিল বিশ্বরোড", "বিশ্বরোড"]
+    },
+    {
+      "id": "jamuna-future-park",
+      "nameEn": "Jamuna Future Park",
+      "nameBn": "যমুনা ফিউচার পার্ক",
+      "area": "Bashundhara",
+      "lat": 23.8136,
+      "lng": 90.4242,
+      "isMajorHub": false,
+      "aliases": ["jfp", "jamuna", "jamuna future", "bashundhara", "bashundhara gate", "kuril pragati sarani", "যমুনা", "বসুন্ধরা", "বসুন্ধরা গেট", "জেএফপি"]
+    },
+    {
+      "id": "badda-link-road",
+      "nameEn": "Badda Link Road",
+      "nameBn": "বাড্ডা লিংক রোড",
+      "area": "Badda",
+      "lat": 23.7805,
+      "lng": 90.4257,
+      "isMajorHub": true,
+      "aliases": ["badda", "badda link", "boda", "link road", "middle badda", "madhya badda", "merul badda", "hatirjheel badda", "বাড্ডা", "মধ্য বাড্ডা", "লিংক রোড"]
+    },
+    {
+      "id": "rampura",
+      "nameEn": "Rampura Bazar",
+      "nameBn": "রামপুরা বাজার",
+      "area": "Rampura",
+      "lat": 23.7618,
+      "lng": 90.4209,
+      "isMajorHub": true,
+      "aliases": ["rampura", "rampura bazar", "rampura bridge", "btv", "rampura tv", "banasree", "রামপুরা", "রামপুরা ব্রিজ", "বনশ্রী", "বিটিভি"]
+    },
+    {
+      "id": "malibagh",
+      "nameEn": "Malibagh Railgate",
+      "nameBn": "মালিবাগ রেলগেট",
+      "area": "Malibagh",
+      "lat": 23.7495,
+      "lng": 90.4119,
+      "isMajorHub": false,
+      "aliases": ["malibagh", "malibag", "mali bag", "railgate", "mouchak", "abul hotel", "malibagh mor", "মালিবাগ", "রেলগেট", "রেলগেইট", "মৌচাক"]
+    },
+    {
+      "id": "banani",
+      "nameEn": "Banani",
+      "nameBn": "বনানী",
+      "area": "Banani",
+      "lat": 23.7937,
+      "lng": 90.4043,
+      "isMajorHub": true,
+      "aliases": ["bnni", "bonani", "banani 11", "chairman bari", "kakoli", "banani bridge", "বনানী ১১", "কাকলী", "চেয়ারম্যান বাড়ি"]
+    },
+    {
+      "id": "gulshan-2",
+      "nameEn": "Gulshan 2",
+      "nameBn": "গুলশান ২",
+      "area": "Gulshan",
+      "lat": 23.7947,
+      "lng": 90.4143,
+      "isMajorHub": true,
+      "aliases": ["gulshan", "g2", "gulshan 2 circle", "gulshan circle 2", "gulshan two", "gulshan dui", "গুলশান", "গুলশান দুই", "গুলশান ২ গোলচত্বর"]
+    },
+    {
+      "id": "mohakhali",
+      "nameEn": "Mohakhali",
+      "nameBn": "মহাখালী",
+      "area": "Mohakhali",
+      "lat": 23.7778,
+      "lng": 90.3981,
+      "isMajorHub": true,
+      "aliases": ["mohakali", "moakhali", "mohakhali bus terminal", "amtol", "amtoli", "wireless", "titumir", "nabisco", "মহাখালী বাস টার্মিনাল", "আমতলী", "ওয়্যারলেস"]
+    },
+    {
+      "id": "mirpur-12",
+      "nameEn": "Mirpur 12",
+      "nameBn": "মিরপুর ১২",
+      "area": "Mirpur",
+      "lat": 23.8286,
+      "lng": 90.3641,
+      "isMajorHub": true,
+      "aliases": ["m12", "mirpr", "mirpr 12", "mirpur baro", "mirpur twelve", "pallabi", "bus stand 12", "কালশী", "পল্লবী", "মিরপুর বারো", "মিরপুর ১২ বাসস্ট্যান্ড"]
+    },
+    {
+      "id": "mirpur-11",
+      "nameEn": "Mirpur 11",
+      "nameBn": "মিরপুর ১১",
+      "area": "Mirpur",
+      "lat": 23.8186,
+      "lng": 90.3652,
+      "isMajorHub": false,
+      "aliases": ["m11", "mirpr", "mirpr 11", "mirpur egaro", "mirpur eleven", "purobi", "purobi cinema", "মিরপুর এগারো", "পূরবী", "পূরবী সিনেমা"]
+    },
+    {
+      "id": "mirpur-10",
+      "nameEn": "Mirpur 10",
+      "nameBn": "মিরপুর ১০",
+      "area": "Mirpur",
+      "lat": 23.8069,
+      "lng": 90.3687,
+      "isMajorHub": true,
+      "aliases": ["m10", "mirpr", "mirpr 10", "mirpur dosh", "mirpur 10 circle", "golchottor", "mirpur ten", "shah ali plaza", "মিরপুর ১০ গোলচত্বর", "মিরপুর দশ", "গোলচত্বর"]
+    },
+    {
+      "id": "kazipara",
+      "nameEn": "Kazipara",
+      "nameBn": "কাজীপাড়া",
+      "area": "Mirpur",
+      "lat": 23.7976,
+      "lng": 90.3712,
+      "isMajorHub": false,
+      "aliases": ["kazi para", "kajipara", "west kazipara", "east kazipara", "কাজিপাড়া", "কাজী পাড়া"]
+    },
+    {
+      "id": "shewrapara",
+      "nameEn": "Shewrapara",
+      "nameBn": "শেওড়াপাড়া",
+      "area": "Mirpur",
+      "lat": 23.7916,
+      "lng": 90.3746,
+      "isMajorHub": false,
+      "aliases": ["sheora para", "sheorapara", "sewrapara", "shewrapara metro", "begum rokeya sarani", "শেওরাপাড়া", "শেওড়া পাড়া"]
+    },
+    {
+      "id": "agargaon",
+      "nameEn": "Agargaon",
+      "nameBn": "আগারগাঁও",
+      "area": "Sher-e-Bangla Nagar",
+      "lat": 23.7782,
+      "lng": 90.3792,
+      "isMajorHub": true,
+      "aliases": ["agargao", "agargon", "idb", "idb bhaban", "taltola", "passport office", "shishu mela", "আগারগাও", "আইডিবি", "তালতলা"]
+    },
+    {
+      "id": "mirpur-1",
+      "nameEn": "Mirpur 1",
+      "nameBn": "মিরপুর ১",
+      "area": "Mirpur",
+      "lat": 23.7983,
+      "lng": 90.3536,
+      "isMajorHub": true,
+      "aliases": ["m1", "mirpr", "mirpr 1", "mirpur ek", "mirpur one", "sony cinema", "sony square", "mazar road", "মিরপুর এক", "সনি সিনেমা", "মাজার রোড"]
+    },
+    {
+      "id": "gabtoli",
+      "nameEn": "Gabtoli",
+      "nameBn": "গাবতলী",
+      "area": "Gabtoli",
+      "lat": 23.7811,
+      "lng": 90.3440,
+      "isMajorHub": true,
+      "aliases": ["gbtli", "gabtali", "gabtoly", "gabtoli bus terminal", "gabtoli bridge", "aminbazar", "গাবতলি", "গাবতলী বাস টার্মিনাল"]
+    },
+    {
+      "id": "technical",
+      "nameEn": "Technical",
+      "nameBn": "টেকনিক্যাল",
+      "area": "Mirpur",
+      "lat": 23.7820,
+      "lng": 90.3526,
+      "isMajorHub": false,
+      "aliases": ["technical mor", "teknikal", "bangla college", "kallyanpur", "tek", "টেকনিকাল", "টেকনিক্যাল মোড়", "বাংলা কলেজ"]
+    },
+    {
+      "id": "shyamoli",
+      "nameEn": "Shyamoli",
+      "nameBn": "শ্যামলী",
+      "area": "Mohammadpur",
+      "lat": 23.7746,
+      "lng": 90.3654,
+      "isMajorHub": false,
+      "aliases": ["syamoli", "shamoli", "shyamoly", "shyamoli square", "shyamoli cinema", "ring road", "শামলী", "শ্যামলী স্কয়ার", "রিং রোড"]
+    },
+    {
+      "id": "asad-gate",
+      "nameEn": "Asad Gate",
+      "nameBn": "আসাদ গেট",
+      "area": "Mohammadpur",
+      "lat": 23.7606,
+      "lng": 90.3728,
+      "isMajorHub": false,
+      "aliases": ["asadgate", "asad get", "manik mia avenue", "parliament", "aarong dhanmondi", "আসাদগেট", "মানিক মিয়া এভিনিউ"]
+    },
+    {
+      "id": "dhanmondi-27",
+      "nameEn": "Dhanmondi 27",
+      "nameBn": "ধানমন্ডি ২৭",
+      "area": "Dhanmondi",
+      "lat": 23.7562,
+      "lng": 90.3753,
+      "isMajorHub": false,
+      "aliases": ["d27", "dmd27", "dhanmondi", "dhanmandi", "dhanmondi satash", "rappa plaza", "rapa plaza", "meena bazar 27", "kalabagan", "ধানমন্ডি ২৭ নম্বর", "রাপা প্লাজা", "ধানমন্ডি"]
+    },
+    {
+      "id": "science-lab",
+      "nameEn": "Science Lab",
+      "nameBn": "সায়েন্স ল্যাব",
+      "area": "Dhanmondi",
+      "lat": 23.7393,
+      "lng": 90.3827,
+      "isMajorHub": true,
+      "aliases": ["scilab", "sciencelab", "sainslab", "saens lab", "bcsir", "city college", "dhaka college", "elephant road", "সাইন্স ল্যাব", "সায়েন্সল্যাব", "সিটি কলেজ", "ঢাকা কলেজ"]
+    },
+    {
+      "id": "new-market",
+      "nameEn": "New Market",
+      "nameBn": "নিউ মার্কেট",
+      "area": "Azimpur",
+      "lat": 23.7330,
+      "lng": 90.3842,
+      "isMajorHub": false,
+      "aliases": ["newmarket", "newmrkt", "nm", "nilkhet", "gausia", "chandni chawk", "azimpur", "নিউমার্কেট", "নীলক্ষেত", "গাউছিয়া", "আজিমপুর"]
+    },
+    {
+      "id": "farmgate",
+      "nameEn": "Farmgate",
+      "nameBn": "ফার্মগেট",
+      "area": "Tejgaon",
+      "lat": 23.7561,
+      "lng": 90.3872,
+      "isMajorHub": true,
+      "aliases": ["frmgt", "farmget", "farmgate", "farm get", "farm gate", "ananda cinema", "tejturi", "khamarbari", "indira road", "ফার্মগেইট", "ফার্ম গেট", "খামারবাড়ি"]
+    },
+    {
+      "id": "karwan-bazar",
+      "nameEn": "Karwan Bazar",
+      "nameBn": "কারওয়ান বাজার",
+      "area": "Tejgaon",
+      "lat": 23.7506,
+      "lng": 90.3935,
+      "isMajorHub": false,
+      "aliases": ["karwan", "kawran bazar", "kawranbazar", "kawran", "sonargaon", "panthapath", "saarc fountain", "কারওয়ান", "কাওরান বাজার", "সোনারগাঁও"]
+    },
+    {
+      "id": "shahbagh",
+      "nameEn": "Shahbagh",
+      "nameBn": "শাহবাগ",
+      "area": "Shahbagh",
+      "lat": 23.7382,
+      "lng": 90.3958,
+      "isMajorHub": true,
+      "aliases": ["shbg", "shahbag", "sabag", "du", "dhaka university", "tsc", "pg hospital", "bsmmu", "শাহবাগ মোড়", "ঢাকা বিশ্ববিদ্যালয়", "টিএসসি", "পিজি"]
+    },
+    {
+      "id": "paltan",
+      "nameEn": "Paltan / Press Club",
+      "nameBn": "পল্টন / প্রেস ক্লাব",
+      "area": "Paltan",
+      "lat": 23.7301,
+      "lng": 90.4106,
+      "isMajorHub": false,
+      "aliases": ["paltan", "polton", "paltan mor", "press club", "noya paltan", "purana paltan", "secretariat", "পল্টন", "পল্টন মোড়", "প্রেস ক্লাব", "পুরানা পল্টন"]
+    },
+    {
+      "id": "gulistan",
+      "nameEn": "Gulistan",
+      "nameBn": "গুলিস্তান",
+      "area": "Gulistan",
+      "lat": 23.7250,
+      "lng": 90.4119,
+      "isMajorHub": true,
+      "aliases": ["glstn", "gulistan", "gulisthan", "zero point", "gpo", "golap shah mazar", "fulbaria", "banga bhaban", "গুলিস্তান মোড়", "জিরো পয়েন্ট", "ফুলবাড়িয়া"]
+    },
+    {
+      "id": "motijheel",
+      "nameEn": "Motijheel",
+      "nameBn": "মতিঝিল",
+      "area": "Motijheel",
+      "lat": 23.7289,
+      "lng": 90.4184,
+      "isMajorHub": true,
+      "aliases": ["mtjhl", "motijhil", "motijil", "shapla chattar", "shapla", "dilkusha", "bank para", "fokirapool", "fakirapool", "notre dame", "শাপলা চত্বর", "দিলকুশা", "ফকিরাপুল"]
+    },
+    {
+      "id": "sayedabad",
+      "nameEn": "Sayedabad",
+      "nameBn": "সায়েদাবাদ",
+      "area": "Sayedabad",
+      "lat": 23.7155,
+      "lng": 90.4272,
+      "isMajorHub": true,
+      "aliases": ["saidabad", "saydabad", "syedabad", "sayedabad bus terminal", "janapath mor", "maniknagar", "সাইদাবাদ", "সায়েদাবাদ বাস টার্মিনাল", "জনপথ মোড়"]
+    },
+    {
+      "id": "jatrabari",
+      "nameEn": "Jatrabari",
+      "nameBn": "যাত্রাবাড়ী",
+      "area": "Jatrabari",
+      "lat": 23.7104,
+      "lng": 90.4351,
+      "isMajorHub": true,
+      "aliases": ["jtrbri", "jatrabary", "jatravari", "jatrabari mor", "jatrabari flyover", "shonir akhra", "dholairpar", "যাত্রাবাড়ি", "যাত্রাবাড়ী মোড়", "শনি আখড়া"]
+    }
+  ]
+}

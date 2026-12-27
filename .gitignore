@@ -1,0 +1,16 @@
+# Large temporary QA screenshots
+qa/screenshots/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & logs
+node_modules/
+*.log
+
+# Environment files
+.env
+.env.*

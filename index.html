@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VaraKoto · ভাড়াকতো — Dhaka Bus Fare</title>
+  <meta name="description" content="Bilingual Dhaka local bus fare, road-snapped direct and break-journey route comparison, student half-pass, and group split calculator." />
+
+  <!-- Apply persisted theme before paint (defaults to clean Light mode) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dhakaBusCalc:v1:theme');
+        var theme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Font: Anek Bangla (Bangla + Latin) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet 1.9.4 -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <!-- Tailwind CSS Play CDN mapped to semantic tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            app: 'var(--bg-app)',
+            surface: 'var(--bg-surface)',
+            raised: 'var(--bg-raised)',
+            ink: {
+              DEFAULT: 'var(--text-primary)',
+              secondary: 'var(--text-secondary)',
+              muted: 'var(--text-muted)',
+            },
+            direct: {
+              DEFAULT: 'var(--accent-direct)',
+              ink: 'var(--accent-direct-ink)',
+              soft: 'var(--accent-direct-soft)',
+            },
+            transfer: {
+              DEFAULT: 'var(--accent-transfer)',
+              ink: 'var(--accent-transfer-ink)',
+              soft: 'var(--accent-transfer-soft)',
+            },
+          },
+          fontFamily: {
+            sans: ['Anek Bangla', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Project Design Tokens & Styles -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Panel (Desktop 400px) / Floating Search + Bottom Sheet (Mobile) -->
+    <aside class="control-rail" aria-label="Fare calculator controls">
+      <header class="app-header">
+        <div class="brand-lockup min-w-0">
+          <img
+            src="logo.webp"
+            alt="VaraKoto — Dhaka Bus Fare &amp; Split (ভাড়াকতো)"
+            class="brand-logo"
+            width="2048"
+            height="512"
+            decoding="async"
+          />
+          <h1 class="sr-only">VaraKoto — Dhaka Bus Fare &amp; Split (ভাড়াকতো)</h1>
+        </div>
+        <button
+          type="button"
+          class="icon-action-btn"
+          data-theme-toggle
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle theme"
+        >
+          <i data-lucide="moon" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
+        </button>
+      </header>
+
+      <!-- Large Bilingual From / To Search Dock -->
+      <section class="search-dock" aria-label="Route search">
+        <div id="env-notice" class="mb-2" hidden></div>
+        <div class="flex items-center gap-2">
+          <div class="transit-connector" aria-hidden="true">
+            <span class="transit-dot-origin"></span>
+            <span class="transit-track"></span>
+            <span class="transit-dot-dest"></span>
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-2">
+            <div class="input-row">
+              <div class="combobox-wrap">
+                <label for="start-input" class="sr-only">From stop (English, Bangla, or Banglish)</label>
+                <input
+                  id="start-input"
+                  type="text"
+                  class="combobox-input"
+                  placeholder="From stop (Mirpur 10)"
+                  autocomplete="off"
+                  spellcheck="false"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="start-listbox"
+                />
+                <button
+                  type="button"
+                  id="start-clear-btn"
+                  class="combobox-clear"
+                  aria-label="Clear start stop"
+                  hidden
+                >
+                  <i data-lucide="x" class="w-4 h-4" stroke-width="1.75"></i>
+                </button>
+                <ul id="start-listbox" class="combobox-list" role="listbox" aria-label="Start stop suggestions" hidden></ul>
+              </div>
+              <button
+                type="button"
+                id="pick-start-btn"
+                class="pick-map-btn"
+                aria-label="Pick start stop on map"
+                aria-pressed="false"
+                title="Pick start stop on map"
+              >
+                <i data-lucide="crosshair" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
+              </button>
+            </div>
+
+            <div class="input-row">
+              <div class="combobox-wrap">
+                <label for="dest-input" class="sr-only">To stop (English, Bangla, or Banglish)</label>
+                <input
+                  id="dest-input"
+                  type="text"
+                  class="combobox-input"
+                  placeholder="To stop (Farmgate)"
+                  autocomplete="off"
+                  spellcheck="false"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="dest-listbox"
+                />
+                <button
+                  type="button"
+                  id="dest-clear-btn"
+                  class="combobox-clear"
+                  aria-label="Clear destination stop"
+                  hidden
+                >
+                  <i data-lucide="x" class="w-4 h-4" stroke-width="1.75"></i>
+                </button>
+                <ul id="dest-listbox" class="combobox-list" role="listbox" aria-label="Destination stop suggestions" hidden></ul>
+              </div>
+              <button
+                type="button"
+                id="pick-dest-btn"
+                class="pick-map-btn"
+                aria-label="Pick destination stop on map"
+                aria-pressed="false"
+                title="Pick destination stop on map"
+              >
+                <i data-lucide="crosshair" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="dock-side-actions">
+            <button
+              type="button"
+              id="theme-toggle-mobile"
+              class="icon-action-btn mobile-theme-btn"
+              data-theme-toggle
+              aria-label="Switch to dark mode"
+              aria-pressed="false"
+              title="Toggle theme"
+            >
+              <i data-lucide="moon" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
+            </button>
+            <button
+              type="button"
+              id="swap-btn"
+              class="swap-btn"
+              aria-label="Swap start and destination stops"
+              title="Swap stops"
+            >
+              <i data-lucide="arrow-up-down" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scrollable Results Area (Desktop) / 3-Snap Bottom Sheet (Mobile) -->
+      <section
+        id="results-sheet"
+        class="results-sheet"
+        data-snap="peek"
+        aria-label="Route options and fare split"
+      >
+        <!-- Mobile Drag Handle (keyboard-accessible button cycling peek/mid/full) -->
+        <div class="sheet-handle-bar" id="sheet-drag-area">
+          <button
+            type="button"
+            id="sheet-handle-btn"
+            class="sheet-handle-btn"
+            aria-label="Expand route details sheet"
+            aria-expanded="false"
+            aria-controls="sheet-body"
+          >
+            <span class="sheet-handle-pill" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- Mobile Peek Headline Summary -->
+        <div id="sheet-peek-summary" class="sheet-peek-summary"></div>
+
+        <!-- Main Scrollable Panel Content -->
+        <div id="sheet-body" class="sheet-body">
+          <!-- Quick Filters Row (Always Easy to Reach) -->
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                id="student-toggle-btn"
+                class="toggle-chip"
+                aria-pressed="false"
+              >
+                <i data-lucide="graduation-cap" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
+                <span>Student half pass</span>
+              </button>
+
+              <div
+                class="segmented-control"
+                role="group"
+                aria-label="Bus type filter"
+                id="bus-filter-group"
+              >
+                <button type="button" class="seg-btn" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="seg-btn" data-filter="Local/Sitting" aria-pressed="false">Local</button>
+                <button type="button" class="seg-btn" data-filter="AC" aria-pressed="false">AC</button>
+              </div>
+            </div>
+
+            <!-- Student Half-Pass Rounding Switch (shown when student pass is ON) -->
+            <div id="student-round-row" class="student-round-bar" hidden>
+              <span class="text-body-sm text-ink-secondary">
+                Student rounding (min ৳10 per leg)
+              </span>
+              <div
+                class="segmented-control"
+                role="group"
+                aria-label="Student fare rounding mode"
+                id="student-round-group"
+              >
+                <button type="button" class="seg-btn tabular-nums" data-round-mode="nearest5" aria-pressed="true">৳5</button>
+                <button type="button" class="seg-btn tabular-nums" data-round-mode="exact1" aria-pressed="false">৳1</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State / Hero Fare / Route Comparison / Stop-by-Stop Timeline -->
+          <div id="routes-section" class="flex flex-col gap-4">
+            <div class="skeleton h-20 w-full"></div>
+            <div class="skeleton h-20 w-full"></div>
+          </div>
+
+          <!-- Saved Routes & Recent Routes (visible cleanly in empty state or below routes) -->
+          <div id="saved-section" class="flex flex-col gap-2" hidden></div>
+          <div id="recents-section" class="flex flex-col gap-2" hidden></div>
+
+          <!-- Group Split Calculator Receipt Card -->
+          <div id="split-section" class="flex flex-col gap-2"></div>
+
+          <!-- Calm Honest Disclaimer (Always visible at 14px) -->
+          <footer class="disclaimer-footer">
+            <p>Fares are estimates based on stored route data. Confirm with the bus conductor.</p>
+            <p>Not an official BRTA product.</p>
+          </footer>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Full-Viewport Interactive Leaflet Map -->
+    <main class="map-stage" aria-label="Interactive Dhaka bus route map">
+      <div id="map" role="region" aria-label="Dhaka bus stops and route map"></div>
+
+      <!-- Map Pick Mode Floating Banner -->
+      <div id="map-pick-banner" class="map-pick-banner" role="status" hidden>
+        <span id="map-pick-text" class="text-body-sm font-medium text-ink">Tap a stop on the map</span>
+        <button type="button" id="map-pick-cancel" class="map-pick-cancel-btn">Cancel</button>
+      </div>
+
+      <!-- Road-snapped Fallback Notice (non-blocking, shown only when OSRM fails) -->
+      <div id="map-road-notice" class="map-road-notice" role="status" hidden>
+        Showing approximate path — road line unavailable
+      </div>
+
+      <!-- Route Legend Chip (shown ONLY when a route is actively drawn) -->
+      <div id="map-legend" class="map-legend" aria-label="Map route legend" hidden>
+        <span class="legend-item">
+          <span class="legend-swatch-direct" aria-hidden="true"></span>
+          <span>Direct</span>
+        </span>
+        <span class="legend-item">
+          <span class="legend-swatch-transfer" aria-hidden="true"></span>
+          <span>Break-journey</span>
+        </span>
+      </div>
+
+      <!-- Accessible Map Controls -->
+      <div class="map-controls" role="group" aria-label="Map zoom, location, and recenter controls">
+        <button type="button" id="map-zoom-in" class="map-ctrl-btn" aria-label="Zoom in">
+          <i data-lucide="plus" class="w-5 h-5" stroke-width="1.75"></i>
+        </button>
+        <button type="button" id="map-zoom-out" class="map-ctrl-btn" aria-label="Zoom out">
+          <i data-lucide="minus" class="w-5 h-5" stroke-width="1.75"></i>
+        </button>
+        <button type="button" id="map-locate-btn" class="map-ctrl-btn" aria-label="Use my current location" title="Use my current location">
+          <i data-lucide="locate-fixed" class="w-5 h-5" stroke-width="1.75"></i>
+        </button>
+        <button type="button" id="map-recenter" class="map-ctrl-btn" aria-label="Recenter map on Dhaka" title="Recenter Dhaka">
+          <i data-lucide="compass" class="w-5 h-5" stroke-width="1.75"></i>
+        </button>
+      </div>
+
+      <!-- Offline Tile Notice (shown only when OSM tiles fail) -->
+      <div id="map-tile-notice" class="map-tile-notice" hidden>
+        Map tiles unavailable offline. Fare and route calculations still work.
+      </div>
+    </main>
+  </div>
+
+  <!-- Polite Live Region for Screen Readers -->
+  <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Floating Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Leaflet JS 1.9.4 -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- Lucide Icons (pinned minor version) -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+
+  <!-- App Entry Point -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

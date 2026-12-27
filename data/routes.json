@@ -1,0 +1,432 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-27",
+  "farePolicy": {
+    "sourceNote": "Estimated commuter fares based on BRTA Dhaka Metro stage rates; verify onboard.",
+    "brtaPerKmLocal": 2.45,
+    "minRegularLocal": 10,
+    "minStudentLocal": 10,
+    "studentDiscountRatio": 0.5,
+    "roundUpStepBdt": 5,
+    "studentRoundUpDefault": true
+  },
+  "routes": [
+    {
+      "id": "raida-enterprise",
+      "nameEn": "Raida Enterprise",
+      "nameBn": "রাইদা এন্টারপ্রাইজ",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 8,
+      "notesEn": "Counter ticket service along Pragati Sarani and Airport Road",
+      "notesBn": "প্রগতি সরণি ও এয়ারপোর্ট রোড হয়ে কাউন্টার টিকিট সার্ভিস",
+      "stops": [
+        { "stopId": "jatrabari", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "sayedabad", "kmFromStart": 1.3, "fareFromStart": 10 },
+        { "stopId": "malibagh", "kmFromStart": 6.7, "fareFromStart": 15 },
+        { "stopId": "rampura", "kmFromStart": 8.9, "fareFromStart": 20 },
+        { "stopId": "badda-link-road", "kmFromStart": 11.7, "fareFromStart": 30 },
+        { "stopId": "kuril-bishwa-road", "kmFromStart": 17.6, "fareFromStart": 45 },
+        { "stopId": "airport", "kmFromStart": 22.4, "fareFromStart": 55 },
+        { "stopId": "uttara-house-building", "kmFromStart": 26.3, "fareFromStart": 65 }
+      ],
+      "fareOverrides": {
+        "jatrabari->sayedabad": 10,
+        "rampura->badda-link-road": 10,
+        "airport->uttara-house-building": 10,
+        "sayedabad->rampura": 20,
+        "rampura->uttara-house-building": 45
+      }
+    },
+    {
+      "id": "turag-local",
+      "nameEn": "Turag",
+      "nameBn": "তুরাগ",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 10,
+      "notesEn": "Direct east corridor via Rampura, Jamuna Future Park, and Khilkhet",
+      "notesBn": "রামপুরা, যমুনা ফিউচার পার্ক ও খিলক্ষেত হয়ে পূর্ব করিডোর সার্ভিস",
+      "stops": [
+        { "stopId": "jatrabari", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "sayedabad", "kmFromStart": 1.3, "fareFromStart": 10 },
+        { "stopId": "rampura", "kmFromStart": 8.1, "fareFromStart": 20 },
+        { "stopId": "badda-link-road", "kmFromStart": 11.0, "fareFromStart": 25 },
+        { "stopId": "jamuna-future-park", "kmFromStart": 15.8, "fareFromStart": 40 },
+        { "stopId": "khilkhet", "kmFromStart": 18.5, "fareFromStart": 45 },
+        { "stopId": "airport", "kmFromStart": 21.8, "fareFromStart": 55 },
+        { "stopId": "uttara-house-building", "kmFromStart": 25.7, "fareFromStart": 65 }
+      ],
+      "fareOverrides": {
+        "rampura->jamuna-future-park": 20,
+        "jamuna-future-park->khilkhet": 10,
+        "khilkhet->uttara-house-building": 20
+      }
+    },
+    {
+      "id": "bihongo-local",
+      "nameEn": "Bihongo",
+      "nameBn": "বিহঙ্গ",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 8,
+      "notesEn": "Frequent sitting service along Begum Rokeya Sarani and Farmgate",
+      "notesBn": "বেগম রোকেয়া সরণি ও ফার্মগেট হয়ে নিয়মিত সিটিং সার্ভিস",
+      "stops": [
+        { "stopId": "mirpur-12", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "mirpur-11", "kmFromStart": 1.5, "fareFromStart": 10 },
+        { "stopId": "mirpur-10", "kmFromStart": 3.3, "fareFromStart": 10 },
+        { "stopId": "kazipara", "kmFromStart": 4.7, "fareFromStart": 15 },
+        { "stopId": "shewrapara", "kmFromStart": 5.7, "fareFromStart": 15 },
+        { "stopId": "agargaon", "kmFromStart": 7.7, "fareFromStart": 20 },
+        { "stopId": "farmgate", "kmFromStart": 11.1, "fareFromStart": 30 },
+        { "stopId": "karwan-bazar", "kmFromStart": 12.3, "fareFromStart": 30 },
+        { "stopId": "shahbagh", "kmFromStart": 14.1, "fareFromStart": 35 },
+        { "stopId": "paltan", "kmFromStart": 16.5, "fareFromStart": 40 },
+        { "stopId": "gulistan", "kmFromStart": 17.2, "fareFromStart": 40 }
+      ],
+      "fareOverrides": {
+        "mirpur-12->mirpur-10": 10,
+        "mirpur-10->farmgate": 20,
+        "farmgate->shahbagh": 10,
+        "mirpur-10->shahbagh": 25
+      }
+    },
+    {
+      "id": "alif-local",
+      "nameEn": "Alif",
+      "nameBn": "আলিফ",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 10,
+      "notesEn": "Cross-town link connecting Mirpur 10, Mohakhali, Gulshan 2, and Rampura",
+      "notesBn": "মিরপুর ১০, মহাখালী, গুলশান ২ ও রামপুরা সংযোগকারী বাস",
+      "stops": [
+        { "stopId": "mirpur-10", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "kazipara", "kmFromStart": 1.4, "fareFromStart": 10 },
+        { "stopId": "shewrapara", "kmFromStart": 2.4, "fareFromStart": 10 },
+        { "stopId": "agargaon", "kmFromStart": 4.5, "fareFromStart": 10 },
+        { "stopId": "mohakhali", "kmFromStart": 7.0, "fareFromStart": 20 },
+        { "stopId": "gulshan-2", "kmFromStart": 10.3, "fareFromStart": 25 },
+        { "stopId": "badda-link-road", "kmFromStart": 12.9, "fareFromStart": 30 },
+        { "stopId": "rampura", "kmFromStart": 15.7, "fareFromStart": 40 }
+      ],
+      "fareOverrides": {
+        "mirpur-10->agargaon": 10,
+        "mohakhali->gulshan-2": 10,
+        "gulshan-2->badda-link-road": 10
+      }
+    },
+    {
+      "id": "shikhor-local",
+      "nameEn": "Shikhor",
+      "nameBn": "শিখর",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 12,
+      "notesEn": "Long-haul Mirpur to Jatrabari route via Farmgate and Gulistan",
+      "notesBn": "ফার্মগেট ও গুলিস্তান হয়ে মিরপুর থেকে যাত্রাবাড়ী পর্যন্ত দীর্ঘ রুট",
+      "stops": [
+        { "stopId": "mirpur-12", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "mirpur-11", "kmFromStart": 1.5, "fareFromStart": 10 },
+        { "stopId": "mirpur-10", "kmFromStart": 3.3, "fareFromStart": 10 },
+        { "stopId": "kazipara", "kmFromStart": 4.7, "fareFromStart": 15 },
+        { "stopId": "shewrapara", "kmFromStart": 5.7, "fareFromStart": 15 },
+        { "stopId": "agargaon", "kmFromStart": 7.7, "fareFromStart": 20 },
+        { "stopId": "farmgate", "kmFromStart": 11.1, "fareFromStart": 30 },
+        { "stopId": "karwan-bazar", "kmFromStart": 12.3, "fareFromStart": 30 },
+        { "stopId": "shahbagh", "kmFromStart": 14.1, "fareFromStart": 35 },
+        { "stopId": "paltan", "kmFromStart": 16.5, "fareFromStart": 40 },
+        { "stopId": "gulistan", "kmFromStart": 17.2, "fareFromStart": 40 },
+        { "stopId": "sayedabad", "kmFromStart": 19.7, "fareFromStart": 50 },
+        { "stopId": "jatrabari", "kmFromStart": 21.0, "fareFromStart": 55 }
+      ],
+      "fareOverrides": {
+        "mirpur-10->farmgate": 20,
+        "farmgate->shahbagh": 10,
+        "gulistan->jatrabari": 15
+      }
+    },
+    {
+      "id": "victor-classic",
+      "nameEn": "Victor Classic",
+      "nameBn": "ভিক্টর ক্লাসিক",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 9,
+      "notesEn": "Popular Paltan-Malibagh-Rampura-Uttara commuter line",
+      "notesBn": "পল্টন, মালিবাগ ও রামপুরা হয়ে উত্তরাগামী জনপ্রিয় সার্ভিস",
+      "stops": [
+        { "stopId": "gulistan", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "paltan", "kmFromStart": 0.8, "fareFromStart": 10 },
+        { "stopId": "malibagh", "kmFromStart": 3.6, "fareFromStart": 10 },
+        { "stopId": "rampura", "kmFromStart": 5.8, "fareFromStart": 15 },
+        { "stopId": "badda-link-road", "kmFromStart": 8.6, "fareFromStart": 20 },
+        { "stopId": "jamuna-future-park", "kmFromStart": 13.5, "fareFromStart": 35 },
+        { "stopId": "kuril-bishwa-road", "kmFromStart": 14.6, "fareFromStart": 35 },
+        { "stopId": "khilkhet", "kmFromStart": 16.1, "fareFromStart": 40 },
+        { "stopId": "airport", "kmFromStart": 19.4, "fareFromStart": 45 },
+        { "stopId": "uttara-house-building", "kmFromStart": 23.3, "fareFromStart": 55 }
+      ],
+      "fareOverrides": {
+        "gulistan->malibagh": 10,
+        "rampura->kuril-bishwa-road": 25,
+        "malibagh->uttara-house-building": 50
+      }
+    },
+    {
+      "id": "anabil-super",
+      "nameEn": "Anabil Super",
+      "nameBn": "অনাবিল সুপার",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 10,
+      "notesEn": "Serves Jamuna Future Park, Kuril, and Khilkhet on the eastern corridor",
+      "notesBn": "যমুনা ফিউচার পার্ক, কুড়িল ও খিলক্ষেত হয়ে চলাচল করে",
+      "stops": [
+        { "stopId": "jatrabari", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "sayedabad", "kmFromStart": 1.3, "fareFromStart": 10 },
+        { "stopId": "malibagh", "kmFromStart": 6.7, "fareFromStart": 15 },
+        { "stopId": "rampura", "kmFromStart": 8.9, "fareFromStart": 20 },
+        { "stopId": "badda-link-road", "kmFromStart": 11.7, "fareFromStart": 30 },
+        { "stopId": "jamuna-future-park", "kmFromStart": 16.6, "fareFromStart": 40 },
+        { "stopId": "kuril-bishwa-road", "kmFromStart": 17.7, "fareFromStart": 45 },
+        { "stopId": "khilkhet", "kmFromStart": 19.2, "fareFromStart": 45 },
+        { "stopId": "airport", "kmFromStart": 22.5, "fareFromStart": 55 },
+        { "stopId": "uttara-house-building", "kmFromStart": 26.4, "fareFromStart": 65 }
+      ],
+      "fareOverrides": {
+        "badda-link-road->jamuna-future-park": 15,
+        "jamuna-future-park->airport": 15
+      }
+    },
+    {
+      "id": "projapoti-local",
+      "nameEn": "Projapoti",
+      "nameBn": "প্রজাপতি",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 10,
+      "notesEn": "Gabtoli to Uttara via Mirpur 1, Mirpur 10, and Kalshi-Kuril corridor",
+      "notesBn": "মিরপুর ১, মিরপুর ১০ ও কুড়িল হয়ে গাবতলী থেকে উত্তরা সার্ভিস",
+      "stops": [
+        { "stopId": "gabtoli", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "technical", "kmFromStart": 1.2, "fareFromStart": 10 },
+        { "stopId": "mirpur-1", "kmFromStart": 3.2, "fareFromStart": 10 },
+        { "stopId": "mirpur-10", "kmFromStart": 5.8, "fareFromStart": 15 },
+        { "stopId": "kuril-bishwa-road", "kmFromStart": 13.1, "fareFromStart": 30 },
+        { "stopId": "khilkhet", "kmFromStart": 14.6, "fareFromStart": 35 },
+        { "stopId": "airport", "kmFromStart": 17.9, "fareFromStart": 45 },
+        { "stopId": "uttara-house-building", "kmFromStart": 21.8, "fareFromStart": 55 }
+      ],
+      "fareOverrides": {
+        "gabtoli->mirpur-10": 15,
+        "mirpur-10->kuril-bishwa-road": 20,
+        "mirpur-10->airport": 30,
+        "mirpur-10->uttara-house-building": 40
+      }
+    },
+    {
+      "id": "dhaka-chaka-ac",
+      "nameEn": "Dhaka Chaka",
+      "nameBn": "ঢাকা চাকা",
+      "busType": "AC",
+      "bidirectional": true,
+      "minRegularFare": 25,
+      "minStudentFare": null,
+      "studentPassEligible": false,
+      "avgFrequencyMin": 6,
+      "notesEn": "AC counter service; flat stage fares, student half pass not accepted",
+      "notesBn": "এসি কাউন্টার সার্ভিস; স্টুডেন্ট হাফ পাস প্রযোজ্য নয়",
+      "stops": [
+        { "stopId": "banani", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "gulshan-2", "kmFromStart": 1.4, "fareFromStart": 25 },
+        { "stopId": "badda-link-road", "kmFromStart": 3.9, "fareFromStart": 30 },
+        { "stopId": "jamuna-future-park", "kmFromStart": 8.8, "fareFromStart": 40 },
+        { "stopId": "kuril-bishwa-road", "kmFromStart": 9.9, "fareFromStart": 40 }
+      ],
+      "fareOverrides": {
+        "banani->gulshan-2": 25,
+        "gulshan-2->badda-link-road": 25,
+        "badda-link-road->kuril-bishwa-road": 35
+      }
+    },
+    {
+      "id": "achim-local",
+      "nameEn": "Achim",
+      "nameBn": "অসীম",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 12,
+      "notesEn": "Cross-city Mirpur to Jatrabari route via Banani, Gulshan 2, and Badda",
+      "notesBn": "বনানী, গুলশান ২ ও বাড্ডা হয়ে গাবতলী-মিরপুর থেকে যাত্রাবাড়ী",
+      "stops": [
+        { "stopId": "gabtoli", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "technical", "kmFromStart": 1.2, "fareFromStart": 10 },
+        { "stopId": "mirpur-1", "kmFromStart": 3.2, "fareFromStart": 10 },
+        { "stopId": "mirpur-10", "kmFromStart": 5.8, "fareFromStart": 15 },
+        { "stopId": "banani", "kmFromStart": 10.9, "fareFromStart": 25 },
+        { "stopId": "gulshan-2", "kmFromStart": 12.3, "fareFromStart": 30 },
+        { "stopId": "badda-link-road", "kmFromStart": 14.9, "fareFromStart": 35 },
+        { "stopId": "rampura", "kmFromStart": 17.7, "fareFromStart": 45 },
+        { "stopId": "sayedabad", "kmFromStart": 24.5, "fareFromStart": 60 },
+        { "stopId": "jatrabari", "kmFromStart": 25.8, "fareFromStart": 65 }
+      ],
+      "fareOverrides": {
+        "mirpur-10->banani": 15,
+        "mirpur-10->gulshan-2": 20,
+        "gabtoli->gulshan-2": 30,
+        "mirpur-1->rampura": 35
+      }
+    },
+    {
+      "id": "bikash-local",
+      "nameEn": "Bikash",
+      "nameBn": "বিকাশ",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 11,
+      "notesEn": "Direct Dhanmondi-Farmgate-Mohakhali-Airport-Uttara commuter line",
+      "notesBn": "ধানমন্ডি, ফার্মগেট, মহাখালী ও বিমানবন্দর হয়ে উত্তরা সার্ভিস",
+      "stops": [
+        { "stopId": "new-market", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "science-lab", "kmFromStart": 0.9, "fareFromStart": 10 },
+        { "stopId": "dhanmondi-27", "kmFromStart": 3.6, "fareFromStart": 10 },
+        { "stopId": "asad-gate", "kmFromStart": 4.3, "fareFromStart": 10 },
+        { "stopId": "farmgate", "kmFromStart": 6.4, "fareFromStart": 15 },
+        { "stopId": "mohakhali", "kmFromStart": 9.9, "fareFromStart": 25 },
+        { "stopId": "banani", "kmFromStart": 12.4, "fareFromStart": 30 },
+        { "stopId": "khilkhet", "kmFromStart": 18.2, "fareFromStart": 45 },
+        { "stopId": "airport", "kmFromStart": 21.5, "fareFromStart": 55 },
+        { "stopId": "uttara-house-building", "kmFromStart": 25.4, "fareFromStart": 60 }
+      ],
+      "fareOverrides": {
+        "science-lab->farmgate": 15,
+        "farmgate->mohakhali": 10,
+        "farmgate->banani": 15,
+        "dhanmondi-27->uttara-house-building": 55
+      }
+    },
+    {
+      "id": "thikana-local",
+      "nameEn": "Thikana",
+      "nameBn": "ঠিকানা",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 10,
+      "notesEn": "Serves Mirpur Road through Shyamoli, Dhanmondi, New Market, and Motijheel",
+      "notesBn": "শ্যামলী, ধানমন্ডি ও নিউ মার্কেট হয়ে গাবতলী থেকে মতিঝিল",
+      "stops": [
+        { "stopId": "gabtoli", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "technical", "kmFromStart": 1.2, "fareFromStart": 10 },
+        { "stopId": "shyamoli", "kmFromStart": 3.2, "fareFromStart": 10 },
+        { "stopId": "asad-gate", "kmFromStart": 5.5, "fareFromStart": 15 },
+        { "stopId": "dhanmondi-27", "kmFromStart": 6.2, "fareFromStart": 15 },
+        { "stopId": "science-lab", "kmFromStart": 8.9, "fareFromStart": 20 },
+        { "stopId": "new-market", "kmFromStart": 9.8, "fareFromStart": 25 },
+        { "stopId": "shahbagh", "kmFromStart": 11.6, "fareFromStart": 30 },
+        { "stopId": "gulistan", "kmFromStart": 14.5, "fareFromStart": 35 },
+        { "stopId": "motijheel", "kmFromStart": 15.5, "fareFromStart": 40 }
+      ],
+      "fareOverrides": {
+        "shyamoli->science-lab": 15,
+        "science-lab->shahbagh": 10,
+        "shahbagh->motijheel": 10
+      }
+    },
+    {
+      "id": "akash-local",
+      "nameEn": "Akash",
+      "nameBn": "আকাশ",
+      "busType": "Local/Sitting",
+      "bidirectional": true,
+      "minRegularFare": 10,
+      "minStudentFare": 10,
+      "studentPassEligible": true,
+      "avgFrequencyMin": 9,
+      "notesEn": "Direct Mirpur 12 to Motijheel commuter bus via Farmgate and Shahbagh",
+      "notesBn": "ফার্মগেট ও শাহবাগ হয়ে মিরপুর ১২ থেকে মতিঝিল সরাসরি বাস",
+      "stops": [
+        { "stopId": "mirpur-12", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "mirpur-11", "kmFromStart": 1.5, "fareFromStart": 10 },
+        { "stopId": "mirpur-10", "kmFromStart": 3.3, "fareFromStart": 10 },
+        { "stopId": "kazipara", "kmFromStart": 4.7, "fareFromStart": 15 },
+        { "stopId": "shewrapara", "kmFromStart": 5.7, "fareFromStart": 15 },
+        { "stopId": "agargaon", "kmFromStart": 7.7, "fareFromStart": 20 },
+        { "stopId": "farmgate", "kmFromStart": 11.1, "fareFromStart": 30 },
+        { "stopId": "karwan-bazar", "kmFromStart": 12.3, "fareFromStart": 30 },
+        { "stopId": "shahbagh", "kmFromStart": 14.1, "fareFromStart": 35 },
+        { "stopId": "paltan", "kmFromStart": 16.5, "fareFromStart": 40 },
+        { "stopId": "motijheel", "kmFromStart": 17.5, "fareFromStart": 45 }
+      ],
+      "fareOverrides": {
+        "mirpur-10->farmgate": 20,
+        "farmgate->motijheel": 20,
+        "shahbagh->motijheel": 10
+      }
+    },
+    {
+      "id": "green-dhaka-ac",
+      "nameEn": "Green Dhaka",
+      "nameBn": "গ্রিন ঢাকা",
+      "busType": "AC",
+      "bidirectional": true,
+      "minRegularFare": 30,
+      "minStudentFare": null,
+      "studentPassEligible": false,
+      "avgFrequencyMin": 12,
+      "notesEn": "AC counter service; flat stage fares, student half pass not accepted",
+      "notesBn": "এসি কাউন্টার সার্ভিস; স্টুডেন্ট হাফ পাস প্রযোজ্য নয়",
+      "stops": [
+        { "stopId": "motijheel", "kmFromStart": 0.0, "fareFromStart": 0 },
+        { "stopId": "paltan", "kmFromStart": 1.1, "fareFromStart": 30 },
+        { "stopId": "malibagh", "kmFromStart": 3.9, "fareFromStart": 40 },
+        { "stopId": "rampura", "kmFromStart": 6.1, "fareFromStart": 50 },
+        { "stopId": "badda-link-road", "kmFromStart": 8.9, "fareFromStart": 60 },
+        { "stopId": "kuril-bishwa-road", "kmFromStart": 14.8, "fareFromStart": 75 },
+        { "stopId": "khilkhet", "kmFromStart": 16.4, "fareFromStart": 80 },
+        { "stopId": "airport", "kmFromStart": 19.7, "fareFromStart": 90 },
+        { "stopId": "uttara-house-building", "kmFromStart": 23.6, "fareFromStart": 100 }
+      ],
+      "fareOverrides": {
+        "motijheel->rampura": 50,
+        "rampura->badda-link-road": 30,
+        "kuril-bishwa-road->uttara-house-building": 40,
+        "motijheel->uttara-house-building": 100
+      }
+    }
+  ]
+}
