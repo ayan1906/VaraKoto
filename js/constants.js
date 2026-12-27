@@ -38,8 +38,8 @@ export const ROUTE_COLORS = Object.freeze({
 
 export const DEFAULT_FARE_POLICY = Object.freeze({
   sourceNote:
-    'Estimated commuter fares based on BRTA Dhaka Metro stage rates; verify onboard.',
-  brtaPerKmLocal: 2.45,
+    'Based on BRTA Dhaka Metro diesel bus fare chart (22 Sep 2026, ৳2.70/km, min ৳10). Verify onboard.',
+  brtaPerKmLocal: 2.7,
   minRegularLocal: 10,
   minStudentLocal: 10,
   studentDiscountRatio: 0.5,

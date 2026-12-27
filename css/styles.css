@@ -1155,6 +1155,17 @@ select {
   margin: 0;
 }
 
+.footer-credit {
+  margin-top: 4px !important;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.footer-credit strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
 /* Map Pick Mode Banner */
 .map-pick-banner {
   position: fixed;
