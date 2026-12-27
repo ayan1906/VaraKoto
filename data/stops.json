@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "updatedAt": "2026-12-27",
   "city": "Dhaka",
   "defaultCenter": {
@@ -197,26 +197,6 @@
         "বনানী ১১",
         "কাকলী",
         "চেয়ারম্যান বাড়ি"
-      ]
-    },
-    {
-      "id": "gulshan-2",
-      "nameEn": "Gulshan 2",
-      "nameBn": "গুলশান ২",
-      "area": "Gulshan",
-      "lat": 23.7947,
-      "lng": 90.4143,
-      "isMajorHub": true,
-      "aliases": [
-        "gulshan",
-        "g2",
-        "gulshan 2 circle",
-        "gulshan circle 2",
-        "gulshan two",
-        "gulshan dui",
-        "গুলশান",
-        "গুলশান দুই",
-        "গুলশান ২ গোলচত্বর"
       ]
     },
     {
@@ -1065,24 +1045,6 @@
       ]
     },
     {
-      "id": "hatirjheel",
-      "nameEn": "Hatirjheel",
-      "nameBn": "হাতিরঝিল",
-      "area": "Hatirjheel",
-      "lat": 23.7554,
-      "lng": 90.4097,
-      "isMajorHub": true,
-      "aliases": [
-        "hatirjheel",
-        "hatir jheel",
-        "hatirjhil",
-        "fdc",
-        "madhubagh",
-        "হাতিরঝিল",
-        "মধুবাগ"
-      ]
-    },
-    {
       "id": "satrasta",
       "nameEn": "Satrasta",
       "nameBn": "সাতরাস্তা",
@@ -1310,48 +1272,6 @@
       ]
     },
     {
-      "id": "chankharpul",
-      "nameEn": "Chankharpul",
-      "nameBn": "চাঁনখারপুল",
-      "area": "Old Dhaka",
-      "lat": 23.7248,
-      "lng": 90.3976,
-      "isMajorHub": false,
-      "aliases": [
-        "chankhar pul",
-        "chankharpul",
-        "চাঁনখারপুল"
-      ]
-    },
-    {
-      "id": "bakshi-bazar",
-      "nameEn": "Bakshi Bazar",
-      "nameBn": "বকশীবাজার",
-      "area": "Old Dhaka",
-      "lat": 23.7254,
-      "lng": 90.3935,
-      "isMajorHub": false,
-      "aliases": [
-        "bakshi bazar",
-        "bakshibazar",
-        "বকশীবাজার"
-      ]
-    },
-    {
-      "id": "katabon",
-      "nameEn": "Katabon",
-      "nameBn": "কাটাবন",
-      "area": "Shahbagh",
-      "lat": 23.7385,
-      "lng": 90.391,
-      "isMajorHub": false,
-      "aliases": [
-        "katabon",
-        "kataban",
-        "কাটাবন"
-      ]
-    },
-    {
       "id": "dhanmondi-15",
       "nameEn": "Dhanmondi 15",
       "nameBn": "ধানমন্ডি ১৫",
@@ -1364,20 +1284,6 @@
         "dhanmondi-15",
         "star kabab",
         "ধানমন্ডি ১৫"
-      ]
-    },
-    {
-      "id": "shukrabad",
-      "nameEn": "Shukrabad",
-      "nameBn": "শুক্রাবাদ",
-      "area": "Dhanmondi",
-      "lat": 23.7521,
-      "lng": 90.3788,
-      "isMajorHub": false,
-      "aliases": [
-        "shukrabad",
-        "sukrabad",
-        "শুক্রাবাদ"
       ]
     },
     {
@@ -1489,6 +1395,193 @@
       "aliases": [
         "sainik club",
         "সৈনিক ক্লাব"
+      ]
+    },
+    {
+      "id": "pallabi",
+      "nameEn": "Pallabi",
+      "nameBn": "পল্লবী",
+      "area": "Mirpur",
+      "lat": 23.8226,
+      "lng": 90.3647,
+      "isMajorHub": false,
+      "aliases": [
+        "pallabi",
+        "পল্লবী"
+      ]
+    },
+    {
+      "id": "purobi",
+      "nameEn": "Purobi",
+      "nameBn": "পূরবী",
+      "area": "Mirpur",
+      "lat": 23.8168,
+      "lng": 90.3643,
+      "isMajorHub": false,
+      "aliases": [
+        "purobi",
+        "পূরবী"
+      ]
+    },
+    {
+      "id": "ring-road",
+      "nameEn": "Ring Road",
+      "nameBn": "রিং রোড",
+      "area": "Mohammadpur",
+      "lat": 23.7702,
+      "lng": 90.3612,
+      "isMajorHub": false,
+      "aliases": [
+        "ring road",
+        "রিং রোড"
+      ]
+    },
+    {
+      "id": "dholairpar",
+      "nameEn": "Dholairpar",
+      "nameBn": "ধোলাইপাড়",
+      "area": "Jatrabari",
+      "lat": 23.6997,
+      "lng": 90.4271,
+      "isMajorHub": false,
+      "aliases": [
+        "dholairpar",
+        "dhupkhola",
+        "ধোলাইপাড়"
+      ]
+    },
+    {
+      "id": "shonir-akhra",
+      "nameEn": "Shonir Akhra",
+      "nameBn": "শনির আখড়া",
+      "area": "Jatrabari",
+      "lat": 23.7042,
+      "lng": 90.4489,
+      "isMajorHub": false,
+      "aliases": [
+        "shonir akhra",
+        "sanir akhra",
+        "শনির আখড়া"
+      ]
+    },
+    {
+      "id": "dia-bari",
+      "nameEn": "Diabari (Uttara)",
+      "nameBn": "দিয়াবাড়ি",
+      "area": "Uttara",
+      "lat": 23.8691,
+      "lng": 90.3679,
+      "isMajorHub": false,
+      "aliases": [
+        "dia bari",
+        "diabari",
+        "uttara diabari",
+        "দিয়াবাড়ি"
+      ]
+    },
+    {
+      "id": "kamarpara",
+      "nameEn": "Kamarpara",
+      "nameBn": "কামারপাড়া",
+      "area": "Uttara",
+      "lat": 23.8889,
+      "lng": 90.3911,
+      "isMajorHub": false,
+      "aliases": [
+        "kamarpara",
+        "কামারপাড়া"
+      ]
+    },
+    {
+      "id": "banasree",
+      "nameEn": "Banasree",
+      "nameBn": "বনশ্রী",
+      "area": "Rampura",
+      "lat": 23.7615,
+      "lng": 90.4342,
+      "isMajorHub": false,
+      "aliases": [
+        "banasree",
+        "বনশ্রী"
+      ]
+    },
+    {
+      "id": "uttar-badda",
+      "nameEn": "Uttar Badda",
+      "nameBn": "উত্তর বাড্ডা",
+      "area": "Badda",
+      "lat": 23.7885,
+      "lng": 90.4258,
+      "isMajorHub": false,
+      "aliases": [
+        "uttar badda",
+        "উত্তর বাড্ডা"
+      ]
+    },
+    {
+      "id": "bashtola",
+      "nameEn": "Bashtola",
+      "nameBn": "বাঁশতলা",
+      "area": "Badda",
+      "lat": 23.7941,
+      "lng": 90.4255,
+      "isMajorHub": false,
+      "aliases": [
+        "bashtola",
+        "বাঁশতলা"
+      ]
+    },
+    {
+      "id": "golap-shah-mazar",
+      "nameEn": "Golap Shah Mazar",
+      "nameBn": "গোলাপ শাহ মাজার",
+      "area": "Gulistan",
+      "lat": 23.7244,
+      "lng": 90.4079,
+      "isMajorHub": false,
+      "aliases": [
+        "golap shah mazar",
+        "গোলাপ শাহ মাজার"
+      ]
+    },
+    {
+      "id": "gpo",
+      "nameEn": "GPO",
+      "nameBn": "জিপিও",
+      "area": "Paltan",
+      "lat": 23.7278,
+      "lng": 90.4095,
+      "isMajorHub": false,
+      "aliases": [
+        "gpo",
+        "জিপিও"
+      ]
+    },
+    {
+      "id": "tt-para",
+      "nameEn": "TT Para",
+      "nameBn": "টিটি পাড়া",
+      "area": "Motijheel",
+      "lat": 23.7278,
+      "lng": 90.4266,
+      "isMajorHub": false,
+      "aliases": [
+        "tt para",
+        "ttpara",
+        "টিটি পাড়া"
+      ]
+    },
+    {
+      "id": "dayaganj",
+      "nameEn": "Dayaganj",
+      "nameBn": "দয়াগঞ্জ",
+      "area": "Gandaria",
+      "lat": 23.7116,
+      "lng": 90.4227,
+      "isMajorHub": false,
+      "aliases": [
+        "dayaganj",
+        "দয়াগঞ্জ"
       ]
     }
   ]

@@ -292,6 +292,11 @@ export function createMapController({
     keyboard: true,
     minZoom: 11,
     maxZoom: 18,
+    maxBounds: [
+      [23.66, 90.28],
+      [23.92, 90.54],
+    ],
+    maxBoundsViscosity: 0.9,
   });
 
   function createTileLayer() {

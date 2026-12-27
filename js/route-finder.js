@@ -634,10 +634,13 @@ export function findRoutes(
   const busTypeFilter = normalizeBusTypeFilter(options?.busTypeFilter);
   const policy = { ...DEFAULT_FARE_POLICY, ...(farePolicy || {}) };
 
+  const activeRoutes = routes.filter(
+    (route) => route && route.active !== false && route.withinDhaka !== false,
+  );
   const eligibleRoutes =
     busTypeFilter === 'all'
-      ? routes
-      : routes.filter((route) => route && route.busType === busTypeFilter);
+      ? activeRoutes
+      : activeRoutes.filter((route) => route.busType === busTypeFilter);
 
   if (eligibleRoutes.length === 0) {
     return emptyResult('no-route');

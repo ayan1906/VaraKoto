@@ -861,10 +861,22 @@ function initApp() {
         routesRes.json(),
       ]);
 
-      const stops = Array.isArray(stopsJson.stops) ? stopsJson.stops : [];
+      const rawStops = Array.isArray(stopsJson.stops) ? stopsJson.stops : [];
+      const activeRoutes = (Array.isArray(routesJson.routes) ? routesJson.routes : []).filter(
+        (r) => r && r.active !== false && r.withinDhaka !== false,
+      );
+      const activeStopIds = new Set();
+      for (const r of activeRoutes) {
+        if (Array.isArray(r.stops)) {
+          for (const entry of r.stops) {
+            if (entry && entry.stopId) activeStopIds.add(entry.stopId);
+          }
+        }
+      }
+      const stops = rawStops.filter((s) => activeStopIds.has(s.id));
       state.stops = stops;
       state.stopsById = new Map(stops.map((s) => [s.id, s]));
-      state.routes = Array.isArray(routesJson.routes) ? routesJson.routes : [];
+      state.routes = activeRoutes;
       state.farePolicy = {
         ...DEFAULT_FARE_POLICY,
         ...(routesJson.farePolicy && typeof routesJson.farePolicy === 'object' ? routesJson.farePolicy : {}),

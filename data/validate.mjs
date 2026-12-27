@@ -9,27 +9,39 @@ const ROUTES_PATH = join(__dirname, 'routes.json');
 const DHAKA_BOUNDS = {
   minLat: 23.68,
   maxLat: 23.90,
-  minLng: 90.32,
-  maxLng: 90.47,
+  minLng: 90.30,
+  maxLng: 90.52,
 };
 
 const KEBAB_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const VALID_BUS_TYPES = new Set(['Local/Sitting', 'AC']);
 const EXPECTED_ROUTE_IDS = [
-  'raida-enterprise',
-  'turag-local',
-  'bihongo-local',
+  'achim-paribahan',
+  'ajmeri-glory',
   'alif-local',
-  'shikhor-local',
-  'victor-classic',
-  'anabil-super',
-  'projapoti-local',
-  'dhaka-chaka-ac',
-  'achim-local',
-  'bikash-local',
-  'thikana-local',
-  'akash-local',
+  'ayat-local',
+  'boishakhi-local',
+  'balaka-local',
+  'basumati-local',
+  'bhuiyan-paribahan',
+  'bihongo-local',
+  'bikolpo-auto-service',
+  'brtc-local',
+  'dishari-local',
   'green-dhaka-ac',
+  'itihash-local',
+  'labbaik-local',
+  'malancha-local',
+  'midline-local',
+  'mirpur-super-link',
+  'mohona-local',
+  'nur-e-makka',
+  'poristhan-local',
+  'projapoti-local',
+  'raida-enterprise',
+  'rajanigandha-local',
+  'rajdhani-super',
+  'savar-paribahan',
 ];
 
 const errors = [];
