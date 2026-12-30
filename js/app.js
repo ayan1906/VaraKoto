@@ -883,7 +883,37 @@ function initApp() {
       };
 
       mapController.renderStops(state.stops, stopsJson.defaultCenter);
-      renderAll({ shouldFitMap: false });
+
+      // Apply optional URL query params (?from=stop-id&to=stop-id&student=1&bus=AC)
+      const params = new URLSearchParams(window.location.search);
+      const qFrom = params.get('from');
+      const qTo = params.get('to');
+      const qStudent = params.get('student');
+      const qBus = params.get('bus');
+
+      let hasQueryTrip = false;
+      if (qStudent === '1' || qStudent === 'true') {
+        state.studentPass = true;
+      }
+      if (qBus === 'AC' || qBus === 'Local/Sitting' || qBus === 'all') {
+        state.busTypeFilter = qBus;
+      }
+      if (qFrom && state.stopsById.has(qFrom)) {
+        state.startId = qFrom;
+        startCombobox.setSelectedStop(state.stopsById.get(qFrom));
+        hasQueryTrip = true;
+      }
+      if (qTo && state.stopsById.has(qTo) && qTo !== state.startId) {
+        state.destId = qTo;
+        destCombobox.setSelectedStop(state.stopsById.get(qTo));
+        hasQueryTrip = true;
+      }
+
+      if (hasQueryTrip && state.startId && state.destId) {
+        recalculateRoutes({ shouldFitMap: true, saveRecent: true, announce: true });
+      } else {
+        renderAll({ shouldFitMap: false });
+      }
     } catch (error) {
       renderNotice(dom.envNotice, {
         message: 'Could not load Dhaka stop or route data. Check that data/stops.json and data/routes.json are served.',

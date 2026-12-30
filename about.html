@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>About · আমাদের সম্পর্কে — VaraKoto (ভাড়াকতো)</title>
+  <meta name="description" content="About VaraKoto (ভাড়াকতো), data sources, features, architecture, and fare estimate disclaimer." />
+  <link rel="icon" type="image/webp" href="main-logo.webp" />
+  <link rel="apple-touch-icon" href="main-logo.webp" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dhakaBusCalc:v1:theme');
+        document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="site-body">
+  <header class="site-header">
+    <div class="site-container site-header-inner">
+      <a href="index.html" class="site-brand" aria-label="VaraKoto home">
+        <img src="logo.webp" alt="VaraKoto — ভাড়াকতো" class="site-brand-logo" width="2048" height="512" />
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="site-nav-link">Map &amp; Calculator</a>
+        <a href="routes.html" class="site-nav-link">Routes</a>
+        <a href="stops.html" class="site-nav-link">Stops</a>
+        <a href="fare-guide.html" class="site-nav-link">Fare Guide</a>
+        <a href="saved.html" class="site-nav-link">Saved</a>
+        <a href="about.html" class="site-nav-link" aria-current="page">About</a>
+      </nav>
+
+      <div class="site-header-actions">
+        <button type="button" class="site-icon-btn" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+          <i data-lucide="moon" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
+        </button>
+        <button type="button" id="site-menu-btn" class="site-icon-btn site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-mobile-nav">
+          <i data-lucide="menu" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav id="site-mobile-nav" class="site-mobile-nav" aria-label="Mobile navigation" hidden>
+      <ul class="site-mobile-nav-list">
+        <li><a href="index.html" class="site-nav-link">Map &amp; Calculator</a></li>
+        <li><a href="routes.html" class="site-nav-link">Routes</a></li>
+        <li><a href="stops.html" class="site-nav-link">Stops</a></li>
+        <li><a href="fare-guide.html" class="site-nav-link">Fare Guide</a></li>
+        <li><a href="saved.html" class="site-nav-link">Saved</a></li>
+        <li><a href="about.html" class="site-nav-link" aria-current="page">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <div class="site-container">
+      <section class="page-hero">
+        <div class="page-hero-top">
+          <div>
+            <span class="page-eyebrow">
+              <i data-lucide="info" class="w-4 h-4"></i>
+              <span>About VaraKoto</span>
+            </span>
+            <h1 class="page-title">About VaraKoto <span class="page-title-bn">· আমাদের সম্পর্কে</span></h1>
+            <p class="page-lead">
+              VaraKoto (ভাড়াকতো) is a calm, bilingual web app built to make everyday Dhaka bus commuting simpler—helping riders estimate fares, compare direct vs. break-journey routes, calculate student half-passes, and split group costs effortlessly.
+            </p>
+          </div>
+          <a href="index.html" class="btn-primary">
+            <i data-lucide="map" class="w-4 h-4"></i>
+            <span>Launch calculator</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-tile">
+            <div class="stat-value" id="about-stops">96</div>
+            <div class="stat-label">Verified stops</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value" id="about-hubs">34</div>
+            <div class="stat-label">Major hubs</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value" id="about-routes">26</div>
+            <div class="stat-label">Bus corridors</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value" id="about-updated" style="font-size:19px;">2026-12-27</div>
+            <div class="stat-label">Dataset updated</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="notice-banner">
+        <i data-lucide="alert-triangle" class="w-5 h-5" style="flex-shrink:0;margin-top:2px;"></i>
+        <div>
+          <strong>Important Disclaimer:</strong> Fares shown on VaraKoto are estimates computed from stored route data and BRTA Dhaka Metro diesel bus guidelines. Always confirm the final fare with the bus conductor. This project is <strong>not an official BRTA product</strong>.
+        </div>
+      </div>
+
+      <section class="card-grid card-grid-2 card-grid-3" style="margin-bottom:24px;">
+        <article class="panel-card">
+          <h2 class="panel-card-title">
+            <i data-lucide="languages" class="w-5 h-5" style="color:var(--accent-direct-ink);"></i>
+            <span>Bilingual by Design</span>
+          </h2>
+          <p style="margin:0;color:var(--text-secondary);font-size:15px;">
+            Search and read stops, routes, and shareable receipts in English, বাংলা, or Banglish without switching apps.
+          </p>
+        </article>
+        <article class="panel-card">
+          <h2 class="panel-card-title">
+            <i data-lucide="route" class="w-5 h-5" style="color:var(--accent-direct-ink);"></i>
+            <span>Smart Route Engine</span>
+          </h2>
+          <p style="margin:0;color:var(--text-secondary);font-size:15px;">
+            Compares direct buses and 1-transfer break-journeys, highlighting both Direct and Cheapest options while pruning detours.
+          </p>
+        </article>
+        <article class="panel-card">
+          <h2 class="panel-card-title">
+            <i data-lucide="shield-check" class="w-5 h-5" style="color:var(--accent-direct-ink);"></i>
+            <span>Privacy First</span>
+          </h2>
+          <p style="margin:0;color:var(--text-secondary);font-size:15px;">
+            No login, no server tracking. Saved routes, recent searches, and theme preferences stay strictly inside your browser.
+          </p>
+        </article>
+      </section>
+
+      <section class="panel-card">
+        <h2 class="panel-card-title">
+          <i data-lucide="code-2" class="w-5 h-5"></i>
+          <span>Technology &amp; Credits</span>
+        </h2>
+        <p style="margin:0;color:var(--text-secondary);font-size:15px;">
+          Built with vanilla HTML5, CSS design tokens (light &amp; dark mode), modular ES6 JavaScript, Leaflet + OpenStreetMap tiles, Lucide icons, and the Anek Bangla typeface—with zero build step required.
+        </p>
+        <p style="margin:0;color:var(--text-secondary);font-size:15px;">
+          Created by <strong>Ayan</strong> as an accessible public-transport utility for Dhaka commuters and students.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-container">
+      <div class="site-footer-grid">
+        <div>
+          <img src="logo.webp" alt="VaraKoto" class="site-brand-logo" style="margin-bottom:10px;" />
+          <p style="margin:0;font-size:14px;color:var(--text-secondary);max-width:44ch;">
+            Bilingual Dhaka local bus fare estimator, route comparator, student half-pass calculator, and group fare splitter.
+          </p>
+        </div>
+        <div>
+          <h2 class="site-footer-heading">Explore</h2>
+          <ul class="site-footer-links">
+            <li><a href="index.html">Map &amp; Calculator</a></li>
+            <li><a href="routes.html">Bus Routes</a></li>
+            <li><a href="stops.html">Stops &amp; Hubs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer-heading">Resources</h2>
+          <ul class="site-footer-links">
+            <li><a href="fare-guide.html">Fare Guide &amp; Rules</a></li>
+            <li><a href="saved.html">Saved &amp; Recent Trips</a></li>
+            <li><a href="about.html">About &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer-bottom">
+        <span>Fares are estimates based on stored route data. Confirm with the bus conductor. Not an official BRTA product.</span>
+        <span>Created by <strong>Ayan</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <script type="module" src="js/pages/about-page.js"></script>
+</body>
+</html>

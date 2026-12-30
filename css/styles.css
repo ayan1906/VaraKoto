@@ -1736,6 +1736,31 @@ body.is-picking-map .map-legend {
   border-radius: var(--radius-control);
 }
 
+/* Multi-page nav: hidden in mobile floating rail, visible inside sheet footer */
+.rail-nav {
+  display: none;
+}
+
+.mobile-sheet-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.mobile-sheet-nav a {
+  color: var(--accent-direct-ink);
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.mobile-sheet-nav a:hover {
+  text-decoration: underline;
+}
+
 /* Desktop Split-View (>= 1024px) — 400px left panel */
 @media (min-width: 1024px) {
   .app-shell {
@@ -1772,9 +1797,49 @@ body.is-picking-map .map-legend {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 16px;
+    padding: 14px 16px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .rail-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 12px;
+    flex-shrink: 0;
     background: var(--bg-surface);
     border-bottom: 1px solid var(--border-default);
+    overflow-x: auto;
+  }
+
+  .rail-nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .rail-nav-link:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .rail-nav-link[aria-current='page'] {
+    background: var(--accent-direct-soft);
+    color: var(--accent-direct-ink);
+    font-weight: 600;
+  }
+
+  .mobile-sheet-nav {
+    display: none;
   }
 
   .mobile-theme-btn {

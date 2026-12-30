@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fare Guide · ভাড়া ও নীতিমালা — VaraKoto (ভাড়াকতো)</title>
+  <meta name="description" content="Dhaka bus fare calculation rules, BRTA diesel per-km rate, student half-pass rounding guide, quick estimator, and FAQs." />
+  <link rel="icon" type="image/webp" href="main-logo.webp" />
+  <link rel="apple-touch-icon" href="main-logo.webp" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dhakaBusCalc:v1:theme');
+        document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="site-body">
+  <header class="site-header">
+    <div class="site-container site-header-inner">
+      <a href="index.html" class="site-brand" aria-label="VaraKoto home">
+        <img src="logo.webp" alt="VaraKoto — ভাড়াকতো" class="site-brand-logo" width="2048" height="512" />
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="site-nav-link">Map &amp; Calculator</a>
+        <a href="routes.html" class="site-nav-link">Routes</a>
+        <a href="stops.html" class="site-nav-link">Stops</a>
+        <a href="fare-guide.html" class="site-nav-link" aria-current="page">Fare Guide</a>
+        <a href="saved.html" class="site-nav-link">Saved</a>
+        <a href="about.html" class="site-nav-link">About</a>
+      </nav>
+
+      <div class="site-header-actions">
+        <button type="button" class="site-icon-btn" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+          <i data-lucide="moon" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
+        </button>
+        <button type="button" id="site-menu-btn" class="site-icon-btn site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-mobile-nav">
+          <i data-lucide="menu" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav id="site-mobile-nav" class="site-mobile-nav" aria-label="Mobile navigation" hidden>
+      <ul class="site-mobile-nav-list">
+        <li><a href="index.html" class="site-nav-link">Map &amp; Calculator</a></li>
+        <li><a href="routes.html" class="site-nav-link">Routes</a></li>
+        <li><a href="stops.html" class="site-nav-link">Stops</a></li>
+        <li><a href="fare-guide.html" class="site-nav-link" aria-current="page">Fare Guide</a></li>
+        <li><a href="saved.html" class="site-nav-link">Saved</a></li>
+        <li><a href="about.html" class="site-nav-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <div class="site-container">
+      <section class="page-hero">
+        <div class="page-hero-top">
+          <div>
+            <span class="page-eyebrow">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <span>Fare Policy &amp; Guide</span>
+            </span>
+            <h1 class="page-title">Fare Guide <span class="page-title-bn">· ভাড়া ও নীতিমালা</span></h1>
+            <p class="page-lead">
+              Understand how VaraKoto estimates Dhaka local bus fares, applies the student half-pass discount, handles break-journey transfers, and splits group payments.
+            </p>
+          </div>
+          <a href="index.html" class="btn-primary">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+            <span>Calculate a route</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-tile">
+            <div class="stat-value">৳2.70</div>
+            <div class="stat-label">Local rate per km</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value">৳10</div>
+            <div class="stat-label">Minimum fare per leg</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value">50%</div>
+            <div class="stat-label">Student half-pass</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value">৳5 / ৳1</div>
+            <div class="stat-label">Rounding options</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Distance Estimator -->
+      <section class="panel-card" style="margin-bottom:24px;">
+        <div>
+          <h2 class="panel-card-title">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+            <span>Quick Distance Fare Estimator</span>
+          </h2>
+          <p class="panel-card-sub">Drag the slider to preview estimated local diesel bus fares for any distance.</p>
+        </div>
+
+        <div class="estimator-grid">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <label for="est-km" style="font-weight:600;">Trip distance</label>
+                <strong id="est-km-value" class="tabular-nums" style="color:var(--accent-direct-ink);">10 km</strong>
+              </div>
+              <input id="est-km" type="range" min="1" max="30" step="1" value="10" style="width:100%;accent-color:var(--accent-direct);" />
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <span style="font-size:14px;color:var(--text-secondary);">Student rounding mode</span>
+              <div class="segmented" role="group" aria-label="Student rounding" id="est-round-group">
+                <button type="button" class="seg-pill" data-round="nearest5" aria-pressed="true">Nearest ৳5</button>
+                <button type="button" class="seg-pill" data-round="exact1" aria-pressed="false">Exact ৳1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="estimator-result">
+            <div>
+              <div style="font-size:13px;color:var(--text-muted);margin-bottom:4px;">Regular fare</div>
+              <div class="estimator-price" id="est-regular">৳27</div>
+            </div>
+            <div>
+              <div style="font-size:13px;color:var(--text-muted);margin-bottom:4px;">Student half pass</div>
+              <div class="estimator-price" id="est-student" style="color:var(--accent-transfer-ink);">৳15</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rule Cards -->
+      <section class="card-grid card-grid-2" style="margin-bottom:24px;">
+        <article class="panel-card">
+          <h2 class="panel-card-title">
+            <i data-lucide="graduation-cap" class="w-5 h-5" style="color:var(--accent-direct-ink);"></i>
+            <span>Student Half-Pass Rules</span>
+          </h2>
+          <p style="margin:0;color:var(--text-secondary);font-size:15px;">
+            On eligible Local/Sitting buses, students pay 50% of the regular fare with a strict minimum of <strong>৳10 per bus leg</strong>. Carry a valid student ID card when boarding.
+          </p>
+          <p style="margin:0;color:var(--text-muted);font-size:14px;">
+            Note: Commercial AC buses typically do not honor student half-pass discounts, so VaraKoto keeps AC fares at full rate.
+          </p>
+        </article>
+
+        <article class="panel-card">
+          <h2 class="panel-card-title">
+            <i data-lucide="repeat" class="w-5 h-5" style="color:var(--accent-transfer-ink);"></i>
+            <span>Direct vs. Break-Journey</span>
+          </h2>
+          <p style="margin:0;color:var(--text-secondary);font-size:15px;">
+            When no single bus connects your stops, or when changing buses is cheaper, VaraKoto compares 1-transfer options and applies the <strong>৳10 minimum separately on each leg</strong>.
+          </p>
+          <p style="margin:0;color:var(--text-muted);font-size:14px;">
+            Redundant same-corridor transfers and extreme detours are automatically pruned to keep suggestions practical.
+          </p>
+        </article>
+      </section>
+
+      <!-- Reference Table -->
+      <section style="margin-bottom:28px;">
+        <div class="section-head">
+          <h2 class="section-title">
+            <i data-lucide="table" class="w-5 h-5"></i>
+            <span>Distance Fare Reference Chart</span>
+          </h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="num">Distance</th>
+                <th class="num">Regular (৳2.70/km)</th>
+                <th class="num">Student (Nearest ৳5)</th>
+                <th class="num">Student (Exact ৳1)</th>
+              </tr>
+            </thead>
+            <tbody id="fare-chart-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FAQs -->
+      <section>
+        <div class="section-head">
+          <h2 class="section-title">
+            <i data-lucide="help-circle" class="w-5 h-5"></i>
+            <span>Frequently Asked Questions</span>
+          </h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Why might the conductor charge slightly more or less than the estimate?</summary>
+            <div class="faq-body">
+              VaraKoto uses the BRTA Dhaka Metro diesel bus rate (৳2.70/km, minimum ৳10) and stored route distances. Gas/CNG buses, gate-lock/sitting services, and rounding practices on the street can differ slightly. Always confirm onboard.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How does the Group Split calculator work?</summary>
+            <div class="faq-body">
+              On the main calculator page, you can enter how many Regular and Student passengers are riding together, optionally round up each share to the nearest ৳5 to simplify change, and copy a bilingual English/Bangla summary to share.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I search stops in Bangla or Banglish?</summary>
+            <div class="faq-body">
+              Yes! Both the calculator comboboxes and the Stops Explorer support English, বাংলা, and common Banglish spellings or nicknames (like “airport”, “bimanbondor”, or “বিমানবন্দর”).
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-container">
+      <div class="site-footer-grid">
+        <div>
+          <img src="logo.webp" alt="VaraKoto" class="site-brand-logo" style="margin-bottom:10px;" />
+          <p style="margin:0;font-size:14px;color:var(--text-secondary);max-width:44ch;">
+            Bilingual Dhaka local bus fare estimator, route comparator, student half-pass calculator, and group fare splitter.
+          </p>
+        </div>
+        <div>
+          <h2 class="site-footer-heading">Explore</h2>
+          <ul class="site-footer-links">
+            <li><a href="index.html">Map &amp; Calculator</a></li>
+            <li><a href="routes.html">Bus Routes</a></li>
+            <li><a href="stops.html">Stops &amp; Hubs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer-heading">Resources</h2>
+          <ul class="site-footer-links">
+            <li><a href="fare-guide.html">Fare Guide &amp; Rules</a></li>
+            <li><a href="saved.html">Saved &amp; Recent Trips</a></li>
+            <li><a href="about.html">About &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer-bottom">
+        <span>Fares are estimates based on stored route data. Confirm with the bus conductor. Not an official BRTA product.</span>
+        <span>Created by <strong>Ayan</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <script type="module" src="js/pages/fare-guide-page.js"></script>
+</body>
+</html>

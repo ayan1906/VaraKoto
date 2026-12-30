@@ -18,15 +18,23 @@ A bilingual (English / বাংলা / Banglish) Dhaka local bus fare estimato
 ## Project Structure
 
 ```text
-├── index.html          # Main application shell
+├── index.html          # Main calculator & interactive map
+├── routes.html         # Bus Routes Directory (searchable & expandable)
+├── stops.html          # Stops & Hubs Explorer (filter by area/hub)
+├── fare-guide.html     # Fare Guide, quick estimator, chart & FAQs
+├── saved.html          # Saved & Recent Trips manager
+├── about.html          # About VaraKoto, stats & disclaimer
 ├── logo.webp           # VaraKoto brand logo
 ├── css/
 │   ├── tokens.css      # Light/dark theme design tokens
-│   └── styles.css      # Responsive layout and component styles
-├── js/                 # Modular ES modules (app, map, route finder, fare engine, split, UI)
+│   ├── styles.css      # Calculator & map layout styles
+│   └── pages.css       # Shared multi-page layout & component styles
+├── js/                 # Core domain modules & app entry
+│   ├── site-shell.js   # Shared navbar, mobile menu & theme toggle
+│   └── pages/          # Page controllers for subpages
 ├── data/
-│   ├── stops.json      # 33 Dhaka bus stops (20 major hubs)
-│   ├── routes.json     # 14 local/sitting and AC routes
+│   ├── stops.json      # 96 Dhaka bus stops (34 major hubs)
+│   ├── routes.json     # 26 local/sitting and AC routes
 │   └── validate.mjs    # Data integrity validator
 └── tests/
     └── engine.test.mjs # Unit & integration test suite

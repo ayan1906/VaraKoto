@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Stops &amp; Hubs · স্টপেজ ও হাব — VaraKoto (ভাড়াকতো)</title>
+  <meta name="description" content="Explore all Dhaka bus stops and major transfer hubs with Bangla names, areas, serving bus routes, and instant fare links." />
+  <link rel="icon" type="image/webp" href="main-logo.webp" />
+  <link rel="apple-touch-icon" href="main-logo.webp" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dhakaBusCalc:v1:theme');
+        document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="site-body">
+  <header class="site-header">
+    <div class="site-container site-header-inner">
+      <a href="index.html" class="site-brand" aria-label="VaraKoto home">
+        <img src="logo.webp" alt="VaraKoto — ভাড়াকতো" class="site-brand-logo" width="2048" height="512" />
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="site-nav-link">Map &amp; Calculator</a>
+        <a href="routes.html" class="site-nav-link">Routes</a>
+        <a href="stops.html" class="site-nav-link" aria-current="page">Stops</a>
+        <a href="fare-guide.html" class="site-nav-link">Fare Guide</a>
+        <a href="saved.html" class="site-nav-link">Saved</a>
+        <a href="about.html" class="site-nav-link">About</a>
+      </nav>
+
+      <div class="site-header-actions">
+        <button type="button" class="site-icon-btn" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+          <i data-lucide="moon" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
+        </button>
+        <button type="button" id="site-menu-btn" class="site-icon-btn site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-mobile-nav">
+          <i data-lucide="menu" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav id="site-mobile-nav" class="site-mobile-nav" aria-label="Mobile navigation" hidden>
+      <ul class="site-mobile-nav-list">
+        <li><a href="index.html" class="site-nav-link">Map &amp; Calculator</a></li>
+        <li><a href="routes.html" class="site-nav-link">Routes</a></li>
+        <li><a href="stops.html" class="site-nav-link" aria-current="page">Stops</a></li>
+        <li><a href="fare-guide.html" class="site-nav-link">Fare Guide</a></li>
+        <li><a href="saved.html" class="site-nav-link">Saved</a></li>
+        <li><a href="about.html" class="site-nav-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <div class="site-container">
+      <section class="page-hero">
+        <div class="page-hero-top">
+          <div>
+            <span class="page-eyebrow">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              <span>Stop &amp; Hub Index</span>
+            </span>
+            <h1 class="page-title">Stops &amp; Hubs <span class="page-title-bn">· স্টপেজ ও হাব</span></h1>
+            <p class="page-lead">
+              Browse mapped bus stops across Dhaka, filter by area or major transfer hubs, and launch a trip directly from or to any stop.
+            </p>
+          </div>
+          <a href="routes.html" class="btn-secondary">
+            <i data-lucide="bus" class="w-4 h-4"></i>
+            <span>View all routes</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-tile">
+            <div class="stat-value" id="stat-stops-total">—</div>
+            <div class="stat-label">Total stops</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value" id="stat-stops-hubs">—</div>
+            <div class="stat-label">Major hubs</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value" id="stat-stops-areas">—</div>
+            <div class="stat-label">City areas</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar-card" aria-label="Filter stops">
+        <div class="search-field">
+          <span class="search-field-icon"><i data-lucide="search" class="w-4 h-4"></i></span>
+          <label for="stops-search" class="sr-only">Search stops in English, Bangla, or Banglish</label>
+          <input id="stops-search" type="search" class="text-input" placeholder="Search stop (English, Bangla, or Banglish)..." autocomplete="off" />
+        </div>
+
+        <label for="stops-area-filter" class="sr-only">Filter by area</label>
+        <select id="stops-area-filter" class="select-input">
+          <option value="all">All areas</option>
+        </select>
+
+        <button type="button" id="stops-hub-toggle" class="seg-pill" style="border:1px solid var(--border-default);padding:8px 14px;" aria-pressed="false">
+          Major hubs only
+        </button>
+      </section>
+
+      <div class="results-meta">
+        <span id="stops-count">Loading stops…</span>
+      </div>
+
+      <section id="stops-grid" class="card-grid card-grid-2 card-grid-3" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-container">
+      <div class="site-footer-grid">
+        <div>
+          <img src="logo.webp" alt="VaraKoto" class="site-brand-logo" style="margin-bottom:10px;" />
+          <p style="margin:0;font-size:14px;color:var(--text-secondary);max-width:44ch;">
+            Bilingual Dhaka local bus fare estimator, route comparator, student half-pass calculator, and group fare splitter.
+          </p>
+        </div>
+        <div>
+          <h2 class="site-footer-heading">Explore</h2>
+          <ul class="site-footer-links">
+            <li><a href="index.html">Map &amp; Calculator</a></li>
+            <li><a href="routes.html">Bus Routes</a></li>
+            <li><a href="stops.html">Stops &amp; Hubs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer-heading">Resources</h2>
+          <ul class="site-footer-links">
+            <li><a href="fare-guide.html">Fare Guide &amp; Rules</a></li>
+            <li><a href="saved.html">Saved &amp; Recent Trips</a></li>
+            <li><a href="about.html">About &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer-bottom">
+        <span>Fares are estimates based on stored route data. Confirm with the bus conductor. Not an official BRTA product.</span>
+        <span>Created by <strong>Ayan</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <script type="module" src="js/pages/stops-page.js"></script>
+</body>
+</html>
