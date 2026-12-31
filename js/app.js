@@ -23,6 +23,7 @@ import {
 import { createMapController } from './map-controller.js';
 import { createSearchCombobox } from './search-combobox.js';
 import { createBottomSheet } from './bottom-sheet.js';
+import { initFastNavigation, initMobileDrawer, loadSiteTransitData } from './site-shell.js';
 import {
   getOptionKey,
   refreshIcons,
@@ -37,8 +38,14 @@ import { announcePolite, showToast } from './toast.js';
 
 const THEME_STORAGE_KEY = 'dhakaBusCalc:v1:theme';
 const DESKTOP_BREAKPOINT_PX = 1024;
+const LIVE_GPS_INTERVAL_MS = 10000;
+const GPS_SAMPLE_WINDOW_MS = 7000;
+const GPS_POSITION_TIMEOUT_MS = 15000;
+const EXACT_GPS_ACCURACY_M = 25;
 const GOOD_GPS_ACCURACY_M = 60;
-const GPS_REFINE_WINDOW_MS = 8000;
+const COARSE_GPS_ACCURACY_M = 300;
+const GOOD_FIX_STICKY_MS = 60000;
+const MAX_READING_AGE_MS = 15000;
 
 /**
  * Safely read persisted theme preference; defaults to clean Light mode.
@@ -151,8 +158,14 @@ function initApp() {
     mapZoomIn: document.getElementById('map-zoom-in'),
     mapZoomOut: document.getElementById('map-zoom-out'),
     mapLocateBtn: document.getElementById('map-locate-btn'),
+    mapLiveBadge: document.getElementById('map-live-badge'),
+    mapLiveBadgeText: document.getElementById('map-live-badge-text'),
     mapRecenter: document.getElementById('map-recenter'),
     mapTileNotice: document.getElementById('map-tile-notice'),
+    mobileMenuBtn: document.getElementById('mobile-menu-btn'),
+    mobileNavDrawer: document.getElementById('mobile-nav-drawer'),
+    mobileNavBackdrop: document.getElementById('mobile-nav-backdrop'),
+    mobileNavClose: document.getElementById('mobile-nav-close'),
   };
 
   const initialPrefs = getInitialPrefs();
@@ -170,6 +183,9 @@ function initApp() {
     destId: null,
     mapPickTarget: null,
     isLocating: false,
+    liveTrackingEnabled: false,
+    liveTrackingPausedByDrag: false,
+    studentPass: Boolean(initialPrefs.studentPass),
     studentPass: Boolean(initialPrefs.studentPass),
     studentRoundMode: initialPrefs.studentRoundMode === 'exact1' ? 'exact1' : 'nearest5',
     busTypeFilter: ['all', 'Local/Sitting', 'AC'].includes(initialPrefs.busTypeFilter)
@@ -270,7 +286,13 @@ function initApp() {
     onPickTooFar: (maxKm) => {
       showToast(`No bus stop within ${maxKm} km — tap closer to a stop`);
     },
-    onRetryLocation: () => locateCurrentPosition(),
+    onRetryLocation: () => startLiveTracking({ autoStart: false, fitMap: true, openPopup: true }),
+    onStopLiveLocation: () => stopLiveTracking({ clearMarker: true, notify: true }),
+    onManualLocationDrag: () => {
+      state.liveTrackingPausedByDrag = true;
+      clearLivePollTimer();
+      syncLiveLocationUI();
+    },
     onRequestPickOnMap: () => startMapPickMode('start'),
   });
 
@@ -291,7 +313,6 @@ function initApp() {
   }
 
   function startMapPickMode(target) {
-    stopLocationWatch();
     if (state.mapPickTarget === target) {
       clearMapPickMode();
       return;
@@ -314,122 +335,346 @@ function initApp() {
     syncPickModeUI();
   }
 
-  let activeWatchId = null;
-  let activeRefineTimerId = null;
+  let livePollIntervalId = null;
+  let activeSampleWatchId = null;
+  let activeSampleTimerId = null;
+  let liveRequestSeq = 0;
+  let lastAcceptedFix = null; // { lat, lng, accuracy, timestamp }
 
-  function stopLocationWatch() {
-    if (activeRefineTimerId !== null) {
-      window.clearTimeout(activeRefineTimerId);
-      activeRefineTimerId = null;
-    }
-    if (activeWatchId !== null && navigator.geolocation?.clearWatch) {
-      navigator.geolocation.clearWatch(activeWatchId);
-      activeWatchId = null;
-    }
-    state.isLocating = false;
-    dom.mapLocateBtn.classList.remove('is-busy');
-    dom.mapLocateBtn.setAttribute('aria-busy', 'false');
+  function formatBadgeAccuracy(meters) {
+    const m = Math.max(1, Math.round(Number(meters) || 0));
+    return m >= 1000 ? `±${(m / 1000).toFixed(1)}km` : `±${m}m`;
   }
 
-  function finalizeLocationFix(bestFix) {
-    stopLocationWatch();
-    if (!bestFix) {
-      showToast('Location request timed out');
+  function clearActiveGpsSample() {
+    if (activeSampleTimerId !== null) {
+      window.clearTimeout(activeSampleTimerId);
+      activeSampleTimerId = null;
+    }
+    if (activeSampleWatchId !== null && navigator.geolocation?.clearWatch) {
+      navigator.geolocation.clearWatch(activeSampleWatchId);
+      activeSampleWatchId = null;
+    }
+    state.isLocating = false;
+  }
+
+  function clearLivePollTimer() {
+    if (livePollIntervalId !== null) {
+      window.clearInterval(livePollIntervalId);
+      livePollIntervalId = null;
+    }
+    clearActiveGpsSample();
+  }
+
+  function syncLiveLocationUI() {
+    const isActivelyLive = state.liveTrackingEnabled && !state.liveTrackingPausedByDrag && !document.hidden;
+    dom.mapLocateBtn.classList.toggle('is-active', isActivelyLive);
+    dom.mapLocateBtn.classList.toggle('is-busy', state.isLocating);
+    dom.mapLocateBtn.setAttribute('aria-pressed', isActivelyLive ? 'true' : 'false');
+    dom.mapLocateBtn.setAttribute('aria-busy', state.isLocating ? 'true' : 'false');
+    if (dom.mapLiveBadge) {
+      dom.mapLiveBadge.hidden = !isActivelyLive;
+      const isCoarse = Boolean(lastAcceptedFix && lastAcceptedFix.accuracy > COARSE_GPS_ACCURACY_M);
+      dom.mapLiveBadge.classList.toggle('is-coarse', isCoarse);
+      dom.mapLiveBadge.classList.toggle('is-refining', state.isLocating && !lastAcceptedFix);
+    }
+    if (dom.mapLiveBadgeText && isActivelyLive) {
+      if (!lastAcceptedFix) {
+        dom.mapLiveBadgeText.textContent = 'Locking GPS…';
+      } else if (lastAcceptedFix.accuracy > COARSE_GPS_ACCURACY_M) {
+        dom.mapLiveBadgeText.textContent = `Approx · ${formatBadgeAccuracy(lastAcceptedFix.accuracy)}`;
+      } else {
+        dom.mapLiveBadgeText.textContent = `Live · ${formatBadgeAccuracy(lastAcceptedFix.accuracy)}`;
+      }
+    }
+  }
+
+  function pulseLiveBadge() {
+    if (!dom.mapLiveBadge) return;
+    dom.mapLiveBadge.classList.remove('is-ticking');
+    void dom.mapLiveBadge.offsetWidth;
+    dom.mapLiveBadge.classList.add('is-ticking');
+  }
+
+  function stopLiveTracking({ clearMarker = true, notify = false } = {}) {
+    liveRequestSeq += 1;
+    state.liveTrackingEnabled = false;
+    state.liveTrackingPausedByDrag = false;
+    lastAcceptedFix = null;
+    clearLivePollTimer();
+    if (clearMarker) {
+      mapController.clearUserLocation();
+    }
+    syncLiveLocationUI();
+    if (notify) {
+      showToast('Live location tracking stopped');
+      announcePolite('Live location tracking stopped.');
+    }
+  }
+
+  /**
+   * Decide whether a newly sampled GPS fix should replace lastAcceptedFix.
+   * Prevents a sharp satellite lock (±12m) from being overwritten by a sudden coarse Wi-Fi/cell bounce (±800m).
+   */
+  function shouldAcceptFix(candidate) {
+    if (!candidate) return false;
+    if (!lastAcceptedFix) return true;
+
+    const ageSinceLast = candidate.timestamp - lastAcceptedFix.timestamp;
+    const prevWasSharp = lastAcceptedFix.accuracy <= GOOD_GPS_ACCURACY_M;
+    const nextIsCoarseBounce = candidate.accuracy > 150 && candidate.accuracy > lastAcceptedFix.accuracy * 2.5;
+
+    if (prevWasSharp && nextIsCoarseBounce && ageSinceLast < GOOD_FIX_STICKY_MS) {
+      return false;
+    }
+    return true;
+  }
+
+  function applyGpsFix(fix, { isRefining = false, fitMap = false, openPopup = false } = {}) {
+    if (!shouldAcceptFix(fix)) {
+      return null;
+    }
+    lastAcceptedFix = fix;
+
+    const info = mapController.showUserLocation({
+      lat: fix.lat,
+      lng: fix.lng,
+      accuracy: fix.accuracy,
+      isRefining,
+      isManual: false,
+      isLive: true,
+      updatedAt: fix.timestamp,
+      shouldFit: fitMap && !state.mapPickTarget,
+      openPopup: openPopup && !state.mapPickTarget,
+    });
+
+    syncLiveLocationUI();
+    if (!isRefining) {
+      pulseLiveBadge();
+    }
+    return info;
+  }
+
+  /**
+   * Sample high-accuracy GPS via watchPosition for up to GPS_SAMPLE_WINDOW_MS (or stop immediately on <=25m lock).
+   * Unlike a single getCurrentPosition(), this ignores the first coarse Wi-Fi/cell fix and waits for satellite GPS lock.
+   */
+  function pollCurrentPosition({ autoStart = false, fitMap = false, openPopup = false } = {}) {
+    if (document.hidden || !state.liveTrackingEnabled || state.liveTrackingPausedByDrag) {
       return;
     }
-    dom.mapLocateBtn.classList.add('is-active');
-    const info = mapController.showUserLocation({
-      lat: bestFix.lat,
-      lng: bestFix.lng,
-      accuracy: bestFix.accuracy,
-      isRefining: false,
-      shouldFit: true,
-      openPopup: true,
-    });
-    if (info?.nearest) {
-      announcePolite(
-        `Location ready. Nearest stops: ${info.nearestList.map((n) => n.stop.nameEn).join(', ')}.`
+    if (!navigator.geolocation) {
+      if (!autoStart) showToast('Location is not supported on this browser');
+      stopLiveTracking({ clearMarker: true });
+      return;
+    }
+    if (typeof window.isSecureContext === 'boolean' && !window.isSecureContext) {
+      stopLiveTracking({ clearMarker: true });
+      if (!autoStart) {
+        showToast('Exact GPS requires HTTPS or localhost');
+      }
+      return;
+    }
+
+    clearActiveGpsSample();
+    const requestId = ++liveRequestSeq;
+    state.isLocating = true;
+    syncLiveLocationUI();
+
+    let bestInBurst = null;
+    let firstFitted = false;
+    let burstEnded = false;
+
+    const finishBurst = (finalError = null) => {
+      if (burstEnded || requestId !== liveRequestSeq) return;
+      burstEnded = true;
+      clearActiveGpsSample();
+
+      if (bestInBurst) {
+        const info = applyGpsFix(bestInBurst, {
+          isRefining: false,
+          fitMap: fitMap && !firstFitted,
+          openPopup: openPopup && !firstFitted,
+        });
+        if (fitMap && info?.nearest) {
+          const accText = bestInBurst.accuracy <= COARSE_GPS_ACCURACY_M
+            ? `Accurate to ${formatBadgeAccuracy(bestInBurst.accuracy)}.`
+            : `Approximate location (${formatBadgeAccuracy(bestInBurst.accuracy)}). Enable phone GPS outdoors for exact position.`;
+          announcePolite(`${accText} Nearest stop: ${info.nearest.stop.nameEn}.`);
+        }
+        return;
+      }
+
+      syncLiveLocationUI();
+      if (finalError && !autoStart) {
+        if (finalError.code === 3) {
+          showToast('GPS lock timed out — retrying in 10s');
+        } else {
+          showToast('Location unavailable — retrying in 10s');
+        }
+      }
+    };
+
+    const handleSamplePosition = (position) => {
+      if (burstEnded || requestId !== liveRequestSeq || document.hidden || !state.liveTrackingEnabled || state.liveTrackingPausedByDrag) {
+        return;
+      }
+
+      const now = Date.now();
+      const rawTimestamp = Number.isFinite(position.timestamp) ? position.timestamp : now;
+      // Ignore stale OS-cached fixes when we already have a fresh fix
+      if (now - rawTimestamp > MAX_READING_AGE_MS && (bestInBurst || lastAcceptedFix)) {
+        return;
+      }
+
+      const fix = {
+        lat: position.coords.latitude,
+        lng: position.coords.longitude,
+        accuracy: Number.isFinite(position.coords.accuracy) ? position.coords.accuracy : 1000,
+        timestamp: now,
+      };
+
+      const isBetterInBurst = !bestInBurst || fix.accuracy < bestInBurst.accuracy;
+      if (!isBetterInBurst) {
+        return;
+      }
+      bestInBurst = fix;
+
+      // Exact satellite GPS lock achieved — finalize immediately!
+      if (fix.accuracy <= EXACT_GPS_ACCURACY_M) {
+        finishBurst();
+        return;
+      }
+
+      // Show progressive refinement immediately so the user sees the dot locking in
+      const shouldDoInitialFit = fitMap && !firstFitted;
+      const info = applyGpsFix(fix, {
+        isRefining: true,
+        fitMap: shouldDoInitialFit,
+        openPopup: openPopup && !firstFitted,
+      });
+      if (shouldDoInitialFit && info) {
+        firstFitted = true;
+      }
+    };
+
+    const handleSampleError = (error) => {
+      if (burstEnded || requestId !== liveRequestSeq) return;
+      if (error && error.code === 1) {
+        burstEnded = true;
+        stopLiveTracking({ clearMarker: true });
+        if (!autoStart) {
+          showToast('Location permission denied');
+        }
+        return;
+      }
+      finishBurst(error);
+    };
+
+    const geoOptions = {
+      enableHighAccuracy: true,
+      maximumAge: 0,
+      timeout: GPS_POSITION_TIMEOUT_MS,
+    };
+
+    if (typeof navigator.geolocation.watchPosition === 'function') {
+      activeSampleTimerId = window.setTimeout(() => finishBurst(null), GPS_SAMPLE_WINDOW_MS);
+      activeSampleWatchId = navigator.geolocation.watchPosition(
+        handleSamplePosition,
+        handleSampleError,
+        geoOptions
+      );
+    } else if (typeof navigator.geolocation.getCurrentPosition === 'function') {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          handleSamplePosition(pos);
+          finishBurst(null);
+        },
+        handleSampleError,
+        geoOptions
       );
     }
   }
 
-  function locateCurrentPosition() {
-    stopLocationWatch();
+  function scheduleLivePolling() {
+    if (livePollIntervalId !== null) {
+      window.clearInterval(livePollIntervalId);
+      livePollIntervalId = null;
+    }
+    if (document.hidden || !state.liveTrackingEnabled || state.liveTrackingPausedByDrag) {
+      syncLiveLocationUI();
+      return;
+    }
+    livePollIntervalId = window.setInterval(() => {
+      if (document.hidden || !state.liveTrackingEnabled || state.liveTrackingPausedByDrag) {
+        clearLivePollTimer();
+        syncLiveLocationUI();
+        return;
+      }
+      pollCurrentPosition({ autoStart: true, fitMap: false, openPopup: false });
+    }, LIVE_GPS_INTERVAL_MS);
+  }
 
-    if (!navigator.geolocation || typeof navigator.geolocation.watchPosition !== 'function') {
-      showToast('Location is not supported on this browser');
+  function startLiveTracking({ autoStart = false, fitMap = false, openPopup = false } = {}) {
+    if (!navigator.geolocation) {
+      if (!autoStart) showToast('Location is not supported on this browser');
+      return;
+    }
+    if (typeof window.isSecureContext === 'boolean' && !window.isSecureContext) {
+      if (!autoStart) showToast('Exact GPS requires HTTPS or localhost');
       return;
     }
 
-    state.isLocating = true;
-    dom.mapLocateBtn.classList.add('is-busy');
-    dom.mapLocateBtn.setAttribute('aria-busy', 'true');
-    announcePolite('Finding your current location.');
+    state.liveTrackingEnabled = true;
+    state.liveTrackingPausedByDrag = false;
 
-    if (window.innerWidth < DESKTOP_BREAKPOINT_PX && bottomSheet.getSnap() !== 'peek') {
+    if (!autoStart && window.innerWidth < DESKTOP_BREAKPOINT_PX && bottomSheet.getSnap() !== 'peek') {
       bottomSheet.setSnap('peek');
     }
 
-    let bestFix = null;
-    let firstShown = false;
+    if (!autoStart) {
+      announcePolite('Locking exact GPS location. Updates every 10 seconds while this page is open.');
+    }
 
-    activeRefineTimerId = window.setTimeout(() => {
-      finalizeLocationFix(bestFix);
-    }, GPS_REFINE_WINDOW_MS);
+    scheduleLivePolling();
+    pollCurrentPosition({ autoStart, fitMap, openPopup });
+  }
 
-    activeWatchId = navigator.geolocation.watchPosition(
-      (position) => {
-        const fix = {
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
-          accuracy: Number.isFinite(position.coords.accuracy) ? position.coords.accuracy : 1000,
-        };
+  function toggleLiveTracking() {
+    if (state.liveTrackingEnabled && !state.liveTrackingPausedByDrag) {
+      stopLiveTracking({ clearMarker: true, notify: true });
+    } else {
+      startLiveTracking({ autoStart: false, fitMap: true, openPopup: true });
+    }
+  }
 
-        const improved = !bestFix || fix.accuracy < bestFix.accuracy;
-        if (improved) {
-          bestFix = fix;
-        }
-
-        if (bestFix.accuracy <= GOOD_GPS_ACCURACY_M) {
-          finalizeLocationFix(bestFix);
-          return;
-        }
-
-        if (improved) {
-          if (!firstShown) {
-            showToast('Refining location accuracy...');
-          }
-          mapController.showUserLocation({
-            lat: bestFix.lat,
-            lng: bestFix.lng,
-            accuracy: bestFix.accuracy,
-            isRefining: true,
-            shouldFit: !firstShown,
-            openPopup: true,
-          });
-          firstShown = true;
-        }
-      },
-      (error) => {
-        if (bestFix) {
-          finalizeLocationFix(bestFix);
-          return;
-        }
-        stopLocationWatch();
-        if (error && error.code === 1) {
-          showToast('Location permission denied');
-        } else if (error && error.code === 3) {
-          showToast('Location request timed out');
-        } else {
-          showToast('Location unavailable');
-        }
-      },
-      {
-        enableHighAccuracy: true,
-        maximumAge: 0,
-        timeout: 12000,
+  async function maybeAutoStartLiveTracking(hasQueryTrip) {
+    if (document.hidden || !navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
+      return;
+    }
+    try {
+      if (navigator.permissions && typeof navigator.permissions.query === 'function') {
+        const perm = await navigator.permissions.query({ name: 'geolocation' });
+        if (perm.state === 'denied') return;
       }
-    );
+    } catch {
+      // Permissions API unsupported (e.g. older Safari) — proceed safely
+    }
+    if (document.hidden || state.liveTrackingEnabled) return;
+    startLiveTracking({ autoStart: true, fitMap: !hasQueryTrip, openPopup: false });
+  }
+
+  function handleVisibilityChange() {
+    if (document.hidden) {
+      // Strictly stop polling while app/tab is hidden or phone screen is locked
+      liveRequestSeq += 1;
+      clearLivePollTimer();
+      syncLiveLocationUI();
+    } else if (state.liveTrackingEnabled && !state.liveTrackingPausedByDrag) {
+      // Resume live 10s updates immediately when user returns to the open page
+      scheduleLivePolling();
+      pollCurrentPosition({ autoStart: true, fitMap: false, openPopup: false });
+    }
   }
 
   const startCombobox = createSearchCombobox({
@@ -572,7 +817,7 @@ function initApp() {
         showToast(result.saved ? 'Route saved' : 'Removed from saved');
         renderAll({ shouldFitMap: false, updateMap: false });
       },
-      onUseNearestStop: () => locateCurrentPosition(),
+      onUseNearestStop: () => startLiveTracking({ autoStart: false, fitMap: true, openPopup: true }),
     });
 
     renderSavedRoutes(dom.savedSection, state.savedRoutes, state.stopsById, {
@@ -776,7 +1021,19 @@ function initApp() {
   dom.pickDestBtn.addEventListener('click', () => startMapPickMode('dest'));
   dom.mapPickCancel.addEventListener('click', () => clearMapPickMode());
 
-  window.addEventListener('beforeunload', stopLocationWatch);
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+  window.addEventListener('pagehide', () => stopLiveTracking({ clearMarker: true }));
+  window.addEventListener('beforeunload', () => stopLiveTracking({ clearMarker: true }));
+
+  // Mobile slide-in left navigation drawer
+  initMobileDrawer({
+    menuBtn: dom.mobileMenuBtn,
+    drawer: dom.mobileNavDrawer,
+    backdrop: dom.mobileNavBackdrop,
+    closeBtn: dom.mobileNavClose,
+    desktopBreakpoint: DESKTOP_BREAKPOINT_PX,
+    lockScroll: false,
+  });
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && state.mapPickTarget) {
@@ -786,6 +1043,9 @@ function initApp() {
 
   // Controls bindings
   dom.swapBtn.addEventListener('click', () => {
+    dom.swapBtn.classList.remove('is-spinning');
+    void dom.swapBtn.offsetWidth;
+    dom.swapBtn.classList.add('is-spinning');
     const prevStart = state.startId;
     const prevDest = state.destId;
     state.startId = prevDest;
@@ -826,7 +1086,12 @@ function initApp() {
 
   dom.mapZoomIn.addEventListener('click', () => mapController.zoomIn());
   dom.mapZoomOut.addEventListener('click', () => mapController.zoomOut());
-  dom.mapLocateBtn.addEventListener('click', () => locateCurrentPosition());
+  dom.mapLocateBtn.addEventListener('click', () => toggleLiveTracking());
+  dom.mapLiveBadge?.addEventListener('click', () => {
+    if (!mapController.panToUserLocation()) {
+      startLiveTracking({ autoStart: false, fitMap: true, openPopup: true });
+    }
+  });
   dom.mapRecenter.addEventListener('click', () => mapController.recenter());
 
   applyTheme(state.theme, { persist: false, updateMap: false });
@@ -847,24 +1112,7 @@ function initApp() {
 
   async function loadTransitData() {
     try {
-      const [stopsRes, routesRes] = await Promise.all([
-        fetch('./data/stops.json'),
-        fetch('./data/routes.json'),
-      ]);
-
-      if (!stopsRes.ok || !routesRes.ok) {
-        throw new Error(`HTTP ${stopsRes.status} / ${routesRes.status}`);
-      }
-
-      const [stopsJson, routesJson] = await Promise.all([
-        stopsRes.json(),
-        routesRes.json(),
-      ]);
-
-      const rawStops = Array.isArray(stopsJson.stops) ? stopsJson.stops : [];
-      const activeRoutes = (Array.isArray(routesJson.routes) ? routesJson.routes : []).filter(
-        (r) => r && r.active !== false && r.withinDhaka !== false,
-      );
+      const { stopsJson, routesJson, stops: rawStops, routes: activeRoutes } = await loadSiteTransitData();
       const activeStopIds = new Set();
       for (const r of activeRoutes) {
         if (Array.isArray(r.stops)) {
@@ -914,6 +1162,9 @@ function initApp() {
       } else {
         renderAll({ shouldFitMap: false });
       }
+
+      // Automatically start real-time 10s location tracking while page is open on device
+      maybeAutoStartLiveTracking(hasQueryTrip);
     } catch (error) {
       renderNotice(dom.envNotice, {
         message: 'Could not load Dhaka stop or route data. Check that data/stops.json and data/routes.json are served.',
@@ -929,6 +1180,7 @@ function initApp() {
   }
 
   syncTopControls();
+  initFastNavigation();
   loadTransitData();
 }
 

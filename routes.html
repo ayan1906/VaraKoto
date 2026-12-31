@@ -21,6 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/tokens.css" />
@@ -29,9 +30,14 @@
 <body class="site-body">
   <header class="site-header">
     <div class="site-container site-header-inner">
-      <a href="index.html" class="site-brand" aria-label="VaraKoto home">
-        <img src="logo.webp" alt="VaraKoto — ভাড়াকতো" class="site-brand-logo" width="2048" height="512" />
-      </a>
+      <div class="site-header-left">
+        <button type="button" id="site-menu-btn" class="site-icon-btn site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-mobile-nav">
+          <i data-lucide="menu" class="w-[18px] h-[18px]" stroke-width="1.9"></i>
+        </button>
+        <a href="index.html" class="site-brand" aria-label="VaraKoto home">
+          <img src="logo.webp" alt="VaraKoto — ভাড়াকতো" class="site-brand-logo" width="640" height="160" />
+        </a>
+      </div>
 
       <nav class="site-nav" aria-label="Main navigation">
         <a href="index.html" class="site-nav-link">Map &amp; Calculator</a>
@@ -46,21 +52,28 @@
         <button type="button" class="site-icon-btn" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
           <i data-lucide="moon" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
         </button>
-        <button type="button" id="site-menu-btn" class="site-icon-btn site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-mobile-nav">
-          <i data-lucide="menu" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
-        </button>
       </div>
     </div>
 
-    <nav id="site-mobile-nav" class="site-mobile-nav" aria-label="Mobile navigation" hidden>
+    <div id="site-mobile-backdrop" class="site-mobile-backdrop" hidden></div>
+    <nav id="site-mobile-nav" class="site-mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+      <div class="site-mobile-nav-head">
+        <a href="index.html" class="site-brand" aria-label="VaraKoto home">
+          <img src="logo.webp" alt="VaraKoto — ভাড়াকতো" class="site-brand-logo" width="640" height="160" />
+        </a>
+        <button type="button" id="site-mobile-close" class="site-icon-btn" aria-label="Close menu">
+          <i data-lucide="x" class="w-[18px] h-[18px]" stroke-width="1.9"></i>
+        </button>
+      </div>
       <ul class="site-mobile-nav-list">
-        <li><a href="index.html" class="site-nav-link">Map &amp; Calculator</a></li>
-        <li><a href="routes.html" class="site-nav-link" aria-current="page">Routes</a></li>
-        <li><a href="stops.html" class="site-nav-link">Stops</a></li>
-        <li><a href="fare-guide.html" class="site-nav-link">Fare Guide</a></li>
-        <li><a href="saved.html" class="site-nav-link">Saved</a></li>
-        <li><a href="about.html" class="site-nav-link">About</a></li>
+        <li><a href="index.html" class="site-nav-link"><i data-lucide="map" class="w-[18px] h-[18px]" stroke-width="1.75" aria-hidden="true"></i><span>Map &amp; Calculator</span></a></li>
+        <li><a href="routes.html" class="site-nav-link" aria-current="page"><i data-lucide="bus" class="w-[18px] h-[18px]" stroke-width="1.75" aria-hidden="true"></i><span>Routes</span></a></li>
+        <li><a href="stops.html" class="site-nav-link"><i data-lucide="map-pin" class="w-[18px] h-[18px]" stroke-width="1.75" aria-hidden="true"></i><span>Stops &amp; Hubs</span></a></li>
+        <li><a href="fare-guide.html" class="site-nav-link"><i data-lucide="book-open" class="w-[18px] h-[18px]" stroke-width="1.75" aria-hidden="true"></i><span>Fare Guide</span></a></li>
+        <li><a href="saved.html" class="site-nav-link"><i data-lucide="bookmark" class="w-[18px] h-[18px]" stroke-width="1.75" aria-hidden="true"></i><span>Saved Trips</span></a></li>
+        <li><a href="about.html" class="site-nav-link"><i data-lucide="info" class="w-[18px] h-[18px]" stroke-width="1.75" aria-hidden="true"></i><span>About</span></a></li>
       </ul>
+      <div class="site-mobile-nav-foot">Created by <strong>Ayan</strong></div>
     </nav>
   </header>
 
@@ -163,7 +176,7 @@
     </div>
   </footer>
 
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
   <script type="module" src="js/pages/routes-page.js"></script>
 </body>
 </html>

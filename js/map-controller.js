@@ -218,7 +218,7 @@ function getFitBoundsPadding(mobileSnap = 'mid') {
 
   const bottomPad = mobileSnap === 'peek' ? 148 : mobileSnap === 'mid' ? Math.round(window.innerHeight * 0.56) : 168;
   return {
-    paddingTopLeft: [36, 156],
+    paddingTopLeft: [36, 210],
     paddingBottomRight: [36, bottomPad],
   };
 }
@@ -251,6 +251,8 @@ export function createMapController({
   onPickStop,
   onPickTooFar,
   onRetryLocation,
+  onStopLiveLocation,
+  onManualLocationDrag,
   onRequestPickOnMap,
   getEndpoints,
   getMobileSnap,
@@ -266,6 +268,7 @@ export function createMapController({
       setTheme() {},
       setPickMode() {},
       showUserLocation() {},
+      panToUserLocation() {},
       clearUserLocation() {},
       recenter() {},
       zoomIn() {},
@@ -284,6 +287,9 @@ export function createMapController({
   let lastRouteParams = null;
   let activeFetchController = null;
   let activeRenderToken = 0;
+  let userMarkerRef = null;
+  let userAccuracyCircleRef = null;
+  let userLocationState = null;
 
   const map = L.map(containerId, {
     center: [defaultView.lat, defaultView.lng],
@@ -293,8 +299,8 @@ export function createMapController({
     minZoom: 11,
     maxZoom: 18,
     maxBounds: [
-      [23.66, 90.28],
-      [23.92, 90.54],
+      [23.56, 90.16],
+      [24.08, 90.64],
     ],
     maxBoundsViscosity: 0.9,
   });
@@ -303,6 +309,8 @@ export function createMapController({
     const layer = L.tileLayer(OSM_TILE_URL, {
       attribution: OSM_ATTRIBUTION,
       maxZoom: 19,
+      keepBuffer: 3,
+      updateWhenZooming: false,
     });
 
     layer.on('tileerror', () => {
@@ -404,7 +412,20 @@ export function createMapController({
     return wrap;
   }
 
-  function buildLocationPopup(nearestList, { accuracy = 80, isRefining = false, isManual = false } = {}) {
+  function formatUpdatedTime(timestamp) {
+    if (!Number.isFinite(timestamp)) return '';
+    try {
+      return new Date(timestamp).toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+    } catch {
+      return '';
+    }
+  }
+
+  function buildLocationPopup(nearestList, { accuracy = 80, isRefining = false, isManual = false, isLive = false, updatedAt = null } = {}) {
     const wrap = document.createElement('div');
     wrap.className = 'location-popup';
 
@@ -413,7 +434,11 @@ export function createMapController({
 
     const title = document.createElement('div');
     title.className = 'text-[16px] font-semibold text-ink leading-snug';
-    title.textContent = isManual ? 'Adjusted location' : 'Your location';
+    title.textContent = isManual
+      ? 'Adjusted location'
+      : isLive
+        ? 'Your live location'
+        : 'Your location';
 
     const isCoarse = !isManual && Number(accuracy) > COARSE_ACCURACY_M;
     const chip = document.createElement('span');
@@ -428,7 +453,27 @@ export function createMapController({
     header.appendChild(chip);
     wrap.appendChild(header);
 
-    if (isRefining) {
+    if (isLive && !isManual) {
+      const liveMeta = document.createElement('div');
+      liveMeta.className = isCoarse
+        ? 'location-live-meta location-live-meta--coarse'
+        : 'location-live-meta';
+      const dot = document.createElement('span');
+      dot.className = 'live-pulse-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      const timeLabel = updatedAt ? ` · ${formatUpdatedTime(updatedAt)}` : '';
+      const text = document.createElement('span');
+      text.textContent = isRefining
+        ? `Refining exact GPS…${timeLabel}`
+        : isCoarse
+          ? `Approx (Wi-Fi/IP) · 10s${timeLabel}`
+          : `Live exact GPS · 10s${timeLabel}`;
+      liveMeta.appendChild(dot);
+      liveMeta.appendChild(text);
+      wrap.appendChild(liveMeta);
+    }
+
+    if (isRefining && !isLive) {
       const refText = document.createElement('div');
       refText.className = 'text-[14px] text-ink-secondary';
       refText.textContent = 'Refining location accuracy...';
@@ -438,12 +483,12 @@ export function createMapController({
     if (isCoarse) {
       const note = document.createElement('div');
       note.className = 'location-approx-note';
-      note.textContent = 'Approximate location (Wi-Fi/network). If this is off, pick your stop below or tap the map.';
+      note.textContent = 'Device returned approximate Wi-Fi/IP location (no GPS lock yet). On phone, turn on high-accuracy GPS/Location. You can also drag the pin or pick your stop below.';
       wrap.appendChild(note);
     } else if (!isManual) {
       const hint = document.createElement('div');
       hint.className = 'text-[14px] text-ink-muted';
-      hint.textContent = 'Drag this blue pin to fine-tune your exact spot.';
+      hint.textContent = 'Drag this pin if you want to fine-tune your exact spot.';
       wrap.appendChild(hint);
     }
 
@@ -509,18 +554,31 @@ export function createMapController({
 
     wrap.appendChild(list);
 
-    // Utility row: Retry GPS + Pick on map
+    // Utility row: Resume/Stop live GPS + Pick on map
     const utilRow = document.createElement('div');
     utilRow.className = 'popup-util-row';
 
-    const retryBtn = document.createElement('button');
-    retryBtn.type = 'button';
-    retryBtn.className = 'popup-util-btn';
-    retryBtn.textContent = 'Retry GPS';
-    retryBtn.addEventListener('click', () => {
-      map.closePopup();
-      onRetryLocation?.();
-    });
+    if (isLive && !isManual && onStopLiveLocation) {
+      const stopBtn = document.createElement('button');
+      stopBtn.type = 'button';
+      stopBtn.className = 'popup-util-btn';
+      stopBtn.textContent = 'Stop live GPS';
+      stopBtn.addEventListener('click', () => {
+        map.closePopup();
+        onStopLiveLocation();
+      });
+      utilRow.appendChild(stopBtn);
+    } else {
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'popup-util-btn';
+      retryBtn.textContent = isManual ? 'Resume live GPS' : 'Retry GPS';
+      retryBtn.addEventListener('click', () => {
+        map.closePopup();
+        onRetryLocation?.();
+      });
+      utilRow.appendChild(retryBtn);
+    }
 
     const pickBtn = document.createElement('button');
     pickBtn.type = 'button';
@@ -531,7 +589,6 @@ export function createMapController({
       onRequestPickOnMap?.();
     });
 
-    utilRow.appendChild(retryBtn);
     utilRow.appendChild(pickBtn);
     wrap.appendChild(utilRow);
 
@@ -892,66 +949,130 @@ export function createMapController({
     accuracy = 80,
     isRefining = false,
     isManual = false,
+    isLive = false,
+    updatedAt = Date.now(),
     shouldFit = true,
     openPopup = true,
   }) {
-    userLocationLayer.clearLayers();
     const nearestList = findNearestStops({ lat, lng }, allStops, TOP_NEAREST_COUNT);
     const colors = getThemeColors();
     const numericAcc = Number(accuracy) || 80;
     const isCoarse = !isManual && numericAcc > COARSE_ACCURACY_M;
     const ringColor = isCoarse ? colors.transfer1 : colors.direct;
-
     const circleRadius = isManual
       ? 25
       : Math.max(18, Math.min(numericAcc, MAX_DISPLAY_RADIUS_M));
 
-    const accuracyCircle = L.circle([lat, lng], {
-      radius: circleRadius,
-      color: ringColor,
-      weight: 1.5,
-      opacity: isCoarse ? 0.5 : 0.4,
-      fillColor: ringColor,
-      fillOpacity: isCoarse ? 0.10 : 0.12,
-      interactive: false,
-    }).addTo(userLocationLayer);
+    userLocationState = {
+      lat,
+      lng,
+      nearestList,
+      accuracy: numericAcc,
+      isRefining,
+      isManual,
+      isLive,
+      updatedAt,
+    };
 
-    const userMarker = L.marker([lat, lng], {
-      icon: createPinIcon('user-location-dot', 28),
-      title: 'Your current location (drag to adjust)',
-      alt: 'Your current location (drag to adjust)',
-      draggable: true,
-      keyboard: true,
-      zIndexOffset: 700,
-    });
-    bindMarkerAriaLabel(userMarker, 'Your current location (drag to adjust)');
+    const dotClassName = isLive && !isManual
+      ? 'user-location-dot user-location-dot--live'
+      : 'user-location-dot';
 
-    if (nearestList.length > 0) {
-      userMarker.bindPopup(
-        () => buildLocationPopup(nearestList, { accuracy: numericAcc, isRefining, isManual }),
-        { maxWidth: 310, autoPanPadding: [24, 24] }
-      );
-    }
-
-    userMarker.on('dragend', () => {
-      const next = userMarker.getLatLng();
-      accuracyCircle.setLatLng(next);
-      showUserLocation({
-        lat: next.lat,
-        lng: next.lng,
-        accuracy: 25,
-        isRefining: false,
-        isManual: true,
-        shouldFit: false,
-        openPopup: true,
+    // Update existing marker/circle smoothly in place to avoid flicker on 10s polls
+    if (userMarkerRef && userAccuracyCircleRef && userLocationLayer.hasLayer(userMarkerRef)) {
+      userAccuracyCircleRef.setLatLng([lat, lng]);
+      userAccuracyCircleRef.setRadius(circleRadius);
+      userAccuracyCircleRef.setStyle({
+        color: ringColor,
+        opacity: isCoarse ? 0.5 : 0.4,
+        fillColor: ringColor,
+        fillOpacity: isCoarse ? 0.10 : 0.12,
       });
-    });
 
-    userMarker.addTo(userLocationLayer);
+      const markerEl = userMarkerRef.getElement?.();
+      if (markerEl) {
+        markerEl.classList.toggle('is-live-tracking', Boolean(isLive && !isManual));
+        const dotEl = markerEl.querySelector('.user-location-dot');
+        if (dotEl) {
+          dotEl.className = dotClassName;
+        }
+      }
+
+      userMarkerRef.setLatLng([lat, lng]);
+
+      if (userMarkerRef.isPopupOpen?.() && nearestList.length > 0) {
+        userMarkerRef.setPopupContent(buildLocationPopup(nearestList, userLocationState));
+      }
+    } else {
+      userLocationLayer.clearLayers();
+
+      userAccuracyCircleRef = L.circle([lat, lng], {
+        radius: circleRadius,
+        color: ringColor,
+        weight: 1.5,
+        opacity: isCoarse ? 0.5 : 0.4,
+        fillColor: ringColor,
+        fillOpacity: isCoarse ? 0.10 : 0.12,
+        className: 'user-accuracy-circle',
+        interactive: false,
+      }).addTo(userLocationLayer);
+
+      userMarkerRef = L.marker([lat, lng], {
+        icon: createPinIcon(dotClassName, 28),
+        title: 'Your current location (drag to adjust)',
+        alt: 'Your current location (drag to adjust)',
+        draggable: true,
+        keyboard: true,
+        zIndexOffset: 700,
+      });
+      bindMarkerAriaLabel(userMarkerRef, 'Your current location (drag to adjust)');
+
+      userMarkerRef.on('add', () => {
+        const el = userMarkerRef?.getElement?.();
+        if (el) {
+          el.classList.toggle('is-live-tracking', Boolean(isLive && !isManual));
+        }
+      });
+
+      userMarkerRef.bindPopup(
+        () => buildLocationPopup(userLocationState?.nearestList ?? nearestList, userLocationState ?? { accuracy: numericAcc, isRefining, isManual, isLive, updatedAt }),
+        {
+          maxWidth: 310,
+          autoPanPaddingTopLeft: window.innerWidth < DESKTOP_BREAKPOINT_PX ? [16, 204] : [24, 24],
+          autoPanPaddingBottomRight: window.innerWidth < DESKTOP_BREAKPOINT_PX ? [16, 132] : [24, 24],
+        }
+      );
+
+      userMarkerRef.on('dragstart', () => {
+        const el = userMarkerRef?.getElement?.();
+        el?.classList.remove('is-live-tracking');
+      });
+
+      userMarkerRef.on('dragend', () => {
+        const next = userMarkerRef.getLatLng();
+        onManualLocationDrag?.();
+        showUserLocation({
+          lat: next.lat,
+          lng: next.lng,
+          accuracy: 25,
+          isRefining: false,
+          isManual: true,
+          isLive: false,
+          updatedAt: Date.now(),
+          shouldFit: false,
+          openPopup: true,
+        });
+      });
+
+      userMarkerRef.addTo(userLocationLayer);
+    }
 
     if (shouldFit) {
       const firstStop = nearestList[0];
-      if (firstStop && firstStop.distanceKm <= OUTSIDE_DHAKA_KM) {
+      if (!isCoarse && numericAcc <= 80) {
+        // Exact GPS lock — zoom directly onto the user's real position
+        map.flyTo([lat, lng], Math.max(map.getZoom(), 16), { duration: 0.45 });
+      } else if (firstStop && firstStop.distanceKm <= OUTSIDE_DHAKA_KM) {
         const fitPoints = [
           [lat, lng],
           ...nearestList.map((item) => [item.stop.lat, item.stop.lng]),
@@ -964,13 +1085,13 @@ export function createMapController({
           animate: true,
         });
       } else {
-        map.flyTo([lat, lng], Math.max(map.getZoom(), 14), { duration: 0.45 });
+        map.flyTo([lat, lng], Math.max(map.getZoom(), 15), { duration: 0.45 });
       }
     }
 
-    if (openPopup && nearestList.length > 0) {
+    if (openPopup && nearestList.length > 0 && userMarkerRef) {
       window.setTimeout(() => {
-        userMarker.openPopup();
+        userMarkerRef?.openPopup?.();
       }, shouldFit ? 260 : 40);
     }
 
@@ -982,8 +1103,29 @@ export function createMapController({
     };
   }
 
+  function panToUserLocation() {
+    if (!userLocationState || !userMarkerRef) return false;
+    const targetZoom = userLocationState.accuracy <= 80 ? 16 : 15;
+    const openAfterMove = () => {
+      userMarkerRef?.openPopup?.();
+    };
+    const dist = map.getCenter().distanceTo([userLocationState.lat, userLocationState.lng]);
+    if (dist < 15 && map.getZoom() >= targetZoom) {
+      openAfterMove();
+      return true;
+    }
+    map.once('moveend', openAfterMove);
+    map.flyTo([userLocationState.lat, userLocationState.lng], Math.max(map.getZoom(), targetZoom), {
+      duration: 0.45,
+    });
+    return true;
+  }
+
   function clearUserLocation() {
     userLocationLayer.clearLayers();
+    userMarkerRef = null;
+    userAccuracyCircleRef = null;
+    userLocationState = null;
   }
 
   function recenter() {
@@ -1013,6 +1155,7 @@ export function createMapController({
     setTheme,
     setPickMode,
     showUserLocation,
+    panToUserLocation,
     clearUserLocation,
     recenter,
     zoomIn,

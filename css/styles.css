@@ -212,7 +212,44 @@ select {
   border: 1px solid var(--border-default);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-float);
-  padding: 12px;
+  padding: 10px 12px 12px;
+  transition: background-color var(--duration-menu) var(--ease-standard),
+    border-color var(--duration-menu) var(--ease-standard),
+    box-shadow var(--duration-menu) var(--ease-standard);
+}
+
+/* Mobile top bar inside floating search dock (left hamburger + logo + theme) */
+.mobile-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.mobile-menu-btn,
+.mobile-theme-btn,
+.mobile-nav-close {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.mobile-brand-link {
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.mobile-brand-logo {
+  display: block;
+  height: 30px;
+  width: auto;
+  max-width: 156px;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .input-row {
@@ -226,6 +263,7 @@ select {
 .dock-side-actions {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 8px;
   flex-shrink: 0;
 }
@@ -247,7 +285,8 @@ select {
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-spring);
 }
 
 .icon-action-btn:hover,
@@ -256,6 +295,32 @@ select {
   background: var(--bg-hover);
   border-color: var(--border-strong);
   color: var(--text-primary);
+}
+
+.icon-action-btn:active,
+.pick-map-btn:active,
+.swap-btn:active,
+.map-ctrl-btn:active,
+.btn-primary:active:not(:disabled),
+.btn-secondary:active,
+.toggle-chip:active,
+.seg-btn:active,
+.bookmark-btn:active {
+  transform: scale(0.95);
+}
+
+@keyframes swapSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+.swap-btn.is-spinning svg,
+.swap-btn.is-spinning i {
+  animation: swapSpin 340ms var(--ease-standard);
 }
 
 .pick-map-btn[aria-pressed='true'] {
@@ -568,6 +633,18 @@ select {
   border-radius: var(--radius-control);
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
+  animation: cardEnter 240ms var(--ease-standard);
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .segmented-control {
@@ -664,6 +741,10 @@ select {
   flex-direction: column;
   gap: 12px;
   box-shadow: var(--shadow-sm);
+  animation: cardEnter 280ms var(--ease-standard);
+  transition: border-color var(--duration-menu) var(--ease-standard),
+    background-color var(--duration-menu) var(--ease-standard),
+    box-shadow var(--duration-menu) var(--ease-standard);
 }
 
 .hero-fare-card--transfer {
@@ -737,12 +818,23 @@ select {
   cursor: pointer;
   transition: border-color var(--duration-fast) var(--ease-standard),
     background-color var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard);
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+  animation: cardEnter 260ms var(--ease-standard) backwards;
+}
+
+.route-card:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.route-card:nth-child(3) {
+  animation-delay: 90ms;
 }
 
 .route-card:hover {
   border-color: var(--border-strong);
   background: var(--bg-hover);
+  transform: translateY(-1px);
 }
 
 .route-card[aria-checked='true'] {
@@ -1169,7 +1261,7 @@ select {
 /* Map Pick Mode Banner */
 .map-pick-banner {
   position: fixed;
-  top: calc(max(12px, env(safe-area-inset-top)) + 136px);
+  top: calc(max(12px, env(safe-area-inset-top)) + 190px);
   left: 12px;
   right: 12px;
   z-index: 360;
@@ -1182,6 +1274,110 @@ select {
   border: 1px solid var(--accent-direct-border);
   border-radius: var(--radius-control);
   box-shadow: var(--shadow-float);
+  animation: cardEnter 220ms var(--ease-standard);
+}
+
+/* Real-time Live GPS Status Badge */
+.map-live-badge {
+  position: fixed;
+  bottom: calc(var(--sheet-peek-visible) + 12px);
+  left: 12px;
+  z-index: 350;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  background: var(--map-legend-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--accent-direct-border);
+  border-radius: 9999px;
+  box-shadow: var(--shadow-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-direct-ink);
+  cursor: pointer;
+  animation: cardEnter 260ms var(--ease-standard);
+  transition: transform var(--duration-fast) var(--ease-spring),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.map-live-badge:hover {
+  background: var(--accent-direct-soft);
+  box-shadow: var(--shadow-float);
+}
+
+.map-live-badge:active {
+  transform: scale(0.95);
+}
+
+@keyframes liveBadgeTick {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 121, 92, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(0, 121, 92, 0);
+  }
+}
+
+.map-live-badge.is-ticking {
+  animation: liveBadgeTick 700ms var(--ease-standard);
+}
+
+.map-live-badge.is-coarse {
+  border-color: var(--accent-transfer-border);
+  color: var(--accent-transfer-ink);
+}
+
+.map-live-badge.is-coarse .live-pulse-dot,
+.map-live-badge.is-coarse .live-pulse-dot::after {
+  background: var(--accent-transfer);
+}
+
+.map-live-badge.is-refining {
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+
+body.is-picking-map .map-live-badge {
+  display: none;
+}
+
+.live-pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--accent-direct);
+  flex-shrink: 0;
+}
+
+.live-pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: var(--accent-direct);
+  opacity: 0.45;
+  animation: liveDotPulse 2s ease-out infinite;
+}
+
+@keyframes liveDotPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
 }
 
 .map-pick-cancel-btn {
@@ -1207,7 +1403,7 @@ select {
 .map-road-notice {
   position: fixed;
   left: 12px;
-  bottom: calc(var(--sheet-peek-visible) + 12px);
+  bottom: calc(var(--sheet-peek-visible) + 56px);
   z-index: 345;
   max-width: 280px;
   padding: 8px 12px;
@@ -1222,7 +1418,7 @@ select {
 /* Route Legend Chip (shown only when route is drawn) */
 .map-legend {
   position: fixed;
-  top: calc(max(12px, env(safe-area-inset-top)) + 136px);
+  top: calc(max(12px, env(safe-area-inset-top)) + 190px);
   right: 12px;
   z-index: 350;
   display: flex;
@@ -1231,15 +1427,17 @@ select {
   padding: 8px 12px;
   background: var(--map-legend-bg);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-control);
   box-shadow: var(--shadow-sm);
   font-size: 14px;
   color: var(--text-primary);
+  animation: cardEnter 220ms var(--ease-standard);
 }
 
 body.is-picking-map .map-legend {
-  top: calc(max(12px, env(safe-area-inset-top)) + 212px);
+  top: calc(max(12px, env(safe-area-inset-top)) + 258px);
 }
 
 .legend-item {
@@ -1456,12 +1654,69 @@ body.is-picking-map .map-legend {
 }
 
 .user-location-dot {
+  position: relative;
   width: 16px;
   height: 16px;
   border-radius: 9999px;
   background: #00795C;
   border: 3px solid #FFFFFF;
-  box-shadow: 0 1px 4px rgba(20, 33, 61, 0.35);
+  box-shadow: 0 1px 6px rgba(0, 121, 92, 0.48);
+}
+
+.user-location-dot--live::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid var(--accent-direct);
+  background: rgba(0, 121, 92, 0.22);
+  pointer-events: none;
+  animation: userLocationPulse 2.2s ease-out infinite;
+}
+
+@keyframes userLocationPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+/* Smooth glide when live 10s geolocation updates marker coordinates */
+.leaflet-marker-icon.is-live-tracking {
+  transition: transform 900ms var(--ease-standard);
+}
+
+.location-live-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: var(--accent-direct-soft);
+  border: 1px solid var(--accent-direct-border);
+  color: var(--accent-direct-ink);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.location-live-meta--coarse {
+  background: var(--accent-transfer-soft);
+  border-color: var(--accent-transfer-border);
+  color: var(--accent-transfer-ink);
+}
+
+.location-live-meta--coarse .live-pulse-dot,
+.location-live-meta--coarse .live-pulse-dot::after {
+  background: var(--accent-transfer);
 }
 
 .leaflet-popup-content-wrapper {
@@ -1488,6 +1743,9 @@ body.is-picking-map .map-legend {
 .leaflet-popup-content {
   margin: 12px;
   min-width: 212px;
+  max-height: min(46dvh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   font-size: 14px;
 }
 
@@ -1736,29 +1994,147 @@ body.is-picking-map .map-legend {
   border-radius: var(--radius-control);
 }
 
-/* Multi-page nav: hidden in mobile floating rail, visible inside sheet footer */
+/* Multi-page nav: hidden in mobile floating rail, shown in left slide-in drawer */
 .rail-nav {
   display: none;
 }
 
-.mobile-sheet-nav {
+/* Mobile Slide-in Left Navigation Drawer */
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  background: rgba(14, 21, 37, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 280ms var(--ease-standard);
+}
+
+.mobile-nav-backdrop.is-open {
+  opacity: 1;
+}
+
+.mobile-nav-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1000;
+  width: min(304px, 84vw);
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-default);
+  box-shadow: var(--shadow-float);
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
+  flex-direction: column;
+  padding: max(14px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform var(--duration-drawer) var(--ease-standard),
+    visibility 0s linear var(--duration-drawer);
+  will-change: transform;
+}
+
+.mobile-nav-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform var(--duration-drawer) var(--ease-standard),
+    visibility 0s linear 0s;
+}
+
+.mobile-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 14px;
   border-bottom: 1px solid var(--border-hairline);
 }
 
-.mobile-sheet-nav a {
-  color: var(--accent-direct-ink);
-  font-weight: 600;
-  font-size: 13px;
-  text-decoration: none;
+.mobile-nav-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+  overflow-y: auto;
 }
 
-.mobile-sheet-nav a:hover {
-  text-decoration: underline;
+.mobile-nav-list li {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 150ms var(--ease-standard),
+    transform 180ms var(--ease-standard);
+}
+
+.mobile-nav-drawer.is-open .mobile-nav-list li {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.mobile-nav-drawer.is-open .mobile-nav-list li:nth-child(1) { transition-delay: 15ms; }
+.mobile-nav-drawer.is-open .mobile-nav-list li:nth-child(2) { transition-delay: 30ms; }
+.mobile-nav-drawer.is-open .mobile-nav-list li:nth-child(3) { transition-delay: 45ms; }
+.mobile-nav-drawer.is-open .mobile-nav-list li:nth-child(4) { transition-delay: 60ms; }
+.mobile-nav-drawer.is-open .mobile-nav-list li:nth-child(5) { transition-delay: 75ms; }
+.mobile-nav-drawer.is-open .mobile-nav-list li:nth-child(6) { transition-delay: 90ms; }
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.mobile-nav-link:hover {
+  background: var(--bg-hover);
+  transform: translateX(2px);
+}
+
+.mobile-nav-link:active {
+  transform: scale(0.98);
+}
+
+.mobile-nav-link[aria-current='page'] {
+  background: var(--accent-direct-soft);
+  color: var(--accent-direct-ink);
+  font-weight: 600;
+}
+
+.mobile-nav-footer {
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-nav-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.mobile-nav-credit {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.mobile-nav-credit strong {
+  color: var(--text-primary);
 }
 
 /* Desktop Split-View (>= 1024px) — 400px left panel */
@@ -1838,12 +2214,11 @@ body.is-picking-map .map-legend {
     font-weight: 600;
   }
 
-  .mobile-sheet-nav {
-    display: none;
-  }
-
+  .mobile-top-bar,
+  .mobile-nav-backdrop,
+  .mobile-nav-drawer,
   .mobile-theme-btn {
-    display: none;
+    display: none !important;
   }
 
   .search-dock {
@@ -1931,6 +2306,17 @@ body.is-picking-map .map-legend {
     max-width: 400px;
   }
 
+  .map-live-badge {
+    top: 16px;
+    bottom: auto;
+    left: calc(var(--sidebar-width) + 16px);
+  }
+
+  body.is-picking-map .map-live-badge {
+    display: inline-flex;
+    top: 84px;
+  }
+
   .map-legend {
     top: 16px;
     right: 16px;
@@ -1977,5 +2363,15 @@ body.is-picking-map .map-legend {
   .route-path-draw {
     animation: none !important;
     stroke-dashoffset: 0 !important;
+  }
+
+  .leaflet-marker-icon.is-live-tracking {
+    transition: none !important;
+  }
+
+  .live-pulse-dot::after,
+  .user-location-dot--live::after {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }

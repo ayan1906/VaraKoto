@@ -21,13 +21,19 @@
     })();
   </script>
 
-  <!-- Font: Anek Bangla (Bangla + Latin) -->
+  <!-- Font: Anek Bangla (Bangla + Latin) & CDN Preconnects -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin />
+  <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
+  <link rel="dns-prefetch" href="https://router.project-osrm.org" />
   <link
     href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
+  <link rel="preload" as="fetch" href="data/stops.json" crossorigin="anonymous" />
+  <link rel="preload" as="fetch" href="data/routes.json" crossorigin="anonymous" />
 
   <!-- Leaflet 1.9.4 -->
   <link
@@ -36,40 +42,6 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-
-  <!-- Tailwind CSS Play CDN mapped to semantic tokens -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            app: 'var(--bg-app)',
-            surface: 'var(--bg-surface)',
-            raised: 'var(--bg-raised)',
-            ink: {
-              DEFAULT: 'var(--text-primary)',
-              secondary: 'var(--text-secondary)',
-              muted: 'var(--text-muted)',
-            },
-            direct: {
-              DEFAULT: 'var(--accent-direct)',
-              ink: 'var(--accent-direct-ink)',
-              soft: 'var(--accent-direct-soft)',
-            },
-            transfer: {
-              DEFAULT: 'var(--accent-transfer)',
-              ink: 'var(--accent-transfer-ink)',
-              soft: 'var(--accent-transfer-soft)',
-            },
-          },
-          fontFamily: {
-            sans: ['Anek Bangla', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
 
   <!-- Project Design Tokens & Styles -->
   <link rel="stylesheet" href="css/tokens.css" />
@@ -85,9 +57,10 @@
             src="logo.webp"
             alt="VaraKoto — Dhaka Bus Fare &amp; Split (ভাড়াকতো)"
             class="brand-logo"
-            width="2048"
-            height="512"
+            width="640"
+            height="160"
             decoding="async"
+            fetchpriority="high"
           />
           <h1 class="sr-only">VaraKoto — Dhaka Bus Fare &amp; Split (ভাড়াকতো)</h1>
         </div>
@@ -115,6 +88,42 @@
 
       <!-- Large Bilingual From / To Search Dock -->
       <section class="search-dock" aria-label="Route search">
+        <!-- Mobile Top Bar: Left Hamburger + Brand Logo + Theme Toggle -->
+        <div class="mobile-top-bar">
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="icon-action-btn mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <i data-lucide="menu" class="w-[20px] h-[20px]" stroke-width="1.9"></i>
+          </button>
+          <a href="index.html" class="mobile-brand-link" aria-label="VaraKoto home">
+            <img
+              src="logo.webp"
+              alt="VaraKoto — ভাড়াকতো"
+              class="mobile-brand-logo"
+              width="640"
+              height="160"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </a>
+          <button
+            type="button"
+            id="theme-toggle-mobile"
+            class="icon-action-btn mobile-theme-btn"
+            data-theme-toggle
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+            title="Toggle theme"
+          >
+            <i data-lucide="moon" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
+          </button>
+        </div>
+
         <div id="env-notice" class="mb-2" hidden></div>
         <div class="flex items-center gap-2">
           <div class="transit-connector" aria-hidden="true">
@@ -202,17 +211,6 @@
           </div>
 
           <div class="dock-side-actions">
-            <button
-              type="button"
-              id="theme-toggle-mobile"
-              class="icon-action-btn mobile-theme-btn"
-              data-theme-toggle
-              aria-label="Switch to dark mode"
-              aria-pressed="false"
-              title="Toggle theme"
-            >
-              <i data-lucide="moon" class="w-[18px] h-[18px]" stroke-width="1.75"></i>
-            </button>
             <button
               type="button"
               id="swap-btn"
@@ -309,13 +307,6 @@
 
           <!-- Calm Honest Disclaimer (Always visible at 14px) -->
           <footer class="disclaimer-footer">
-            <nav class="mobile-sheet-nav" aria-label="Site pages">
-              <a href="routes.html">Routes</a>
-              <a href="stops.html">Stops</a>
-              <a href="fare-guide.html">Fare Guide</a>
-              <a href="saved.html">Saved</a>
-              <a href="about.html">About</a>
-            </nav>
             <p>Fares are estimates based on stored route data. Confirm with the bus conductor.</p>
             <p>Not an official BRTA product.</p>
             <p class="footer-credit">Created by <strong>Ayan</strong></p>
@@ -339,6 +330,19 @@
         Showing approximate path — road line unavailable
       </div>
 
+      <!-- Real-time Location Status Badge (shown only while live 10s GPS tracking is active) -->
+      <button
+        type="button"
+        id="map-live-badge"
+        class="map-live-badge"
+        aria-label="Live location tracking every 10 seconds — click to center on your location"
+        title="Live GPS updating every 10s"
+        hidden
+      >
+        <span class="live-pulse-dot" aria-hidden="true"></span>
+        <span id="map-live-badge-text">Live · 10s</span>
+      </button>
+
       <!-- Route Legend Chip (shown ONLY when a route is actively drawn) -->
       <div id="map-legend" class="map-legend" aria-label="Map route legend" hidden>
         <span class="legend-item">
@@ -359,7 +363,7 @@
         <button type="button" id="map-zoom-out" class="map-ctrl-btn" aria-label="Zoom out">
           <i data-lucide="minus" class="w-5 h-5" stroke-width="1.75"></i>
         </button>
-        <button type="button" id="map-locate-btn" class="map-ctrl-btn" aria-label="Use my current location" title="Use my current location">
+        <button type="button" id="map-locate-btn" class="map-ctrl-btn" aria-label="Toggle live location tracking (updates every 10s)" aria-pressed="false" title="Live location (10s)">
           <i data-lucide="locate-fixed" class="w-5 h-5" stroke-width="1.75"></i>
         </button>
         <button type="button" id="map-recenter" class="map-ctrl-btn" aria-label="Recenter map on Dhaka" title="Recenter Dhaka">
@@ -372,6 +376,73 @@
         Map tiles unavailable offline. Fare and route calculations still work.
       </div>
     </main>
+
+    <!-- Mobile Slide-in Navigation Drawer (opened via left hamburger icon) -->
+    <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation" aria-hidden="true">
+      <div class="mobile-nav-header">
+        <a href="index.html" class="mobile-brand-link" aria-label="VaraKoto home">
+          <img
+            src="logo.webp"
+            alt="VaraKoto — ভাড়াকতো"
+            class="mobile-brand-logo"
+            width="640"
+            height="160"
+            decoding="async"
+          />
+        </a>
+        <button
+          type="button"
+          id="mobile-nav-close"
+          class="icon-action-btn mobile-nav-close"
+          aria-label="Close navigation menu"
+        >
+          <i data-lucide="x" class="w-[18px] h-[18px]" stroke-width="1.9"></i>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li>
+          <a href="index.html" class="mobile-nav-link" aria-current="page">
+            <i data-lucide="map" class="w-[18px] h-[18px]" stroke-width="1.75" aria-hidden="true"></i>
+            <span>Map &amp; Calculator</span>
+          </a>
+        </li>
+        <li>
+          <a href="routes.html" class="mobile-nav-link">
+            <i data-lucide="bus" class="w-[18px] h-[18px]" stroke-width="1.75" aria-hidden="true"></i>
+            <span>Routes</span>
+          </a>
+        </li>
+        <li>
+          <a href="stops.html" class="mobile-nav-link">
+            <i data-lucide="map-pin" class="w-[18px] h-[18px]" stroke-width="1.75" aria-hidden="true"></i>
+            <span>Stops &amp; Hubs</span>
+          </a>
+        </li>
+        <li>
+          <a href="fare-guide.html" class="mobile-nav-link">
+            <i data-lucide="book-open" class="w-[18px] h-[18px]" stroke-width="1.75" aria-hidden="true"></i>
+            <span>Fare Guide</span>
+          </a>
+        </li>
+        <li>
+          <a href="saved.html" class="mobile-nav-link">
+            <i data-lucide="bookmark" class="w-[18px] h-[18px]" stroke-width="1.75" aria-hidden="true"></i>
+            <span>Saved Trips</span>
+          </a>
+        </li>
+        <li>
+          <a href="about.html" class="mobile-nav-link">
+            <i data-lucide="info" class="w-[18px] h-[18px]" stroke-width="1.75" aria-hidden="true"></i>
+            <span>About</span>
+          </a>
+        </li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <p class="mobile-nav-note">Live GPS updates every 10s only while this page is open on your device.</p>
+        <p class="mobile-nav-credit">Created by <strong>Ayan</strong></p>
+      </div>
+    </nav>
   </div>
 
   <!-- Polite Live Region for Screen Readers -->
@@ -380,15 +451,16 @@
   <!-- Floating Toast Container -->
   <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Leaflet JS 1.9.4 -->
+  <!-- Leaflet JS 1.9.4 (deferred so initial paint is unblocked) -->
   <script
+    defer
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
 
-  <!-- Lucide Icons (pinned minor version) -->
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <!-- Lucide Icons (pinned minor version, deferred) -->
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
 
   <!-- App Entry Point -->
   <script type="module" src="js/app.js"></script>

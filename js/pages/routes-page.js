@@ -197,9 +197,11 @@ async function boot() {
   }
 }
 
+let searchDebounceId = null;
 els.searchInput.addEventListener('input', () => {
   state.search = els.searchInput.value;
-  renderRoutes();
+  if (searchDebounceId !== null) window.clearTimeout(searchDebounceId);
+  searchDebounceId = window.setTimeout(renderRoutes, 90);
 });
 
 els.busFilterGroup.addEventListener('click', (event) => {
